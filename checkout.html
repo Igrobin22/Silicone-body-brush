@@ -30,7 +30,7 @@
 
   <main id="main-content" class="checkout-page">
     <nav class="retail-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="cart.html">Cart</a></li><li aria-current="page">Checkout</li></ol></nav>
-    <header class="retail-heading retail-wrap"><h1 id="checkoutTitle">Checkout</h1><p id="checkoutInstructions" hidden>No account needed. Add your delivery details, then review before secure card payment.</p></header>
+    <header class="retail-heading retail-wrap"><h1 id="checkoutTitle">Checkout</h1><p id="checkoutInstructions" hidden>Add your delivery details, then review your order before payment. You can check out as a guest.</p></header>
     <section class="checkout-unavailable retail-wrap" id="checkoutEmpty" aria-labelledby="checkoutEmptyTitle" hidden>
       <h2 id="checkoutEmptyTitle">Your cart is empty.</h2>
       <p>Choose a shower set to start checkout.</p>
@@ -38,7 +38,7 @@
     </section>
     <div class="checkout-unavailable retail-wrap" id="checkoutPaymentFeedback" hidden></div>
     <noscript><p class="checkout-unavailable retail-wrap">Enable JavaScript to use checkout, or <a href="contact.html">contact PureForm</a> for help.</p></noscript>
-    <ol class="retail-steps retail-wrap" id="checkoutSteps" aria-label="Order progress" hidden><li><a href="cart.html"><span class="retail-step-number" aria-hidden="true">1</span>Cart</a></li><li id="checkoutDeliveryProgress" aria-current="step"><span class="retail-step-number" aria-hidden="true">2</span>Delivery</li><li id="checkoutPaymentProgress"><span class="retail-step-number" aria-hidden="true">3</span>Card payment</li></ol>
+    <ol class="retail-steps retail-wrap" id="checkoutSteps" aria-label="Order progress" hidden><li><a href="cart.html"><span class="retail-step-number" aria-hidden="true">1</span>Cart</a></li><li id="checkoutDeliveryProgress" aria-current="step"><span class="retail-step-number" aria-hidden="true">2</span>Delivery</li><li id="checkoutPaymentProgress"><span class="retail-step-number" aria-hidden="true">3</span>Payment</li></ol>
     <div class="checkout-shell" id="checkoutShell" hidden>
       <section class="checkout-panel" aria-labelledby="checkoutTitle">
 
@@ -150,7 +150,7 @@
                 <span class="checkout-payment-mark" aria-hidden="true"></span>
                 <div class="checkout-payment-copy">
                   <strong>Credit or debit card</strong>
-                  <span>Enter your card details securely on Stripe in the next step. PureForm never stores your card number or security code.</span>
+                  <span>Pay by credit or debit card on Stripe in the next step.</span>
                 </div>
               </div>
             </div>
@@ -160,7 +160,7 @@
           </div>
 
           <div class="checkout-actions">
-            <button class="btn-p Btn buy-pay-button" type="submit" id="checkoutSubmit" disabled><span id="checkoutSubmitLabel">Continue to payment</span><svg class="svgIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2zm0 3v2h18V8H3zm3 7h5v-2H6v2z"/></svg></button>
+            <button class="btn-p Btn buy-pay-button" type="submit" id="checkoutSubmit" disabled><span id="checkoutSubmitLabel">Review order</span><svg class="svgIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2zm0 3v2h18V8H3zm3 7h5v-2H6v2z"/></svg></button>
             <p class="checkout-status" id="checkoutStatus" aria-live="polite"></p>
             <button class="btn-s" type="button" id="checkoutVerifyPayment" hidden>Check payment again</button>
           </div>
@@ -243,7 +243,7 @@
       }
 
       function getSelectedPayment() {
-        return 'Secure card checkout';
+        return 'Credit or debit card';
       }
 
       summaryToggle.addEventListener('click', function () {
@@ -287,7 +287,7 @@
         reviewing = show;
         deliveryStage.hidden = show;
         reviewStage.hidden = !show;
-        submitLabel.textContent = show ? 'Continue to secure card payment' : 'Continue to payment';
+        submitLabel.textContent = show ? 'Continue to payment' : 'Review order';
         var deliveryProgress = document.getElementById('checkoutDeliveryProgress');
         var paymentProgress = document.getElementById('checkoutPaymentProgress');
         (show ? deliveryProgress : paymentProgress).removeAttribute('aria-current');
@@ -471,7 +471,7 @@
         }
 
         if (!emirateInput.value) {
-          setStatus('Select the delivery emirate before secure card payment.', 'error');
+          setStatus('Select the delivery emirate before payment.', 'error');
           return false;
         }
 
@@ -484,7 +484,7 @@
         var result;
 
         if (!endpoint || !config.anonKey) {
-          throw new Error('Secure card checkout is missing the Supabase function URL or anon key.');
+          throw new Error('Checkout is missing the Supabase function URL or anon key.');
         }
 
         var setupResponse = await fetch(String(config.url).replace(/\/+$/, '') + '/functions/v1/checkout-status', {
@@ -511,16 +511,16 @@
         });
 
         if (!response.ok) {
-          throw new Error(result.error || 'Secure card checkout could not be started.');
+          throw new Error(result.error || 'Checkout could not be started.');
         }
 
         if (!result.checkout_url) {
-          throw new Error('Secure card checkout did not return a payment URL.');
+          throw new Error('Checkout did not return a payment URL.');
         }
 
         var paymentUrl = new URL(result.checkout_url);
         if (paymentUrl.protocol !== 'https:' || paymentUrl.hostname !== 'checkout.stripe.com' || paymentUrl.username || paymentUrl.password || paymentUrl.port) {
-          throw new Error('Secure card checkout returned an untrusted payment URL.');
+          throw new Error('Checkout returned an untrusted payment URL.');
         }
 
         return result;
@@ -530,11 +530,11 @@
         var code = discountInput.value.trim();
 
         if (!code) {
-          discountStatus.textContent = 'Enter a code to verify it before secure card checkout.';
+          discountStatus.textContent = 'Enter a code to verify it before payment.';
           return;
         }
 
-        discountStatus.textContent = code.toUpperCase() + ' will be verified before the secure card step.';
+        discountStatus.textContent = code.toUpperCase() + ' will be verified before payment.';
       });
 
       emirateInput.addEventListener('change', updateShippingCopy);
@@ -581,7 +581,7 @@
         submitButton.disabled = true;
         editDelivery.disabled = true;
         submitButton.setAttribute('aria-disabled', 'true');
-        setStatus('Opening secure card checkout...', 'neutral');
+        setStatus('Opening payment...', 'neutral');
 
         try {
           var session = await createCheckoutSession(payload);
@@ -591,7 +591,7 @@
           checkoutBusy = false;
           editDelivery.disabled = false;
           renderSummary();
-          setStatus((error && error.message ? error.message : 'Secure card checkout could not be started.') + ' No card details were collected.', 'error');
+          setStatus((error && error.message ? error.message : 'Checkout could not be started.') + ' No card details were collected.', 'error');
         }
       });
 
@@ -648,7 +648,7 @@
             cancelledFeedback.appendChild(status);
             cancelledFeedback.hidden = false;
           }
-          setStatus('Secure card payment was cancelled.' + (cart.getCount() ? ' Your cart is still here when you are ready.' : ''), 'error');
+          setStatus('Payment was cancelled.' + (cart.getCount() ? ' Your cart is still here when you are ready.' : ''), 'error');
           window.history.replaceState({}, document.title, window.location.pathname);
         }
       }

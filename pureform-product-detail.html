@@ -28,7 +28,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="site-header" aria-label="Primary navigation">
     <div class="promo-bar">
-      <div class="promo-message">UAE delivery &middot; Card payments only</div>
+      <div class="promo-message">Free UAE delivery with 2+ sets</div>
       <div class="promo-links">
         <a href="policy.html#delivery">UAE (AED) - EN</a>
         <a href="contact.html">Support</a>
@@ -104,7 +104,6 @@
           <div class="pdp-selection-summary"><span id="productSelectionCount">1 set subtotal</span><strong id="productSelectionTotal">AED 80.00</strong></div>
           <a class="pdp-order-button" id="productOrderLink" href="cart.html"><span>Add to cart</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
           <p class="pdp-add-status" id="productAddStatus" role="status"></p>
-          <p class="pdp-shipping">Secure card checkout &middot; No cash on delivery</p>
         </div>
       </div>
       <div class="pdp-highlights">
@@ -119,8 +118,8 @@
       <aside class="pf-combo-card" data-pf-combo aria-label="Two-set combo" hidden></aside>
       <div class="pdp-benefits" aria-label="PureForm order information">
         <a href="policy.html#delivery"><strong>Free delivery with 2+ sets</strong><span>One set: AED 10</span></a>
-        <a href="policy.html#delivery"><strong>Card payments only</strong><span>Secure hosted checkout</span></a>
-        <a href="contact.html"><strong>Customer support</strong><span>Help with your set or order</span></a>
+        <a href="#productDetails"><strong>Four-piece set</strong><span>Face, scalp, body &amp; back</span></a>
+        <a href="contact.html"><strong>Customer care</strong><span>Contact the PureForm team</span></a>
       </div>
       <nav class="pdp-section-nav" aria-label="Product information">
         <a href="#productDetails">Product details</a><a href="#productRoutine">Use &amp; care</a><a href="#productSpecifications">Specifications</a><a href="#productDelivery">Delivery &amp; payment</a><a href="#productReviews">Reviews</a>
@@ -167,7 +166,7 @@
           <summary><h2>Delivery &amp; payment</h2></summary>
           <div class="pdp-details-body pdp-care-copy">
             <p><strong>UAE only.</strong> Estimated delivery: 2&ndash;3 working days. Free delivery with any 2 or more sets; one set has an AED 10 delivery fee.</p>
-            <p id="productPriceNote">Your price is shown in AED. Card details are handled by the hosted payment gateway.</p>
+            <p id="productPriceNote">Prices are shown in AED. Pay online by credit or debit card at checkout.</p>
             <p>Need help? <a href="contact.html">Contact PureForm support</a>.</p>
           </div>
         </details>
@@ -201,10 +200,10 @@
   <footer class="retail-footer">
     <div class="retail-wrap">
       <div class="retail-footer-grid">
-        <div><a class="retail-footer-brand" href="index.html">PureForm</a><p>Soft silicone. Daily clean. Better reach.</p><p>United Arab Emirates &middot; AED<br>Card payments only</p></div>
+        <div><a class="retail-footer-brand" href="index.html">PureForm</a><p>Soft silicone. Daily clean. Better reach.</p><p>United Arab Emirates &middot; AED</p></div>
         <div><h2>Shop &amp; discover</h2><ul><li><a href="products.html">All shower sets</a></li><li><a href="index.html#included">What's included</a></li><li><a href="reviews.html">Customer reviews</a></li><li><a href="about.html">About PureForm</a></li></ul></div>
         <div><h2>Customer care</h2><ul><li><a href="policy.html#delivery">Delivery information</a></li><li><a href="policy.html#faq-product">Product care</a></li><li><a href="policy.html#faq">Frequently asked questions</a></li><li><a href="contact.html">Contact support</a></li></ul></div>
-        <div><h2>Get in touch</h2><ul><li><a href="mailto:buyx.dxb@gmail.com">buyx.dxb@gmail.com</a></li><li><a href="https://t.me/Pureforbot">Telegram support</a></li><li><a href="policy.html#privacy">Privacy</a></li><li><a href="policy.html#terms">Store terms</a></li></ul></div>
+        <div><h2>Get in touch</h2><ul><li><a href="mailto:buyx.dxb@gmail.com">buyx.dxb@gmail.com</a></li><li><a href="policy.html#privacy">Privacy</a></li><li><a href="policy.html#terms">Store terms</a></li></ul></div>
       </div>
       <div class="retail-footer-bottom"><span>&copy; 2026 PureForm. All rights reserved.</span><span>Free UAE delivery with 2+ sets</span></div>
     </div>
@@ -690,7 +689,7 @@
       function updatePricing(product) {
         var priceNote = getPriceText(product) + ' per 4-piece set. Delivery is shown separately at checkout.';
         productPrice.textContent = getPriceText(product);
-        productPriceNote.textContent = priceNote + ' Card details are processed by the hosted payment gateway. PureForm never stores your card number or security code.';
+        productPriceNote.textContent = priceNote + ' Pay online by credit or debit card at checkout.';
       }
 
       function renderProduct(id) {

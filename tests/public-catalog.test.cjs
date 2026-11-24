@@ -110,7 +110,7 @@ async function liveFixture() {
   let requests = 0;
   const events = [];
   const status = { textContent: '', hidden: false, getAttribute() { return 'pureform-4pc-set-grey'; } };
-  const announcement = { textContent: 'UAE delivery \u00b7 Card payments only' };
+  const announcement = { textContent: 'Free UAE delivery with 2+ sets' };
   const document = {
     readyState: 'loading', visibilityState: 'visible', addEventListener() {}, querySelector() { return null; },
     querySelectorAll(selector) { return selector === '[data-pf-live-status]' ? [status] : selector === '.promo-message' ? [announcement] : []; }
@@ -163,7 +163,7 @@ test('catalog prices still apply configured discounts without advertising percen
   live.setRows([{ slug: 'pureform-4pc-set-pink', price: 42, discount: 10, inventory_quantity: 12, visible: true }]);
   await live.catalog.refresh();
   assert.equal(live.catalog.getProduct('pureform-4pc-set-pink').priceText, 'AED 37.80');
-  assert.equal(live.announcement.textContent, 'UAE delivery \u00b7 Card payments only');
+  assert.equal(live.announcement.textContent, 'Free UAE delivery with 2+ sets');
 });
 
 test('public stock only calls out genuine low inventory and omits zero sales', async () => {
@@ -191,7 +191,7 @@ test('the shared catalog loads before the cart and storefront headers show the d
     const catalogScript = catalogScripts[0].index;
     assert.ok(html.indexOf('src="assets/pureform-supabase-config.js"') < catalogScript, file);
     assert.ok(catalogScript < html.indexOf('src="assets/pureform-cart.js"'), file);
-    if (file !== 'checkout.html') assert.match(html, /class="promo-message">UAE delivery &middot; Card payments only<\/div>/, file);
+    if (file !== 'checkout.html') assert.match(html, /class="promo-message">Free UAE delivery with 2\+ sets<\/div>/, file);
   }
 });
 

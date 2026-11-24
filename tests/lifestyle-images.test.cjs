@@ -12,7 +12,7 @@ const section = html.slice(html.indexOf('<section class="home-section home-lifes
 test('lifestyle scenes are a distinct homepage section, not hero or customer review replacements', () => {
   assert.match(section, /id="daily-ritual" aria-labelledby="lifestyleTitle"/);
   assert.equal((section.match(/<figure class="home-lifestyle-shot">/g) || []).length, 3);
-  assert.match(section, /AI-styled product scenes\. Bathroom accessories not included\./);
+  assert.match(section, /Digitally styled scenes for inspiration\./);
   assert.doesNotMatch(section, /blockquote|rating|Verified|sold this week/);
   assert.doesNotMatch(html.slice(html.indexOf('id="hero"'), html.indexOf('class="home-promises"')), /assets\/lifestyle\//);
   assert.doesNotMatch(html.slice(html.indexOf('<section class="home-section home-reviews"')), /assets\/lifestyle\//);

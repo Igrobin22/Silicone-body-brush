@@ -15,7 +15,7 @@ test('storefront pages share one complete static footer and lightweight layout s
     assert.equal((html.match(/<footer class="(?:retail-footer|checkout-footer\b[^"]*)"/g) || []).length, 1, file);
     assert.match(html, /href="assets\/pureform-retail\.css\?v=[\w-]+"/, file);
   }
-  for (const link of ['products.html', 'policy.html#faq', 'contact.html', 'policy.html#delivery', 'policy.html#faq-product', 'policy.html#privacy', 'https://t.me/Pureforbot', 'mailto:buyx.dxb@gmail.com']) {
+  for (const link of ['products.html', 'policy.html#faq', 'contact.html', 'policy.html#delivery', 'policy.html#faq-product', 'policy.html#privacy', 'mailto:buyx.dxb@gmail.com']) {
     assert.ok(footer.includes('href="' + link + '"'), link);
   }
 });
@@ -32,7 +32,7 @@ test('public storefront copy omits return/refund terms and the removed fixed-per
     assert.doesNotMatch(read(file), removedClaim, file);
   }
   for (const file of files) {
-    if (file !== 'checkout.html') assert.match(read(file), /UAE delivery &middot; Card payments only/, file);
+    if (file !== 'checkout.html') assert.match(read(file), /Free UAE delivery with 2\+ sets/, file);
     const markup = read(file).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     assert.doesNotMatch(markup, /\b(?:returns?|returnable|returned|refunds?)\b/i, file);
   }
