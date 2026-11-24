@@ -259,6 +259,10 @@ short product introduction and existing Grey set photo. Phones show the form
 first, with 16px inputs and no decorative motion. Add a 44px account icon beside
 the cart and a Sign in/My account link in the mobile menu. Preserve the centered
 wordmark, adjusting only its size on phones below 380px to fit both icons.
+Align account breadcrumbs to the 1080px account shell. Keep only 16px above
+the desktop content, a 48px column gap and 24px card padding. Use compact
+12–16px internal spacing and place password recovery beside its field label,
+with a 44px touch target on coarse pointers. Keep inputs 48px high and 16px text.
 
 Customer accounts are optional and never block guest checkout. The customer
 session uses its own storage key, separate from admin. Use PKCE callbacks only

@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/pureform-pages.css">
   <link rel="stylesheet" href="assets/pureform-mobile-menu.css?v=customer-account">
   <link rel="stylesheet" href="assets/pureform-retail.css?v=customer-account">
-  <link rel="stylesheet" href="assets/pureform-account.css">
+  <link rel="stylesheet" href="assets/pureform-account.css?v=compact-account">
   <script src="assets/pureform-mobile-menu.js?v=customer-account" defer></script>
 </head>
 <body class="retail-page account-page">
@@ -70,8 +70,7 @@
           </div>
           <form class="account-form" id="accountLoginForm" method="post" action="account.html">
             <div class="account-field"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" spellcheck="false" autocapitalize="none" required disabled></div>
-            <div class="account-field"><label for="login-password">Password</label><div class="account-password"><input id="login-password" name="password" type="password" autocomplete="current-password" data-account-password required disabled><button type="button" data-password-toggle aria-controls="login-password" aria-label="Show or hide password" aria-pressed="false" disabled>Show</button></div></div>
-            <a class="account-forgot" href="account.html?view=forgot" data-account-view="forgot">Forgot password?</a>
+            <div class="account-field"><div class="account-label-row"><label for="login-password">Password</label><a class="account-forgot" href="account.html?view=forgot" data-account-view="forgot">Forgot password?</a></div><div class="account-password"><input id="login-password" name="password" type="password" autocomplete="current-password" data-account-password required disabled><button type="button" data-password-toggle aria-controls="login-password" aria-label="Show or hide password" aria-pressed="false" disabled>Show</button></div></div>
             <button class="btn-p" type="submit" disabled>Sign in</button>
             <p class="account-switch">New to PureForm? <a href="account.html?view=signup" data-account-view="signup">Create an account</a></p>
           </form>
