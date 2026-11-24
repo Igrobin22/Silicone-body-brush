@@ -249,6 +249,27 @@ replace browser history restoration. Admin keeps its normal scrolling.
 
 Exclude animated targets and replaceable catalog grids from scroll anchoring, without turning anchoring off for the entire document. Lay out this small storefront's sections normally; do not apply generic content-visibility placeholders with guessed section heights, which shift restored positions as content renders. Keep below-fold photos lazy-loaded. Tool-photo frames use shrinkable grid tracks and bounded images, so their fixed responsive height never lets a photo overlap its label.
 
+### Customer accounts
+
+Use account.html for customer email/password sign-in, account creation, Google
+sign-in, email verification and password recovery. Keep the screen compact and
+calm: a white 16px-radius form surface, labeled 48px controls, dark pill primary
+actions, an outlined Google button and quiet links. On desktop, pair it with a
+short product introduction and existing Grey set photo. Phones show the form
+first, with 16px inputs and no decorative motion. Add a 44px account icon beside
+the cart and a Sign in/My account link in the mobile menu. Preserve the centered
+wordmark, adjusting only its size on phones below 380px to fit both icons.
+
+Customer accounts are optional and never block guest checkout. The customer
+session uses its own storage key, separate from admin. Use PKCE callbacks only
+on the account page, verify users through Supabase before showing account
+details, and allow return navigation only to known same-origin storefront pages.
+List connected sign-in methods from verified identities, including linked accounts.
+Do not imply order history, saved addresses or private order access until those
+features are explicitly implemented with authorization. Preserve the existing
+admin gate, public catalog, prices and payment flow. Show Google availability
+from the actual provider configuration, without inventing a working connection.
+
 ### Admin Orders
 
 Keep the orders workspace compact and work-focused: 28px page headings, 20px section headings, and readable 13px to 14px table text. The order table uses the full content width; selected order details follow below it in normal page flow, without a fixed-height nested scroller. View moves focus to the selected order, and Back to orders returns to the list. On narrow screens, show each order as a labeled block with visible status, payment and actions. Mobile admin navigation wraps into two rows so every section stays visible. Use flat, divided detail fields instead of nested cards; long emails, addresses and gateway IDs wrap. Mobile form controls use 16px text. Preserve the existing fonts, neutral/mint/rose colors, authentication and read-only gateway payment state.

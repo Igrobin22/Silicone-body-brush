@@ -142,9 +142,9 @@ test('all participating storefront pages wait for their main markup without opti
     assert.match(head, /<link rel="expect" href="#main-content" blocking="render">/, file);
     assert.match(html, /<main id="main-content"/, file);
     assert.match(head, /src="assets\/pureform-page-transitions\.js" defer blocking="render"/, file);
-    if (file !== 'checkout.html') assert.match(head, /src="assets\/pureform-mobile-menu\.js" defer blocking="render"/, file);
+    if (file !== 'checkout.html') assert.match(head, /src="assets\/pureform-mobile-menu\.js(?:\?v=[\w-]+)?" defer blocking="render"/, file);
     assert.equal((html.match(/src="assets\/pureform-page-transitions\.js"/g) || []).length, 1, file);
-    assert.equal((html.match(/src="assets\/pureform-mobile-menu\.js"/g) || []).length, file === 'checkout.html' ? 0 : 1, file);
+    assert.equal((html.match(/src="assets\/pureform-mobile-menu\.js(?:\?v=[\w-]+)?"/g) || []).length, file === 'checkout.html' ? 0 : 1, file);
   }
   for (const file of ['admin/index.html', 'admin/dashboard.html', 'admin/reset-password.html', 'faq.html']) {
     assert.doesNotMatch(readFileSync(path.join(root, file), 'utf8'), /pureform-page-transitions/, file);

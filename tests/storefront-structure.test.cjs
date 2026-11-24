@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
-const files = ['index.html', 'products.html', 'pureform-product-detail.html', 'cart.html', 'checkout.html', 'about.html', 'reviews.html', 'contact.html', 'policy.html'];
+const files = ['index.html', 'products.html', 'pureform-product-detail.html', 'cart.html', 'checkout.html', 'about.html', 'reviews.html', 'contact.html', 'policy.html', 'account.html'];
 const read = file => readFileSync(path.join(__dirname, '..', file), 'utf8').replace(/\r\n/g, '\n');
 const css = read('assets/pureform-retail.css');
 

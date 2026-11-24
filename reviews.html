@@ -20,8 +20,8 @@
   <link rel="stylesheet" href="assets/pureform-page-transitions.css">
   <link rel="expect" href="#main-content" blocking="render">
   <script src="assets/pureform-page-transitions.js" defer blocking="render"></script>
-  <script src="assets/pureform-mobile-menu.js" defer blocking="render"></script>
-  <link rel="stylesheet" href="assets/pureform-retail.css?v=store-review">
+  <script src="assets/pureform-mobile-menu.js?v=customer-account" defer blocking="render"></script>
+  <link rel="stylesheet" href="assets/pureform-retail.css?v=customer-account">
 </head>
 
 <body class="retail-page">
@@ -45,6 +45,7 @@
       <div class="nav-actions" aria-label="Shop utilities">
         <a class="nav-action-link" href="contact.html">Support</a>
 
+        <a class="nav-icon nav-account" href="account.html" data-customer-account-link aria-label="Sign in to your PureForm account" title="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 21v-2a7 7 0 0 1 14 0v2"></path></svg></a>
         <a class="nav-icon nav-cart" href="cart.html" aria-label="Open cart">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5h11l-.8 11h-9.4l-.8-11Z"></path><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7"></path></svg>
           <span class="nav-cart-count" aria-label="0 items in cart">0</span>
@@ -177,6 +178,7 @@
   <script src="assets/pureform-cart.js"></script>
   <script src="assets/pureform-store-flow.js" defer></script>
   <script src="assets/pureform-scroll.js" defer></script>
+  <script src="assets/pureform-customer-auth.js" defer></script>
 </body>
 
 </html>

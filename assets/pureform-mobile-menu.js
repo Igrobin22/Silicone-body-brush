@@ -12,6 +12,7 @@
   const navLinks = Array.prototype.slice.call(nav.querySelectorAll('.nav-links a'));
   const cta = nav.querySelector('.nav-cta');
   const cart = nav.querySelector('.nav-cart');
+  const account = nav.querySelector('.nav-account');
 
   if (!navLinks.length) {
     return;
@@ -137,6 +138,16 @@
     item.dataset.label = item.textContent.toLowerCase();
     list.appendChild(item);
   });
+
+  if (account) {
+    const accountItem = document.createElement('a');
+    accountItem.className = 'pf-mobile-sidebar-link' + (account.classList.contains('is-active') ? ' is-active' : '');
+    accountItem.href = account.getAttribute('href') || 'account.html';
+    accountItem.setAttribute('data-customer-account-link', '');
+    accountItem.innerHTML = '<span data-customer-account-label>Sign in</span>';
+    if (account.hasAttribute('aria-current')) accountItem.setAttribute('aria-current', account.getAttribute('aria-current'));
+    list.appendChild(accountItem);
+  }
 
   if (cart) {
     const cartItem = document.createElement('a');

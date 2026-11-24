@@ -18,14 +18,14 @@
   <link rel="stylesheet" href="assets/pureform-page-transitions.css">
   <link rel="expect" href="#main-content" blocking="render">
   <script src="assets/pureform-page-transitions.js" defer blocking="render"></script>
-  <link rel="stylesheet" href="assets/pureform-retail.css?v=checkout-review">
+  <link rel="stylesheet" href="assets/pureform-retail.css?v=customer-account">
 </head>
 
 <body class="retail-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="checkout-header retail-wrap">
     <a class="checkout-brand" href="index.html" aria-label="PureForm home">PureForm</a>
-    <a href="cart.html">Back to cart</a>
+    <div class="checkout-header-links"><a href="account.html?next=checkout.html" data-customer-account-link><span data-customer-account-label>Sign in</span></a><a href="cart.html">Back to cart</a></div>
   </header>
 
   <main id="main-content" class="checkout-page">
@@ -662,6 +662,7 @@
       renderSummary();
     })();
   </script>
+  <script src="assets/pureform-customer-auth.js" defer></script>
   <script src="assets/pureform-store-flow.js?v=checkout-review" defer></script>
   <script src="assets/pureform-scroll.js" defer></script>
 </body>

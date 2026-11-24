@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Sign in to your PureForm account, create an account, or reset your password.">
+  <title>My account | PureForm</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/pureform-pages.css">
+  <link rel="stylesheet" href="assets/pureform-mobile-menu.css?v=customer-account">
+  <link rel="stylesheet" href="assets/pureform-retail.css?v=customer-account">
+  <link rel="stylesheet" href="assets/pureform-account.css">
+  <script src="assets/pureform-mobile-menu.js?v=customer-account" defer></script>
+</head>
+<body class="retail-page account-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="site-header" aria-label="Primary navigation">
+    <div class="promo-bar">
+      <div class="promo-message">UAE delivery &middot; Card payments only</div>
+      <div class="promo-links">
+        <a href="policy.html#delivery">UAE (AED) - EN</a>
+        <a href="contact.html">Support</a>
+      </div>
+    </div>
+    <div class="nav-main">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="policy.html">Policies &amp; FAQ</a></li>
+      </ul>
+      <a class="nav-logo" href="index.html" aria-label="PureForm home">PureForm</a>
+      <div class="nav-actions" aria-label="Shop utilities">
+        <a class="nav-action-link" href="contact.html">Support</a>
+
+        <a aria-current="page" class="nav-icon nav-account is-active" href="account.html" data-customer-account-link aria-label="Sign in to your PureForm account" title="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 21v-2a7 7 0 0 1 14 0v2"></path></svg></a>
+        <a class="nav-icon nav-cart" href="cart.html" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5h11l-.8 11h-9.4l-.8-11Z"></path><path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7"></path></svg>
+          <span class="nav-cart-count" aria-label="0 items in cart">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+  <main id="main-content">
+    <nav class="retail-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">My account</li></ol></nav>
+    <div class="account-shell">
+      <aside class="account-story" aria-label="PureForm essentials">
+        <p class="eyebrow">YOUR EVERYDAY ESSENTIALS</p>
+        <h2>A little care.<br>Every day.</h2>
+        <p>Four silicone tools. One simple routine for face, scalp, body and back.</p>
+        <img src="assets/products/grey-main.webp" alt="The four-piece PureForm silicone shower set in Grey" width="700" height="700" decoding="async">
+      </aside>
+      <div>
+      <section class="account-card" id="customerAccount" aria-labelledby="accountTitle" aria-busy="true">
+        <h1 id="accountTitle" tabindex="-1">Welcome back.</h1>
+        <p class="account-intro" id="accountIntro">Sign in to your PureForm account.</p>
+        <noscript><p class="account-status">Enable JavaScript to sign in, or continue shopping as a guest.</p></noscript>
+        <div id="accountGuest">
+          <div id="accountSocial">
+            <button class="account-google" id="accountGoogle" type="button" disabled>
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.87 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.28-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
+              Continue with Google
+            </button>
+            <div class="account-divider">or use your email</div>
+          </div>
+          <form class="account-form" id="accountLoginForm" method="post" action="account.html">
+            <div class="account-field"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" spellcheck="false" autocapitalize="none" required disabled></div>
+            <div class="account-field"><label for="login-password">Password</label><div class="account-password"><input id="login-password" name="password" type="password" autocomplete="current-password" data-account-password required disabled><button type="button" data-password-toggle aria-controls="login-password" aria-label="Show or hide password" aria-pressed="false" disabled>Show</button></div></div>
+            <a class="account-forgot" href="account.html?view=forgot" data-account-view="forgot">Forgot password?</a>
+            <button class="btn-p" type="submit" disabled>Sign in</button>
+            <p class="account-switch">New to PureForm? <a href="account.html?view=signup" data-account-view="signup">Create an account</a></p>
+          </form>
+          <form class="account-form" id="accountSignupForm" method="post" action="account.html" hidden>
+            <div class="account-field"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="username" spellcheck="false" autocapitalize="none" required disabled></div>
+            <div class="account-field"><label for="signup-password">Password</label><div class="account-password"><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" aria-describedby="signup-password-help" data-account-password required disabled><button type="button" data-password-toggle aria-controls="signup-password" aria-label="Show or hide password" aria-pressed="false" disabled>Show</button></div><p class="account-helper" id="signup-password-help">Use at least 8 characters. You’ll confirm your email before signing in.</p></div>
+            <button class="btn-p" type="submit" disabled>Create account</button>
+            <p class="account-switch">Already have an account? <a href="account.html" data-account-view="login">Sign in</a></p>
+          </form>
+          <form class="account-form" id="accountForgotForm" method="post" action="account.html" hidden>
+            <div class="account-field"><label for="forgot-email">Email address</label><input id="forgot-email" name="email" type="email" autocomplete="username" spellcheck="false" autocapitalize="none" required disabled></div>
+            <button class="btn-p" type="submit" disabled>Send reset link</button>
+            <p class="account-switch"><a href="account.html" data-account-view="login">Back to sign in</a></p>
+          </form>
+          <form class="account-form" id="accountResetForm" method="post" action="account.html" hidden>
+            <div class="account-field"><label for="reset-password">New password</label><div class="account-password"><input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" data-account-password required disabled><button type="button" data-password-toggle aria-controls="reset-password" aria-label="Show or hide password" aria-pressed="false" disabled>Show</button></div></div>
+            <button class="btn-p" type="submit" disabled>Save new password</button>
+          </form>
+        </div>
+        <div id="accountProfile" hidden>
+          <dl class="account-profile-details"><div><dt>Email address</dt><dd id="accountEmail"></dd></div><div><dt>Connected sign-in methods</dt><dd id="accountMethod"></dd></div></dl>
+          <div class="account-profile-actions"><a class="btn-p" href="products.html">Shop the sets</a><a class="btn-s" href="cart.html">View cart</a><button class="btn-s" id="accountSignOut" type="button" disabled>Sign out</button></div>
+        </div>
+        <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
+        <p class="account-privacy">Your account is optional. You can always check out as a guest. See our <a href="policy.html#privacy">Privacy policy</a> and <a href="policy.html#terms">Store terms</a>.</p>
+      </section>
+      <a class="account-guest-link" href="products.html">Continue shopping as a guest</a>
+      </div>
+    </div>
+  </main>
+  <footer class="retail-footer">
+    <div class="retail-wrap">
+      <div class="retail-footer-grid">
+        <div><a class="retail-footer-brand" href="index.html">PureForm</a><p>Soft silicone. Daily clean. Better reach.</p><p>United Arab Emirates &middot; AED<br>Card payments only</p></div>
+        <div><h2>Shop &amp; discover</h2><ul><li><a href="products.html">All shower sets</a></li><li><a href="index.html#included">What's included</a></li><li><a href="reviews.html">Customer reviews</a></li><li><a href="about.html">About PureForm</a></li></ul></div>
+        <div><h2>Customer care</h2><ul><li><a href="policy.html#delivery">Delivery information</a></li><li><a href="policy.html#faq-product">Product care</a></li><li><a href="policy.html#faq">Frequently asked questions</a></li><li><a href="contact.html">Contact support</a></li></ul></div>
+        <div><h2>Get in touch</h2><ul><li><a href="mailto:buyx.dxb@gmail.com">buyx.dxb@gmail.com</a></li><li><a href="https://t.me/Pureforbot">Telegram support</a></li><li><a href="policy.html#privacy">Privacy</a></li><li><a href="policy.html#terms">Store terms</a></li></ul></div>
+      </div>
+      <div class="retail-footer-bottom"><span>&copy; 2026 PureForm. All rights reserved.</span><span>Free UAE delivery with 2+ sets</span></div>
+    </div>
+  </footer>
+  <script src="assets/pureform-supabase-config.js"></script>
+  <script src="assets/pureform-public-catalog.js?v=listing-cards"></script>
+  <script src="assets/pureform-cart.js"></script>
+  <script src="assets/pureform-customer-auth.js" defer></script>
+  <script src="assets/pureform-account.js?v=linked-providers" defer></script>
+</body>
+</html>
