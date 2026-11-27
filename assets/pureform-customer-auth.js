@@ -49,7 +49,7 @@
   function publish(user) {
     verifiedUser = user || null;
     document.querySelectorAll('[data-customer-account-link]').forEach(function (link) {
-      link.setAttribute('aria-label', user ? 'Your PureForm account' : 'Sign in to your PureForm account');
+      link.setAttribute('aria-label', user ? 'Your RinseForm account' : 'Sign in to your RinseForm account');
       link.title = user ? 'My account' : 'Sign in';
       var label = link.querySelector('[data-customer-account-label]');
       if (label) label.textContent = user ? 'My account' : 'Sign in';

@@ -93,7 +93,7 @@
       passwordForm.hidden = false;
       password.disabled = false;
       saveButton.disabled = false;
-      setStatus('Choose a new password for your PureForm admin account.');
+      setStatus('Choose a new password for your RinseForm admin account.');
       password.focus();
     } catch (error) {
       if (stage === 'load' || isConnectionError(error)) {

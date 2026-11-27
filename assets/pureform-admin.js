@@ -1443,7 +1443,7 @@
       image.src = item.image || '../assets/pureform-body-brush.webp';
       image.alt = '';
       image.loading = 'lazy';
-      title.textContent = item.name || 'PureForm item';
+      title.textContent = item.name || 'RinseForm item';
       meta.textContent = (item.meta || '') + ' / Qty ' + Number(item.quantity || 1);
       total.textContent = formatCurrency(item.line_total || Number(item.price || 0) * Number(item.quantity || 1));
 
@@ -2666,7 +2666,7 @@
     }
 
     if (items.length === 1) {
-      return count + ' x ' + (items[0].name || 'PureForm item');
+      return count + ' x ' + (items[0].name || 'RinseForm item');
     }
 
     return count + ' items / ' + items.length + ' products';

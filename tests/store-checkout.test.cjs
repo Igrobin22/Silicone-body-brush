@@ -333,6 +333,7 @@ test('checkout sends only canonical quantities and blocks duplicate submissions'
   const pending = page.submit();
   await page.submit();
   await settle();
+  page.window.dispatchEvent({ type: 'pageshow', persisted: true });
   page.window.dispatchEvent({ type: 'pureform:cart-change' });
   assert.equal(page.ids.checkoutSubmit.disabled, true);
   assert.equal(page.calls.length, 1);
@@ -354,6 +355,49 @@ test('blocked tab storage does not prevent redirect to a valid checkout', async 
   await page.submit();
   assert.deepEqual(page.redirects, ['https://checkout.stripe.com/c/pay/fixture']);
   assert.equal(page.cart.getCount(), 2);
+});
+
+test('Back from hosted payment restores checkout and reopens the same session without a duplicate order', async () => {
+  const page = fixture({ fetch: async () => ({ ok: true, json: async () => ({ checkout_url: 'https://checkout.stripe.com/c/pay/fixture', order_number: order }) }) });
+  await page.submit();
+  await page.submit();
+  assert.equal(page.ids.checkoutSubmit.disabled, true);
+  page.window.dispatchEvent({ type: 'pageshow', persisted: true });
+  assert.equal(page.ids.checkoutSubmit.disabled, false);
+  assert.equal(page.ids.checkoutEditDelivery.disabled, false);
+  assert.doesNotMatch(page.ids.checkoutStatus.textContent, /Opening payment/);
+  assert.equal(page.calls.length, 1);
+  assert.equal(page.redirects.length, 1);
+  await page.submit();
+  assert.equal(page.calls.length, 1);
+  assert.equal(page.setupCalls.length, 1);
+  assert.deepEqual(page.redirects, ['https://checkout.stripe.com/c/pay/fixture', 'https://checkout.stripe.com/c/pay/fixture']);
+});
+
+test('stock reserved by the existing payment does not block resuming that session', async () => {
+  const page = fixture({ fetch: async () => ({ ok: true, json: async () => ({ checkout_url: 'https://checkout.stripe.com/c/pay/fixture', order_number: order }) }) });
+  await page.submit();
+  await page.submit();
+  page.cart.setCatalog({ [grey]: { ...page.cart.catalog[grey], inventory_quantity: 0, inventory_status: 'out_of_stock' } });
+  page.window.dispatchEvent({ type: 'pageshow', persisted: true });
+  assert.equal(page.ids.checkoutSubmit.disabled, false);
+  await page.submit();
+  assert.equal(page.calls.length, 1);
+  assert.equal(page.redirects.length, 2);
+});
+
+test('changed carts after Back require a fresh review instead of reopening the previous payment', async () => {
+  const page = fixture({ fetch: async () => ({ ok: true, json: async () => ({ checkout_url: 'https://checkout.stripe.com/c/pay/fixture', order_number: order }) }) });
+  await page.submit();
+  await page.submit();
+  page.storage.set('pureform.cart.v1', JSON.stringify([{ id: grey, quantity: 1 }]));
+  page.window.dispatchEvent({ type: 'pageshow', persisted: true });
+  assert.equal(page.ids.checkoutSubmit.disabled, false);
+  assert.equal(page.ids.checkoutReview.hidden, true);
+  await page.submit();
+  assert.equal(page.ids.checkoutReview.hidden, false);
+  assert.equal(page.calls.length, 1);
+  assert.equal(page.redirects.length, 1);
 });
 
 for (const url of ['http://checkout.stripe.com/pay', 'https://checkout.stripe.com.attacker.test/pay', 'https://checkout.stripe.com@attacker.test/pay', 'javascript:alert(1)', 'https://checkout.stripe.com:8443/pay']) {

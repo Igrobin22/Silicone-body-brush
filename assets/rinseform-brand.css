@@ -1,0 +1,57 @@
+/* RinseForm: approved Rinse Drop mark and rounded, outlined wordmark.
+   Every placement uses assets/brand/rinseform-logo.svg; never redraw it in CSS. */
+:root {
+  --rf-charcoal: #202522;
+  --rf-white: #ffffff;
+  --rf-sage: #dbe5df;
+  --rf-stone: #9aa8a1;
+  --dark: var(--rf-charcoal);
+  --sage: var(--rf-sage);
+  --rose: #edf2ef;
+  --gold: #e7ece9;
+}
+
+body { color: var(--rf-charcoal); }
+
+.rf-brand-image {
+  display: block;
+  flex: 0 0 auto;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+:is(.nav-logo, .retail-footer-brand, .checkout-brand, .admin-brand) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+body > nav.site-header .nav-logo { flex-shrink: 0; }
+.retail-footer-brand .rf-brand-image { width: 188px; }
+.admin-brand .rf-brand-image { width: 168px; }
+.checkout-brand .rf-brand-image { width: 192px; }
+.pf-mobile-sidebar-brand .rf-brand-image { width: 174px; }
+.pf-mobile-sidebar-brand strong { display: block; }
+
+:is(.btn-p, .nav-cta, .retail-page .btn-p, .pf-combo-action .btn-p) {
+  background: var(--rf-charcoal);
+  color: var(--rf-white);
+}
+
+:is(.btn-p, .nav-cta):not(:disabled):hover { background: #303b34; }
+.retail-footer { background: #f5f8f6; }
+
+@media (max-width: 820px) {
+  .nav-logo .rf-brand-image { width: clamp(136px, 43vw, 174px); }
+  .retail-footer-brand .rf-brand-image { width: 168px; }
+}
+
+@media (max-width: 380px) {
+  body > nav.site-header .nav-logo { left: calc(50% - 20px); }
+  .nav-logo .rf-brand-image { width: clamp(116px, 38vw, 144px); }
+  .checkout-brand .rf-brand-image { width: 150px; }
+}

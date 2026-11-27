@@ -166,6 +166,23 @@ test('catalog prices still apply configured discounts without advertising percen
   assert.equal(live.announcement.textContent, 'Free UAE delivery with 2+ sets');
 });
 
+test('discounted unit prices round to fils before cart quantities, matching hosted checkout', async () => {
+  const catalog = await fixture();
+  const product = catalog.normalizeListing({ slug: 'pureform-4pc-set-grey', price: 79.99, discount: 25, inventory_quantity: 24 });
+  assert.equal(product.price, 59.99);
+  assert.equal(product.priceText, 'AED 59.99');
+  const storage = new Map();
+  const window = { PureFormCatalog: { getCatalogSync: () => ({ [product.id]: product }) }, addEventListener() {}, dispatchEvent() {} };
+  const context = vm.createContext({ window, document: { readyState: 'loading', addEventListener() {}, querySelectorAll() { return []; } },
+    localStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) },
+    CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+  });
+  new vm.Script(readFileSync(path.join(__dirname, '../assets/pureform-cart.js'), 'utf8')).runInContext(context);
+  window.PureFormCart.addItem(product.id, 3);
+  assert.equal(window.PureFormCart.formatAED(window.PureFormCart.getSubtotal()), 'AED 179.97');
+  assert.equal(window.PureFormCart.formatAED(window.PureFormCart.getLineItems()[0].lineTotal), 'AED 179.97');
+});
+
 test('public stock only calls out genuine low inventory and omits zero sales', async () => {
   const live = await liveFixture();
   const slug = 'pureform-4pc-set-grey';

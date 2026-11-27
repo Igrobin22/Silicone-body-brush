@@ -25,7 +25,7 @@
     forgot: document.getElementById('accountForgotForm'), reset: document.getElementById('accountResetForm')
   };
   var copy = {
-    login: ['Welcome back.', 'Sign in to your PureForm account.'],
+    login: ['Welcome back.', 'Sign in to your RinseForm account.'],
     signup: ['Create your account.', 'A simple sign-in for your daily essentials.'],
     forgot: ['Forgot your password?', 'We’ll send you a link to choose a new one.'],
     reset: ['Choose a new password.', 'Use a unique password with at least 8 characters.']
@@ -63,7 +63,7 @@
     if (!user) { showView('login', false); return; }
     if (auth.isRecovery()) { showView('reset', true); return; }
     title.textContent = 'My account';
-    intro.textContent = 'You’re signed in. Welcome to PureForm.';
+    intro.textContent = 'You’re signed in. Welcome to RinseForm.';
     guest.hidden = true;
     profile.hidden = false;
     document.getElementById('accountEmail').textContent = user.email || '';

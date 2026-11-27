@@ -433,7 +433,7 @@ body.home-page {
 
 .home-included {
   border-block: 1px solid var(--border);
-  background: linear-gradient(115deg, rgba(220, 238, 231, .4), rgba(255, 255, 255, .8) 60%, rgba(246, 219, 228, .24));
+  background: linear-gradient(115deg, rgba(220, 238, 231, .4), rgba(255, 255, 255, .8) 60%, rgba(219, 229, 223, .24));
 }
 
 .home-tools {

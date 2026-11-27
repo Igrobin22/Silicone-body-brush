@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Complete your PureForm checkout with contact, delivery, shipping, card payment, and order summary details.">
-  <title>Checkout | PureForm</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Complete your RinseForm checkout with contact, delivery, shipping, card payment, and order summary details.">
+  <title>Checkout | RinseForm</title>
+  <link rel="icon" href="favicon.svg?v=rinseform-1" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -18,13 +18,17 @@
   <link rel="stylesheet" href="assets/pureform-page-transitions.css">
   <link rel="expect" href="#main-content" blocking="render">
   <script src="assets/pureform-page-transitions.js" defer blocking="render"></script>
-  <link rel="stylesheet" href="assets/pureform-retail.css?v=customer-account">
+  <link rel="stylesheet" href="assets/pureform-retail.css?v=mobile-card-spacing">
+  <link rel="stylesheet" href="assets/rinseform-brand.css?v=1">
+  <link rel="apple-touch-icon" href="assets/brand/rinseform-touch-icon.png">
+  <meta name="theme-color" content="#202522">
+  <meta name="application-name" content="RinseForm">
 </head>
 
 <body class="retail-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="checkout-header retail-wrap">
-    <a class="checkout-brand" href="index.html" aria-label="PureForm home">PureForm</a>
+    <a class="checkout-brand" href="index.html" aria-label="RinseForm home"><img class="rf-brand-image" src="assets/brand/rinseform-logo.svg?v=original-sage-3" alt="RinseForm" width="1040" height="220" decoding="async"></a>
     <div class="checkout-header-links"><a href="account.html?next=checkout.html" data-customer-account-link><span data-customer-account-label>Sign in</span></a><a href="cart.html">Back to cart</a></div>
   </header>
 
@@ -37,7 +41,7 @@
       <a class="btn-p" href="products.html#set-colors">Browse sets</a>
     </section>
     <div class="checkout-unavailable retail-wrap" id="checkoutPaymentFeedback" hidden></div>
-    <noscript><p class="checkout-unavailable retail-wrap">Enable JavaScript to use checkout, or <a href="contact.html">contact PureForm</a> for help.</p></noscript>
+    <noscript><p class="checkout-unavailable retail-wrap">Enable JavaScript to use checkout, or <a href="contact.html">contact RinseForm</a> for help.</p></noscript>
     <ol class="retail-steps retail-wrap" id="checkoutSteps" aria-label="Order progress" hidden><li><a href="cart.html"><span class="retail-step-number" aria-hidden="true">1</span>Cart</a></li><li id="checkoutDeliveryProgress" aria-current="step"><span class="retail-step-number" aria-hidden="true">2</span>Delivery</li><li id="checkoutPaymentProgress"><span class="retail-step-number" aria-hidden="true">3</span>Payment</li></ol>
     <div class="checkout-shell" id="checkoutShell" hidden>
       <section class="checkout-panel" aria-labelledby="checkoutTitle">
@@ -197,7 +201,7 @@
   </footer>
 
   <script src="assets/pureform-supabase-config.js"></script>
-  <script src="assets/pureform-public-catalog.js?v=store-review"></script>
+  <script src="assets/pureform-public-catalog.js?v=rinseform-1"></script>
   <script src="assets/pureform-cart.js"></script>
   <script>
     (function () {
@@ -223,6 +227,7 @@
       var emirateInput = document.getElementById('checkout-emirate');
       var paymentReturnPending = new URLSearchParams(window.location.search).get('payment') === 'success';
       var checkoutBusy = false;
+      var paymentNavigation = null;
       var verificationBusy = false;
       var paymentConfirmed = false;
       var checkoutEmpty = document.getElementById('checkoutEmpty');
@@ -283,6 +288,10 @@
         return JSON.stringify({ order: buildOrderPayload(new FormData(form)), total: cart.getTotal() });
       }
 
+      function canResumePayment() {
+        return paymentNavigation && paymentNavigation.fingerprint === checkoutFingerprint();
+      }
+
       function setReview(show, moveFocus) {
         reviewing = show;
         deliveryStage.hidden = show;
@@ -323,6 +332,7 @@
         var total = cart.getTotal();
         var showPaymentFeedback = paymentReturnPending || paymentConfirmed;
         var showCheckout = items.length > 0 && !showPaymentFeedback;
+        var resumingPayment = showCheckout && canResumePayment();
         checkoutInstructions.hidden = !showCheckout;
         checkoutSteps.hidden = !showCheckout;
         checkoutShell.hidden = !showCheckout;
@@ -366,7 +376,7 @@
           name.className = 'checkout-summary-name';
           name.textContent = item.name;
           meta.className = 'checkout-summary-meta';
-          meta.textContent = item.meta + (isItemUnavailable(item) ? ' / quantity unavailable' : '');
+          meta.textContent = item.meta + (isItemUnavailable(item) && !resumingPayment ? ' / quantity unavailable' : '');
           copy.appendChild(name);
           copy.appendChild(meta);
 
@@ -379,7 +389,7 @@
           summaryList.appendChild(row);
         });
 
-        var unavailable = hasUnavailableItems();
+        var unavailable = hasUnavailableItems() && !resumingPayment;
         submitButton.disabled = !showCheckout || checkoutBusy || unavailable;
         submitButton.setAttribute('aria-disabled', String(submitButton.disabled));
         if (showCheckout && !checkoutBusy) {
@@ -466,7 +476,7 @@
 
       function validateUaeOnly() {
         if (countryInput.value !== 'United Arab Emirates') {
-          setStatus('PureForm checkout is available in the United Arab Emirates only.', 'error');
+          setStatus('RinseForm checkout is available in the United Arab Emirates only.', 'error');
           return false;
         }
 
@@ -553,7 +563,7 @@
           return;
         }
 
-        if (hasUnavailableItems()) {
+        if (hasUnavailableItems() && !canResumePayment()) {
           event.preventDefault();
           setStatus(stockWarning, 'error');
           renderSummary();
@@ -577,6 +587,7 @@
 
         data = new FormData(form);
         payload = buildOrderPayload(data);
+        var paymentFingerprint = reviewedFingerprint;
         checkoutBusy = true;
         submitButton.disabled = true;
         editDelivery.disabled = true;
@@ -584,9 +595,12 @@
         setStatus('Opening payment...', 'neutral');
 
         try {
-          var session = await createCheckoutSession(payload);
-          rememberCheckout(session.order_number, payload.line_items);
-          window.location.assign(session.checkout_url);
+          if (!canResumePayment()) {
+            var session = await createCheckoutSession(payload);
+            rememberCheckout(session.order_number, payload.line_items);
+            paymentNavigation = { url: session.checkout_url, fingerprint: paymentFingerprint };
+          }
+          window.location.assign(paymentNavigation.url);
         } catch (error) {
           checkoutBusy = false;
           editDelivery.disabled = false;
@@ -655,6 +669,15 @@
 
       window.addEventListener('pureform:cart-change', renderSummary);
       window.addEventListener('pureform:catalog-ready', renderSummary);
+      window.addEventListener('pageshow', function (event) {
+        if (!event.persisted || !checkoutBusy || !paymentNavigation || paymentReturnPending || paymentConfirmed) return;
+        // Back restores disabled controls too. Resume the existing session, never submit another order automatically.
+        checkoutBusy = false;
+        editDelivery.disabled = false;
+        updateShippingCopy();
+        renderSummary();
+        if (canResumePayment()) setStatus('Your details are saved. Continue to return to your payment.');
+      });
       verifyButton.addEventListener('click', handlePaymentReturn);
       setReview(false, false);
       handlePaymentReturn();
@@ -662,7 +685,7 @@
       renderSummary();
     })();
   </script>
-  <script src="assets/pureform-customer-auth.js" defer></script>
+  <script src="assets/pureform-customer-auth.js?v=rinseform-1" defer></script>
   <script src="assets/pureform-store-flow.js?v=checkout-review" defer></script>
   <script src="assets/pureform-scroll.js" defer></script>
 </body>

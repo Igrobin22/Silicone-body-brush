@@ -49,7 +49,7 @@ test('lifestyle photos stay uncropped and support native mobile and keyboard scr
   assert.match(css, /\.home-lifestyle-shot img\s*\{[^}]*aspect-ratio: 1;[^}]*object-fit: contain;/);
   assert.match(css, /\.home-lifestyle-grid\s*\{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x proximity;/);
   assert.match(css, /\.home-lifestyle-shot\s*\{[^}]*flex: 0 0 min\(360px, calc\(100% - 28px\)\);/);
-  assert.match(section, /role="group" aria-label="PureForm lifestyle images" tabindex="0"/);
+  assert.match(section, /role="group" aria-label="RinseForm lifestyle images" tabindex="0"/);
 });
 
 test('image provenance and final prompts are documented without modifying catalog sources', () => {

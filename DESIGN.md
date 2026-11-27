@@ -1,9 +1,9 @@
 ---
 version: alpha
-name: PureForm Spa Minimal
-description: A soft, hygienic product-commerce design system for the PureForm silicone body brush website.
+name: RinseForm Rinse Drop
+description: A soft, hygienic product-commerce design system for the RinseForm silicone body brush website.
 colors:
-  primary: "#111111"
+  primary: "#202522"
   secondary: "#666660"
   muted: "#AAA9A4"
   surface: "#FFFFFF"
@@ -12,9 +12,10 @@ colors:
   border: "#E8E9E6"
   wash: "#E7F0F0"
   sage: "#DBE5DF"
-  rose: "#F6DBE4"
+  stone: "#9AA8A1"
+  rose: "#EDF2EF"
   mint: "#DCEEE7"
-  gold: "#EADFC4"
+  gold: "#E7ECE9"
 typography:
   display:
     fontFamily: Montserrat
@@ -92,19 +93,19 @@ components:
     padding: 20px
 ---
 
-# PureForm DESIGN.md
+# RinseForm DESIGN.md
 
 ## Overview
 
-PureForm should feel calm, premium, hygienic, and product-led. The site is a boutique ecommerce experience for silicone bath tools, so the visual tone should stay clean and sensory rather than loud or gadget-like.
+RinseForm should feel calm, premium, hygienic, and product-led. The site is a boutique ecommerce experience for silicone bath tools, so the visual tone should stay clean and sensory rather than loud or gadget-like.
 
-The design personality is soft spa minimalism: white space, delicate glass-like panels, restrained black typography, subtle mint/rose washes, and large product imagery that lets the brush forms do the selling. Every page should feel like part of one skincare-adjacent ritual, not a generic dropshipping storefront.
+The design personality is soft spa minimalism: white space, delicate glass-like panels, restrained black typography, subtle sage washes, and large product imagery that lets the brush forms do the selling. Every page should feel like part of one skincare-adjacent ritual, not a generic dropshipping storefront.
 
 ## Colors
 
 Use high-contrast neutrals as the backbone. `primary` is near-black for headings, nav, prices, and the main action. `secondary` and `muted` carry body copy, captions, metadata, and secondary navigation.
 
-The supporting palette uses softened bath and skincare tones: `wash`, `sage`, `mint`, `rose`, and `gold`. These colors should appear as atmospheric gradients, small accents, swatches, or background washes. Keep them pale and spacious; do not turn them into saturated brand blocks.
+The supporting palette uses softened bath and skincare tones: `sage`, `stone`, `wash`, and `mint`. These colors should appear as atmospheric gradients, small accents, swatches, or background washes. Keep them pale and spacious; do not turn them into saturated brand blocks.
 
 White and off-white surfaces are essential. Prefer `surface`, `surface-soft`, and light borders for content structure before adding heavy color.
 
@@ -112,7 +113,7 @@ Use secondary grey (#666660) for small storefront captions, crossed-out prices, 
 
 ## Typography
 
-Use Montserrat for the PureForm wordmark, hero, section headings, and product titles. Use regular to medium weights (400 to 500) for a familiar, clean storefront feel, with enough line height for multi-line headings.
+Use the approved outlined image asset for the RinseForm wordmark. Use Montserrat for the hero, section headings, and product titles. Use regular to medium weights (400 to 500) for a familiar, clean storefront feel, with enough line height for multi-line headings.
 
 Use Open Sans for navigation, body copy, product facts, forms, buttons, and utility labels. Body copy uses regular weight (400), usually 13px to 15px with comfortable line height; controls and important details can use 500 to 600. Larger price totals may use Montserrat to match nearby headings.
 
@@ -148,7 +149,9 @@ Desktop navigation follows the supplied tabs reference: one 6px-radius transluce
 
 Desktop product grids use three columns for the three listings. Mobile product grids use two columns, with readable names, prices, stock/offer labels, and square inspectable imagery. Color, in-stock and price-sort controls must update the displayed catalog and product count.
 
-Product pages follow a retail product-detail structure: breadcrumbs, an inspectable gallery on the left and a compact purchase area on the right. Keep the product title, link to customer reviews, catalog-backed selling price, color links, delivery, quantity and Add to cart together. Wrap the section links on mobile. Use flat dividers rather than nested purchase cards. The gallery has photo thumbnails and a native modal for enlargement, with contained images and horizontal swipe at every width. Below the purchase area, use a restrained service strip and anchor links to product details, specifications, delivery/payment and existing photo reviews; related colors follow those sections. Details use native disclosures and a compact key/value specification list. Mobile stacks the gallery before the purchase information, with 16px quantity text and touch-sized controls. A mobile purchase bar appears after the main buying action scrolls out of view and uses the same cart behavior and stock checks. Preserve PureForm's fonts, palette and actual policies rather than borrowing another retailer's brand or promises.
+On phones through 600px, product cards follow their content height. Do not reserve empty title lines or stretch the information area to fill the card. Keep a 6px name-to-price gap and an 8px gap before the action, with at least a 44px touch target. Let longer names wrap naturally without clipping, and retain the square, contained product photos.
+
+Product pages follow a retail product-detail structure: breadcrumbs, an inspectable gallery on the left and a compact purchase area on the right. Keep the product title, link to customer reviews, catalog-backed selling price, color links, delivery, quantity and Add to cart together. Wrap the section links on mobile. Use flat dividers rather than nested purchase cards. The gallery has photo thumbnails and a native modal for enlargement, with contained images and horizontal swipe at every width. Below the purchase area, use a restrained service strip and anchor links to product details, specifications, delivery/payment and existing photo reviews; related colors follow those sections. Details use native disclosures and a compact key/value specification list. Mobile stacks the gallery before the purchase information, with 16px quantity text and touch-sized controls. A mobile purchase bar appears after the main buying action scrolls out of view and uses the same cart behavior and stock checks. Preserve RinseForm's fonts, palette and actual policies rather than borrowing another retailer's brand or promises.
 
 Keep delivery questions close to the buying controls. Offer a touch-sized link to the existing support form with Delivery preselected so shoppers with a deadline can ask before paying; do not invent arrival estimates. The 1 + 1 combo must explicitly say both sets are paid for and the AED 10 saving is on UAE delivery, with no code required.
 
@@ -321,7 +324,7 @@ The admin photo editor uses contained previews, a Main photo label, explicit 44p
 
 Primary buttons are dark, pill-shaped, compact, and high contrast. Secondary buttons are light or translucent, with a subtle border and the same pill geometry.
 
-Navigation is fixed, white or glass-white, and restrained. The PureForm wordmark uses Montserrat; links use Open Sans and stay small, uppercase-feeling, and quiet until hover or active state.
+Navigation is fixed, white or glass-white, and restrained. The RinseForm wordmark uses the approved outlined logo asset; links use Open Sans and stay small, uppercase-feeling, and quiet until hover or active state.
 
 Product cards should emphasize image, product name, shade/material details, and a clear CTA. Keep them more editorial than marketplace-like: fewer badges, cleaner spacing, and no loud sale treatments.
 
@@ -352,7 +355,7 @@ when checkout opens with an empty cart. Show payment verification and confirmati
 above the fold without the delivery form.
 
 Cart and checkout use the visible-total and clear-next-action hierarchy reviewed
-on noon UAE and Amazon UAE on 19 November 2026. Keep PureForm's neutral surfaces,
+on noon UAE and Amazon UAE on 19 November 2026. Keep RinseForm's neutral surfaces,
 sage selection, fonts and dark buttons. The cart's second-set chooser is an
 optional, initially collapsed native disclosure. A nonempty mobile cart always
 shows a bottom bar with the total including delivery and Checkout, even while
@@ -436,10 +439,35 @@ export provenance live in the local 3D workspace.
 ## Do's and Don'ts
 
 - Do keep product imagery large, inspectable, and central to the first screen.
-- Do use soft mint, sage, rose, and gold as atmospheric accents over white surfaces.
+- Do use restrained sage and neutral accents over white surfaces. Keep Pink limited to the actual product and its swatch.
 - Do keep CTAs dark, clear, and limited to the main action per section.
 - Do preserve generous spacing and thin borders for a premium bath-care feel.
 - Don't introduce neon colors, heavy gradients, or loud ecommerce sale styling.
 - Don't add nested cards or busy decorative panels around already framed content.
 - Don't use dark blue, purple, beige, or brown as the dominant palette.
 - Don't make hover, badge, or label text resize its container.
+
+
+## RinseForm branding — approved 26 November 2026
+
+The public brand name is RinseForm. Its visual wordmark is lowercase `rinseform`,
+with rounded custom lettering from the approved Rinse Drop board. Pair it with
+the approved water droplet and negative-space F. Do not substitute a font for the
+wordmark, regenerate the logo for individual pages, or use the rejected rotating
+four-part symbol.
+
+- Reuse `assets/brand/rinseform-logo.svg` in the header, footer, mobile menu,
+  checkout and admin. It contains the traced mark and lettering, with no font
+  dependency. Keep its 1040:220 aspect ratio and explicit image dimensions.
+- Reuse `assets/brand/rinseform-mark.svg` for the standalone mark. The browser
+  favicon and touch icon derive from the same master silhouette.
+- Charcoal `#202522`, White `#FFFFFF`, Sage `#DBE5DF`, Stone `#9AA8A1`.
+  Stone provides the original muted green mark; pale sage belongs on supporting
+  surfaces. The owner preferred this original logo tone after reviewing lighter variants.
+- Tagline: “Four tools. One clean routine.” Body and UI remain Open Sans;
+  Montserrat remains the heading family. The logo is custom outlined lettering.
+- Keep existing product photos, scene geometry, color selection, product prices,
+  delivery policies, checkout and authentication behavior.
+- Existing `pureform-*` filenames, product IDs, storage keys, routes, JS globals
+  and integration names are compatibility identifiers, not visible branding.
+  Preserve them so saved carts, account sessions and existing links keep working.

@@ -153,9 +153,11 @@
   .pf-listing-add:not(:disabled):hover, .pf-listing-view:hover { border-color: #b8c9be; background: #eef5ef; }
 }
 @media (max-width: 600px) {
-  .pf-product-card:is(.pcard, .collection-card) { --card-pad: 8px; gap: 8px; }
-  .pf-listing-name { min-height: 4.2em; font-size: 13px; }
+  .pf-product-card:is(.pcard, .collection-card) { --card-pad: 8px; gap: 8px; align-self: start; }
+  .pf-listing-info { flex: 0 0 auto; gap: 6px; }
+  .pf-listing-name { min-height: 0; font-size: 13px; }
   .pf-listing-price strong { font-size: 16px; }
+  .pf-listing-footer { margin-top: 0; padding-top: 0; }
   .pf-listing-badge { inset: 6px auto auto 6px; padding: 3px 6px; font-size: 10px; }
   .pf-product-card .pf-listing-add, .pf-product-card .pf-listing-view { padding-inline: 6px; font-size: 12px; }
 }

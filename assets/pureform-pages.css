@@ -12,7 +12,7 @@
   --lg: #eeeeec;
   --mg: #c4c4c0;
   --border: rgba(28, 32, 30, 0.08);
-  --dark: #111111;
+  --dark: #202522;
   --mid: #666660;
   --light: #aaa9a4;
   --wash: #e7f0f0;
@@ -43,8 +43,8 @@ body {
   font-size-adjust: from-font;
   background:
     linear-gradient(115deg, rgba(220, 238, 231, .72), transparent 34%),
-    linear-gradient(245deg, rgba(246, 219, 228, .78), transparent 38%),
-    linear-gradient(180deg, #ffffff 0%, #f8fbf8 45%, #fff7fa 100%);
+    linear-gradient(245deg, rgba(219, 229, 223, .78), transparent 38%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbf8 45%, #f5f8f6 100%);
   color: var(--dark);
   overflow-x: hidden;
 }
@@ -160,7 +160,7 @@ main {
   align-items: center;
   background:
     linear-gradient(115deg, rgba(255, 255, 255, .88), rgba(248, 251, 248, .62)),
-    linear-gradient(135deg, rgba(220, 238, 231, .72), rgba(246, 219, 228, .42));
+    linear-gradient(135deg, rgba(220, 238, 231, .72), rgba(219, 229, 223, .42));
   border-bottom: 0.5px solid var(--border);
 }
 
@@ -544,7 +544,7 @@ h1 {
   padding-top: 0;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .38)),
-    linear-gradient(135deg, rgba(220, 238, 231, .45), rgba(246, 219, 228, .42) 58%, rgba(234, 223, 196, .36));
+    linear-gradient(135deg, rgba(220, 238, 231, .45), rgba(219, 229, 223, .42) 58%, rgba(231, 236, 233, .36));
   position: relative;
 }
 
@@ -621,7 +621,7 @@ h1 {
   overflow: hidden;
   background:
     linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .5)),
-    linear-gradient(135deg, rgba(220, 238, 231, .42), rgba(246, 219, 228, .28));
+    linear-gradient(135deg, rgba(220, 238, 231, .42), rgba(219, 229, 223, .28));
   transition:
     transform var(--motion-med) var(--ease-out),
     border-color var(--motion-med) ease,
@@ -885,7 +885,7 @@ h1 {
   padding-bottom: clamp(3rem, 5vw, 4rem);
   background:
     linear-gradient(115deg, rgba(255, 255, 255, .86), rgba(248, 251, 248, .62)),
-    linear-gradient(135deg, rgba(220, 238, 231, .45), rgba(246, 219, 228, .32));
+    linear-gradient(135deg, rgba(220, 238, 231, .45), rgba(219, 229, 223, .32));
 }
 
 .cart-section .section-head {
@@ -1220,7 +1220,7 @@ body.has-cart-sticky {
   padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 5rem);
   background:
     linear-gradient(115deg, rgba(255, 255, 255, .88), rgba(248, 251, 248, .58)),
-    linear-gradient(135deg, rgba(220, 238, 231, .52), rgba(246, 219, 228, .36));
+    linear-gradient(135deg, rgba(220, 238, 231, .52), rgba(219, 229, 223, .36));
 }
 
 .checkout-shell {
@@ -1715,7 +1715,7 @@ body.has-cart-sticky {
 .dark-band {
   background:
     linear-gradient(135deg, #101211, #1e1f1d 55%, #2a2226),
-    linear-gradient(90deg, rgba(220, 238, 231, .18), rgba(246, 219, 228, .16));
+    linear-gradient(90deg, rgba(220, 238, 231, .18), rgba(219, 229, 223, .16));
   color: var(--white);
   padding: 5rem;
 }

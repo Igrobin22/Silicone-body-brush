@@ -116,7 +116,7 @@
   sidebar.innerHTML = [
     '<div class="pf-mobile-sidebar-header">',
     '  <div class="pf-mobile-sidebar-brand">',
-    '    <strong>PureForm</strong>',
+    '    <strong><img class="rf-brand-image" src="assets/brand/rinseform-logo.svg?v=original-sage-3" alt="RinseForm" width="1040" height="220" decoding="async"></strong>',
     '    <span>Silicone brush set</span>',
     '  </div>',
     '  <button class="pf-mobile-sidebar-close" type="button" aria-label="Close navigation menu">&times;</button>',

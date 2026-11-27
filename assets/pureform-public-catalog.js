@@ -47,7 +47,7 @@
     {
       slug: 'pureform-4pc-set-grey',
       name: 'Grey 4-Piece Silicone Brush Set',
-      description: 'A complete PureForm silicone brush set in Grey, made for smoother cleansing, easier reach, and a fresher post-shower feel.',
+      description: 'A complete RinseForm silicone brush set in Grey, made for smoother cleansing, easier reach, and a fresher post-shower feel.',
       price: 80,
       discount: 0,
       discount_mode: 'ongoing',
@@ -61,7 +61,7 @@
     {
       slug: 'pureform-4pc-set-black',
       name: 'Black 4-Piece Silicone Brush Set',
-      description: 'The same four-piece PureForm shower routine in a clean Black finish, including back, body, scalp, and face tools.',
+      description: 'The same four-piece RinseForm shower routine in a clean Black finish, including back, body, scalp, and face tools.',
       price: 70,
       discount: 0,
       discount_mode: 'ongoing',
@@ -189,7 +189,8 @@
   function salePrice(item) {
     var price = toNumber(item && item.price, 0);
     var discount = isDiscountActive(item) ? Math.min(100, Math.max(0, toNumber(item.discount, 0))) : 0;
-    return Math.max(0, price * (1 - discount / 100));
+    // Match the checkout server: round each unit to fils before multiplying quantities.
+    return Math.round(Math.max(0, price * (1 - discount / 100)) * 100) / 100;
   }
 
   function normalizeListing(item) {
@@ -212,9 +213,9 @@
       id: slug,
       slug: slug,
       sourceSlug: rawSlug,
-      name: String(item && item.name || color + ' 4-Piece Silicone Brush Set').trim(),
-      description: String(item && item.description || '').trim(),
-      lead: String(item && item.description || '').trim(),
+      name: String(item && item.name || color + ' 4-Piece Silicone Brush Set').trim().replace(/\bPureForm\b/g, 'RinseForm'),
+      description: String(item && item.description || '').trim().replace(/\bPureForm\b/g, 'RinseForm'),
+      lead: String(item && item.description || '').trim().replace(/\bPureForm\b/g, 'RinseForm'),
       regularPrice: regularPrice,
       price: activePrice,
       discount: toNumber(item && item.discount, 0),
@@ -685,7 +686,7 @@
     .catch(function (error) {
       state.source = 'fallback';
       if (window.console && typeof window.console.warn === 'function') {
-        window.console.warn('PureForm catalog is using fallback data because Supabase listings could not be loaded.', error);
+        window.console.warn('RinseForm catalog is using fallback data because Supabase listings could not be loaded.', error);
       }
     })
     .then(function () {
