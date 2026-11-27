@@ -14,7 +14,10 @@
   var colors = { grey: 'Grey', black: 'Black', pink: 'Pink' };
   var assets = Object.create(null);
   var revision = 0;
-  var level = 1;
+  var changingColor = false;
+  var queuedColor = null;
+  var requestedColor = root.dataset.color;
+  var colorTransition = 0;
   var cleanup;
   var visible = false;
   var paused = false;
@@ -116,9 +119,12 @@
 
   function applyColor(color, images, instant) {
     clearTimeout(cleanup);
-    level += 1;
+    var transition = ++colorTransition;
+    instant = instant || preference.matches;
+    changingColor = !instant;
+    queuedColor = null;
     images.forEach(function (image) {
-      image.style.zIndex = String(level);
+      image.style.zIndex = '2';
       image.classList.add('is-visible');
     });
     root.dataset.color = color;
@@ -126,24 +132,49 @@
     root.dispatchEvent(new CustomEvent('pureform:scene-color-change', { bubbles: true, detail: { color: color } }));
     stage.setAttribute('aria-label', colors[color] + ' four-piece shower set floating above a stone pedestal, framed by gently swaying leaves');
     buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.floatColor === color)); });
-    options.setAttribute('aria-busy', 'false');
+    options.setAttribute('aria-busy', String(changingColor || requestedColor !== color));
     announce(instant ? '' : colors[color] + ' selected.');
     function clearPreviousColor() {
       parts.forEach(function (part) {
         part.querySelectorAll('[data-color-layer]').forEach(function (image) {
-          if (image.dataset.colorLayer !== color) image.classList.remove('is-visible');
+          if (image.dataset.colorLayer !== color) {
+            // Reset covered layers immediately, rather than leaving a second fade
+            // running underneath the next selection.
+            image.style.transition = 'none';
+            image.classList.remove('is-visible');
+            image.style.zIndex = '0';
+          } else image.style.zIndex = '1';
         });
       });
+      function readyForNextColor() {
+        if (transition !== colorTransition) return;
+        parts.forEach(function (part) {
+          part.querySelectorAll('[data-color-layer]').forEach(function (image) { image.style.transition = ''; });
+        });
+        changingColor = false;
+        var next = queuedColor;
+        queuedColor = null;
+        if (next && next.color === requestedColor && next.color !== root.dataset.color) {
+          applyColor(next.color, next.images, false);
+        } else options.setAttribute('aria-busy', String(requestedColor !== root.dataset.color));
+      }
+      if (instant) readyForNextColor();
+      else {
+        // Paint the covered layers at zero opacity before one can fade back in.
+        requestAnimationFrame(function () { requestAnimationFrame(readyForNextColor); });
+      }
     }
     if (instant) clearPreviousColor();
-    else cleanup = setTimeout(clearPreviousColor, preference.matches ? 0 : 460);
+    else cleanup = setTimeout(clearPreviousColor, 460);
   }
 
   function switchColor(color) {
     if (!Object.prototype.hasOwnProperty.call(colors, color)) return;
     var current = ++revision;
+    requestedColor = color;
+    queuedColor = null;
     if (color === root.dataset.color) {
-      options.setAttribute('aria-busy', 'false');
+      options.setAttribute('aria-busy', String(changingColor));
       announce('');
       return;
     }
@@ -151,11 +182,18 @@
     announce('Loading ' + colors[color] + '…');
     prepareColor(color).then(function (images) {
       if (current !== revision) return;
+      // Finish one dissolve at a time; repeated taps replace only the queued
+      // selection, never promote an already-opaque layer halfway through a fade.
+      if (changingColor && !preference.matches) {
+        queuedColor = { color: color, images: images };
+        return;
+      }
       // Leave the previous colour opaque under the incoming one: no blank flash.
       applyColor(color, images, false);
     }).catch(function () {
       if (current !== revision) return;
-      options.setAttribute('aria-busy', 'false');
+      requestedColor = root.dataset.color;
+      options.setAttribute('aria-busy', String(changingColor));
       announce('This color could not load. Your current scene is still here. Choose the color to retry.', true);
     });
   }
@@ -206,7 +244,15 @@
     motion.hidden = false;
     motion.addEventListener('click', function () { paused = !paused; updateMotion(); });
   }
-  preference.addEventListener('change', updateMotion);
+  preference.addEventListener('change', function () {
+    if (preference.matches && changingColor) {
+      var next = queuedColor;
+      var color = next ? next.color : root.dataset.color;
+      var images = next ? next.images : parts.map(function (part) { return part.querySelector('[data-color-layer="' + color + '"]'); });
+      applyColor(color, images, true);
+    }
+    updateMotion();
+  });
   document.addEventListener('visibilitychange', updateMotion);
   window.addEventListener('pagehide', function () { visible = false; updateMotion(); });
   window.addEventListener('pageshow', function () {
