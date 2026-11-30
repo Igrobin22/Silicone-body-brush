@@ -199,10 +199,11 @@
   }
 
   function updateMotion() {
-    root.dataset.motion = !introHolding && !preference.matches && !paused && visible && !document.hidden ? 'running' : 'paused';
-    motion.disabled = preference.matches;
+    var designOff = root.dataset.designMotion === 'off';
+    root.dataset.motion = !introHolding && !preference.matches && !designOff && !paused && visible && !document.hidden ? 'running' : 'paused';
+    motion.disabled = preference.matches || designOff;
     motion.setAttribute('aria-pressed', String(paused));
-    motionLabel.textContent = preference.matches ? 'Motion reduced' : paused ? 'Resume motion' : 'Pause motion';
+    motionLabel.textContent = preference.matches ? 'Motion reduced' : designOff ? 'Motion off' : paused ? 'Resume motion' : 'Pause motion';
   }
 
   if (introHolding) {
@@ -254,6 +255,7 @@
     updateMotion();
   });
   document.addEventListener('visibilitychange', updateMotion);
+  document.addEventListener('pureform:design-motion-change', updateMotion);
   window.addEventListener('pagehide', function () { visible = false; updateMotion(); });
   window.addEventListener('pageshow', function () {
     if (observer) { observer.unobserve(stage); observer.observe(stage); }

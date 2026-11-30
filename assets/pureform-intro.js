@@ -358,6 +358,7 @@
 
   document.addEventListener('keydown', onKeydown);
   document.addEventListener('visibilitychange', onVisibility);
+  document.addEventListener('pureform:design-skip-intro', finish);
   window.addEventListener('pagehide', finish);
   window.addEventListener('pagereveal', onPageReveal);
   reduced.addEventListener('change', onPreference);

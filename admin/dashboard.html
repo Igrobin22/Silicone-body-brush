@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="../assets/brand/rinseform-touch-icon.png">
   <meta name="theme-color" content="#202522">
   <meta name="application-name" content="RinseForm">
+  <link rel="stylesheet" href="../assets/rinseform-admin-editor.css?v=1">
 </head>
 <body class="admin-page" data-admin-page="dashboard">
   <main id="adminApp" class="admin-app">
@@ -39,6 +40,7 @@
           <a class="nav-tab" data-view="listings" href="dashboard.html?view=listings">Listings</a>
           <a class="nav-tab" data-view="photos" href="dashboard.html?view=photos">Photos</a>
           <a class="nav-tab" data-view="images" href="dashboard.html?view=images">Image editor</a>
+          <a class="nav-tab" data-view="editor" href="dashboard.html?view=editor">Website editor</a>
           <a class="nav-tab" data-view="content" href="dashboard.html?view=content">Site Content</a>
         </nav>
         <div class="admin-user">
@@ -381,6 +383,10 @@
           <div id="websiteImages"></div>
         </section>
 
+        <section id="websiteEditorPanel" class="view-panel" aria-labelledby="websiteEditorHeading" hidden>
+          <div id="websiteEditorRoot"></div>
+        </section>
+
         <section id="contentPanel" class="view-panel" aria-labelledby="contentHeading" hidden>
           <div class="section-head split">
             <div>
@@ -468,6 +474,9 @@
   <script src="../assets/pureform-supabase-config.js" defer></script>
   <script src="../assets/pureform-photo-archive.js?v=complete-photo-links" defer></script>
   <script src="../assets/pureform-site-images.js" defer></script>
-  <script src="../assets/pureform-admin.js?v=rinseform-1" defer></script>
+  <script src="../assets/rinseform-design-model.js?v=1" defer></script>
+  <script src="../assets/rinseform-design-store.js?v=1" defer></script>
+  <script src="../assets/rinseform-admin-editor.js?v=1" defer></script>
+  <script src="../assets/pureform-admin.js?v=website-editor-1" defer></script>
 </body>
 </html>

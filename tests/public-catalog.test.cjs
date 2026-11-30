@@ -207,7 +207,8 @@ test('the shared catalog loads before the cart and storefront headers show the d
     assert.equal(catalogScripts.length, 1, file);
     const catalogScript = catalogScripts[0].index;
     assert.ok(html.indexOf('src="assets/pureform-supabase-config.js"') < catalogScript, file);
-    assert.ok(catalogScript < html.indexOf('src="assets/pureform-cart.js"'), file);
+    const cartScript = html.match(/src="assets\/pureform-cart\.js(?:\?v=[\w-]+)?"/);
+    assert.ok(cartScript && catalogScript < cartScript.index, file);
     if (file !== 'checkout.html') assert.match(html, /class="promo-message">Free UAE delivery with 2\+ sets<\/div>/, file);
   }
 });

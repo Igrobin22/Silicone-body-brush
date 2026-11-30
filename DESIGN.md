@@ -440,6 +440,34 @@ export provenance live in the local 3D workspace.
 
 ## Do's and Don'ts
 
+### Admin website editor
+
+The Website editor is a separate admin view alongside the unchanged Photos and
+Image editor views. Use a page element list, real-width iframe preview and a
+plain-language inspector for text, links, photos, spacing, layout, typography,
+colors, borders, visibility and motion. Keep the white/sage workspace consistent
+with the existing admin, with clearly labeled fields, visible focus, and 44px
+touch controls on phones. Smaller admin screens stack the preview and inspector.
+
+All-screen values form the base. Phone (0–600px), tablet (601–1000px), desktop
+(1001px+) and owner-defined inclusive width ranges override only edited values.
+The preview accepts 280–4000px widths and scales the display without changing
+the iframe's actual layout width. Offer an expanded editor view on laptops.
+Cart and checkout use an in-memory sample set in editor frames, isolated from
+the real shopping cart. Form styles can change; field values remain functional.
+Pause motion for inspection; provide replay
+for selected animations, while respecting reduced-motion preferences.
+
+Drafts autosave privately in the current browser, scoped to the admin and project.
+Undo/redo coalesces typing into field edits. Publishing is explicit and atomic,
+uses the existing admin-only content write policies, and checks the original
+updated_at value so a stale tab cannot overwrite another publication. Preserve
+drafts on failure and offer export/import plus a previous-publication backup in
+the current browser. Read published styles on every storefront page; safe
+defaults remain when no design exists. Never accept raw HTML, JavaScript or CSS.
+Keep catalog prices, stock and transaction data authoritative. Preview clicks
+must not create carts, orders, account actions or payments.
+
 - Do keep product imagery large, inspectable, and central to the first screen.
 - Do use restrained sage and neutral accents over white surfaces. Keep Pink limited to the actual product and its swatch.
 - Do keep CTAs dark, clear, and limited to the main action per section.

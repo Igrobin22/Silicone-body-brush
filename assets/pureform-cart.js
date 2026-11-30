@@ -2,7 +2,10 @@
   'use strict';
 
   var storageKey = 'pureform.cart.v1';
-  var memoryCart = [];
+  // Editor frames use a sample cart in memory so checkout can be styled without
+  // reading or changing the owner's real saved shopping cart.
+  var editorPreview = Boolean(window.location && window.parent && window.parent !== window && /(?:^|[?&])pf_editor=[a-zA-Z0-9-]{16,80}(?:&|$)/.test(window.location.search));
+  var memoryCart = editorPreview ? [{ id: 'pureform-4pc-set-grey', quantity: 1 }] : [];
 
   var fallbackCatalog = {
     'pureform-4pc-set-grey': {
@@ -118,6 +121,7 @@
   }
 
   function readCart() {
+    if (editorPreview) return memoryCart.slice();
     try {
       var parsed = JSON.parse(localStorage.getItem(storageKey) || '[]');
       return Array.isArray(parsed) ? parsed : [];
@@ -157,7 +161,7 @@
     memoryCart = cleanItems.slice();
 
     try {
-      localStorage.setItem(storageKey, JSON.stringify(cleanItems));
+      if (!editorPreview) localStorage.setItem(storageKey, JSON.stringify(cleanItems));
     } catch (error) {
       memoryCart = cleanItems.slice();
     }

@@ -38,14 +38,14 @@
   }
 
   async function refresh() {
-    if (!active || preference.matches) {
+    if (!active || preference.matches || root.classList.contains('rf-design-no-smooth')) {
       destroy();
       return;
     }
     if (!scroll) {
       if (root.classList.contains('pf-intro-active')) return;
       await loadLibrary();
-      if (!active || preference.matches || !window.Lenis) return;
+      if (!active || preference.matches || root.classList.contains('rf-design-no-smooth') || !window.Lenis) return;
       if (!scroll) {
         scroll = new window.Lenis({
           duration: settings.duration,

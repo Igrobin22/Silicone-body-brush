@@ -12,7 +12,7 @@
   var ORDER_STATUS_OPTIONS = ['new', 'confirmed', 'packing', 'shipped', 'completed', 'cancelled'];
   var PAYMENT_STATUS_OPTIONS = ['pending', 'requires_payment', 'paid', 'failed', 'refunded', 'cancelled'];
   var FULFILLMENT_STATUS_OPTIONS = ['unfulfilled', 'reserved', 'packed', 'shipped', 'delivered', 'cancelled'];
-  var VALID_ADMIN_VIEWS = ['overview', 'orders', 'listings', 'photos', 'images', 'content'];
+  var VALID_ADMIN_VIEWS = ['overview', 'orders', 'listings', 'photos', 'images', 'editor', 'content'];
   var PHOTO_BUCKET = 'product-photos';
   var MAX_PHOTOS = 24;
   var MAX_PHOTO_BYTES = 8 * 1024 * 1024;
@@ -87,6 +87,7 @@
       listings: document.getElementById('listingsPanel'),
       photos: document.getElementById('photosPanel'),
       images: document.getElementById('imagesPanel'),
+      editor: document.getElementById('websiteEditorPanel'),
       content: document.getElementById('contentPanel')
     };
     els.statsGrid = document.getElementById('statsGrid');
@@ -280,7 +281,7 @@
       svg.setAttribute('stroke-linejoin', 'round');
       svg.setAttribute('aria-hidden', 'true');
       svg.classList.add('workspace-icon');
-      svg.innerHTML = paths[name];
+      svg.innerHTML = paths[name] || paths.content;
       return svg;
     }
     els.navTabs.forEach(function (link) { link.prepend(icon(link.dataset.view)); });
@@ -613,6 +614,7 @@
   }
 
   function showAuth() {
+    if (window.RinseFormWebsiteEditor) window.RinseFormWebsiteEditor.disconnect();
     if (isDashboardPage()) {
       redirectToLogin();
       return;
@@ -666,6 +668,7 @@
       listings: 'Listings',
       photos: 'Photos',
       images: 'Website images',
+      editor: 'Website editor',
       content: 'Site Content'
     };
 
@@ -690,6 +693,7 @@
 
     if (view === 'photos') renderPhotoLibrary();
     if (view === 'images') renderWebsiteImages();
+    if (view === 'editor' && window.RinseFormWebsiteEditor) requestAnimationFrame(function () { window.RinseFormWebsiteEditor.resize(); });
 
     if (!options.skipRoute) {
       updateAdminRoute(Object.assign({}, options, { view: view }));
@@ -936,7 +940,34 @@
     renderOrdersTable();
     renderListingsTable();
     renderContentTable();
+    connectWebsiteEditor();
     if (!hasUnsavedEditor() && !state.photoUploadPending) applyRouteSelection();
+  }
+
+  function connectWebsiteEditor() {
+    if (!window.RinseFormWebsiteEditor || !state.supabase || !state.profile || state.profile.role !== 'admin') return;
+    window.RinseFormWebsiteEditor.connect({
+      client: state.supabase,
+      userId: state.profile.id,
+      project: loadConfig().url,
+      publishedRow: state.contentBlocks.find(function (block) { return block.key === 'website.design.v1'; }) || null,
+      choosePhoto: function (callback) { openPhotoPicker({ type: 'website-editor', onSelect: callback }); },
+      uploadPhoto: async function (file) {
+        if (!state.session || !state.profile || state.profile.role !== 'admin') throw new Error('Sign in as a store admin to upload a photo.');
+        var userId = state.session.user.id;
+        var blob = await prepareListingPhoto(file);
+        if (!state.session || state.session.user.id !== userId) throw new Error('Sign in again before uploading.');
+        var path = userId + '/pureform-4pc-set-grey/website-' + window.crypto.randomUUID() + '.webp';
+        var bucket = state.supabase.storage.from(PHOTO_BUCKET);
+        var result = await bucket.upload(path, blob, { contentType: 'image/webp', cacheControl: '31536000', upsert: false });
+        if (result.error) throw new Error('This photo could not upload. Check your connection and try again.');
+        return bucket.getPublicUrl(path).data.publicUrl;
+      },
+      onPublished: function (row) {
+        state.contentBlocks = state.contentBlocks.filter(function (block) { return block.key !== 'website.design.v1'; }).concat([row]);
+        renderContentTable();
+      }
+    });
   }
 
   function renderStats() {
@@ -2164,6 +2195,13 @@
     groups.push({ name: 'Saved website images', photos: state.contentBlocks.filter(function (block) {
       return block.key.startsWith('image.') && resolvePhotoLink(block.value);
     }).map(function (block) { return block.value; }) });
+    var design = state.contentBlocks.find(function (block) { return block.key === 'website.design.v1'; });
+    if (design && window.RinseFormDesignModel) {
+      try {
+        var savedDesign = window.RinseFormDesignModel.normalize(design.value);
+        groups.push({ name: 'Website editor photos', photos: savedDesign.rules.flatMap(function (rule) { return Object.values(rule.content).map(function (content) { return content.src; }).filter(Boolean); }) });
+      } catch (_) { /* The regular photo library remains available. */ }
+    }
     return groups;
   }
 
@@ -2218,6 +2256,11 @@
     var value = parsed.origin === base.origin && parsed.pathname.startsWith(base.pathname + 'assets/')
       ? parsed.pathname.slice(base.pathname.length) : url;
     els.photoPicker.close();
+
+    if (target.type === 'website-editor') {
+      target.onSelect(value);
+      return;
+    }
 
     if (target.type === 'site') {
       var key = 'image.' + target.slot.id;

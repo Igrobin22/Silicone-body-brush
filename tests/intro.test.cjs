@@ -10,7 +10,7 @@ const source = read('assets/pureform-intro.js');
 const gate = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(match => match[1].includes('pf_intro_seen'))[1];
 
 function visit({ address = 'https://pureform.test/index.html', storage = new Map(), type = 'navigate',
-  reduced = false, hidden = false, blockedStorage = false } = {}) {
+  reduced = false, hidden = false, blockedStorage = false, savedDesign = null } = {}) {
   const classes = new Set();
   vm.runInNewContext(gate, {
     URLSearchParams,
@@ -19,6 +19,7 @@ function visit({ address = 'https://pureform.test/index.html', storage = new Map
     performance: { getEntriesByType: () => [{ type }] },
     document: { hidden, documentElement: { classList: { add: value => classes.add(value) } } },
     matchMedia: () => ({ matches: reduced }),
+    localStorage: { getItem: () => savedDesign ? JSON.stringify(savedDesign) : null },
     sessionStorage: {
       getItem(key) {
         if (blockedStorage) throw new Error('Storage unavailable');
@@ -51,6 +52,12 @@ test('intro respects motion preference, direct links and unavailable browser sto
     'policy.html', 'contact.html', 'cart.html', 'checkout.html', 'admin/index.html', 'faq.html']) {
     assert.doesNotMatch(read(file), /pureform-intro/, file);
   }
+});
+
+test('the website editor preview and a published intro-off setting skip the intro', () => {
+  assert.equal(visit({ address: 'https://pureform.test/?pf_editor=preview-1234567890' }), false);
+  assert.equal(visit({ savedDesign: { settings: { introEnabled: false } } }), false);
+  assert.equal(visit({ savedDesign: { settings: { introEnabled: true } } }), true);
 });
 
 function readTimeline() {

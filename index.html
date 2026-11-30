@@ -10,7 +10,8 @@
       const params = new URLSearchParams(location.search);
       const navigation = performance.getEntriesByType('navigation')[0];
       const forced = params.get('intro') === '1';
-      if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      const savedDesign = JSON.parse(localStorage.getItem('rinseform.design.published.v1') || 'null');
+      if (!params.has('pf_editor') && savedDesign?.settings?.introEnabled !== false && Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
           !document.hidden && !location.hash && !params.has('payment') && !params.has('session_id') &&
           (forced || (!sessionStorage.getItem('pf_intro_seen') && (!navigation || navigation.type === 'navigate')))) {
         sessionStorage.setItem('pf_intro_seen', '1');
@@ -18,7 +19,7 @@
       }
     } catch (_) { /* A browser without storage can go directly to the hero. */ }
   </script>
-  <script src="assets/pureform-intro.js?v=motion-shapes" onerror="document.documentElement.classList.remove('pf-intro-active')"></script>
+  <script src="assets/pureform-intro.js?v=website-editor-1" onerror="document.documentElement.classList.remove('pf-intro-active')"></script>
   <link rel="stylesheet" href="assets/pureform-intro.css?v=motion-shapes">
   <link rel="icon" href="favicon.svg?v=rinseform-1" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,11 +260,13 @@
   <script src="assets/pureform-site-images.js"></script>
   <script src="assets/pureform-image-overrides.js" defer></script>
   <script src="assets/pureform-public-catalog.js?v=rinseform-1"></script>
-  <script src="assets/pureform-cart.js"></script>
+  <script src="assets/pureform-cart.js?v=website-editor-1"></script>
   <script src="assets/pureform-combo.js" defer></script>
   <script src="assets/pureform-store-flow.js" defer></script>
-  <script src="assets/pureform-scroll.js" defer></script>
-  <script src="assets/pureform-floating-scene.js?v=stable-color-fade" defer></script>
+  <script src="assets/pureform-scroll.js?v=website-editor-1" defer></script>
+  <script src="assets/pureform-floating-scene.js?v=website-editor-1" defer></script>
   <script src="assets/pureform-customer-auth.js?v=rinseform-1" defer></script>
+  <script src="assets/rinseform-design-model.js?v=1" defer></script>
+  <script src="assets/rinseform-design-runtime.js?v=1" defer></script>
 </body>
 </html>
