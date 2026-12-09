@@ -234,6 +234,21 @@ test('cancelled payment leaves cart intact without verifying or claiming success
   assert.equal(page.history[0][2], '/checkout.html');
 });
 
+test('only sandbox checkout announces test mode before customers enter their details', async () => {
+  for (const payment_mode of ['sandbox', 'live', undefined]) {
+    const page = fixture({ setup: { configured: true, shipping_total: 10, free_shipping_min_sets: 2, currency: 'AED', payment_mode } });
+    await settle();
+    assert.equal(page.setupCalls.length, 1);
+    assert.equal(page.calls.length, 0);
+    assert.equal(page.ids.checkoutMode.hidden, false);
+    if (payment_mode === 'sandbox') {
+      assert.match(page.ids.checkoutMode.textContent, /Test checkout is active/);
+    } else {
+      assert.equal(page.ids.checkoutMode.textContent, '');
+    }
+  }
+});
+
 test('delivery continues to an accurate review without creating an order or payment session', async () => {
   const page = fixture();
   page.formValues.notes = 'Call at the building entrance.';
@@ -251,7 +266,7 @@ test('delivery continues to an accurate review without creating an order or paym
   assert.equal(page.ids.checkoutPaymentProgress.getAttribute('aria-current'), 'step');
   assert.equal(page.ids.checkoutDeliveryProgress.getAttribute('aria-current'), undefined);
   assert.equal(page.calls.length, 0);
-  assert.equal(page.setupCalls.length, 0);
+  assert.equal(page.setupCalls.length, 1);
   assert.equal(page.checkoutStorage.size, 0);
   assert.deepEqual(page.redirects, []);
 });
@@ -296,7 +311,7 @@ test('changed contact data or discount codes must be reviewed again before a ses
   page.ids.discountCode.value = 'EXAMPLE';
   await page.submit();
   assert.equal(page.calls.length, 0);
-  assert.equal(page.setupCalls.length, 0);
+  assert.equal(page.setupCalls.length, 1);
 });
 
 test('invalid delivery fields remain editable and cannot start a payment session', async () => {
@@ -337,7 +352,7 @@ test('checkout sends only canonical quantities and blocks duplicate submissions'
   page.window.dispatchEvent({ type: 'pureform:cart-change' });
   assert.equal(page.ids.checkoutSubmit.disabled, true);
   assert.equal(page.calls.length, 1);
-  assert.equal(page.setupCalls.length, 1);
+  assert.equal(page.setupCalls.length, 2);
   const payload = JSON.parse(page.calls[0][1].body);
   assert.deepEqual(payload.line_items, [{ id: grey, quantity: 2 }]);
   assert.equal(payload.country, 'United Arab Emirates');
@@ -370,7 +385,7 @@ test('Back from hosted payment restores checkout and reopens the same session wi
   assert.equal(page.redirects.length, 1);
   await page.submit();
   assert.equal(page.calls.length, 1);
-  assert.equal(page.setupCalls.length, 1);
+  assert.equal(page.setupCalls.length, 2);
   assert.deepEqual(page.redirects, ['https://checkout.stripe.com/c/pay/fixture', 'https://checkout.stripe.com/c/pay/fixture']);
 });
 
@@ -472,7 +487,7 @@ test('known stock shortages block forced checkout submissions and recover after 
   assert.match(page.ids.checkoutStatus.textContent, /no longer available/);
   await page.submit();
   assert.equal(page.calls.length, 0);
-  assert.equal(page.setupCalls.length, 0);
+  assert.equal(page.setupCalls.length, 1);
   page.cart.setQuantity(grey, 1);
   assert.equal(page.ids.checkoutSubmit.disabled, false);
   assert.equal(page.ids.checkoutStatus.textContent, '');
