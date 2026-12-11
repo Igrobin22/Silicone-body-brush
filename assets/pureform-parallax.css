@@ -25,15 +25,6 @@
     .home-hero .float-product-plane { --pf-depth: calc(var(--pf-depth-tools) - var(--pf-depth-backdrop)); }
     .home-hero .home-hero-leaf-anchor { --pf-depth: var(--pf-depth-leaves); }
 
-    .home-tools { view-timeline: --pf-tools-depth block; }
-    .home-tools .home-tool-media img {
-      --pf-depth: -24px;
-      animation: pf-photo-depth 1ms linear both;
-      animation-timeline: --pf-tools-depth;
-      animation-range: entry 0% exit 100%;
-    }
-    .home-tools > :nth-child(even) .home-tool-media img { --pf-depth: -36px; }
-
     /* The phone's horizontal photo strip keeps its complete, uncropped images. */
     @media (min-width: 1001px) {
       .home-lifestyle { view-timeline: --pf-ritual-depth block; }
@@ -49,8 +40,6 @@
 
     @media (max-width: 1000px) {
       .home-page { --pf-depth-backdrop: 48px; --pf-depth-tools: -48px; --pf-depth-leaves: -120px; }
-      .home-tools .home-tool-media img { --pf-depth: -12px; }
-      .home-tools > :nth-child(even) .home-tool-media img { --pf-depth: -20px; }
     }
 
     .pf-intro-active .home-hero :is(.home-hero-backdrop, .float-scene-artboard, .float-product-plane, .home-hero-leaf-anchor) {
@@ -58,7 +47,7 @@
     }
 
     .home-page:has([data-float-motion][aria-pressed="true"])
-    :is(.home-hero-backdrop, .float-scene-artboard, .float-product-plane, .home-hero-leaf-anchor, .home-tool-media img, .home-lifestyle-shot img) {
+    :is(.home-hero-backdrop, .float-scene-artboard, .float-product-plane, .home-hero-leaf-anchor, .home-lifestyle-shot img) {
       animation-play-state: paused;
     }
   }

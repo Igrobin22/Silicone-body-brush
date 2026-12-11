@@ -17,6 +17,16 @@
     return '';
   }
 
+  // Saved originals can be many megabytes; deliver a bounded copy without cropping.
+  function deliveryUrl(value, key) {
+    var url = new URL(value);
+    var rawUpload = /^(\/[^/]+\/image\/upload\/)(v\d+\/)/;
+    if (url.hostname !== 'res.cloudinary.com' || url.port || url.search || url.hash) return value;
+    var width = key.indexOf('hero-background') === 0 ? 2400 : 1400;
+    url.pathname = url.pathname.replace(rawUpload, '$1f_auto,q_auto,c_limit,w_' + width + '/$2');
+    return url.href;
+  }
+
   function applyImage(element) {
     var key = element.dataset.pfImage;
     var url = overrides.get(key);
@@ -66,7 +76,7 @@
     rows.forEach(function (row) {
       var key = String(row.key).slice(6);
       var url = safePhotoUrl(row.value);
-      if (known.has(key) && url) overrides.set(key, url);
+      if (known.has(key) && url) overrides.set(key, deliveryUrl(url, key));
     });
     if (!overrides.size) return;
     applyWithin(document);

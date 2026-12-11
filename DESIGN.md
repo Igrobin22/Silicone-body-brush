@@ -4,14 +4,16 @@ name: RinseForm Rinse Drop
 description: A soft, hygienic product-commerce design system for the RinseForm silicone body brush website.
 colors:
   primary: "#202522"
+  brand: "#426B83"
   secondary: "#666660"
   muted: "#AAA9A4"
   surface: "#FFFFFF"
-  surface-soft: "#F8F8F6"
+  surface-soft: "#F7F9FA"
   surface-muted: "#EEEEEC"
   border: "#E8E9E6"
   wash: "#E7F0F0"
-  sage: "#DBE5DF"
+  sage: "#E3ECE6"
+  accent: "#E6EEF3"
   stone: "#9AA8A1"
   rose: "#EDF2EF"
   mint: "#DCEEE7"
@@ -69,7 +71,7 @@ components:
     height: 72px
     padding: 24px
   button-primary:
-    backgroundColor: "{colors.primary}"
+    backgroundColor: "{colors.brand}"
     textColor: "{colors.surface}"
     typography: "{typography.button}"
     rounded: "{rounded.full}"
@@ -103,7 +105,7 @@ The design personality is soft spa minimalism: white space, delicate glass-like 
 
 ## Colors
 
-Use high-contrast neutrals as the backbone. `primary` is near-black for headings, nav, prices, and the main action. `secondary` and `muted` carry body copy, captions, metadata, and secondary navigation.
+Use high-contrast neutrals as the backbone. `primary` is charcoal for headings, nav and prices. The current Coastal blue trial uses `brand` (#426B83) for the droplet and main shopping actions, with white labels, a pale blue-grey accent (#E6EEF3) and a near-white background (#F7F9FA). Keep blue restrained to these accents rather than dominant blocks. `secondary` and `muted` carry body copy, captions, metadata, and secondary navigation.
 
 The supporting palette uses softened bath and skincare tones: `sage`, `stone`, `wash`, and `mint`. These colors should appear as atmospheric gradients, small accents, swatches, or background washes. Keep them pale and spacious; do not turn them into saturated brand blocks.
 
@@ -133,7 +135,7 @@ set details, above the primary action and a restrained row of product facts.
 
 Lead with product imagery. The homepage hero uses the owner's floating colour studio edge to edge, with no outer spacing, border, rounded frame, white wash, gradient overlay or background mask. Fit its height to the opening viewport beneath the actual 106px desktop or 72px mobile header, so all four tools and the colour buttons are visible immediately. Preserve the 1620:971 product artboard and every brush's natural proportions; never stretch a photo to fill the hero. Desktop uses a horizontally outpainted panoramic version of the empty background, with proportional cover sizing. Phones retain the original background with proportional cropping. Keep the arch and pedestal stationary, brushes gently floating and leaves swaying. On desktop, place the original "Soft touch. Deep clean. Every day." headline and description near the middle left. Constrain the copy and purchase group to the outer desktop columns so the centre stays open for the products. Limit the desktop scene height relative to its width to preserve space beside the arch on tall windows. Put the selected set label and shopping buttons in the right column, with set facts below on taller screens. Use the display font for the label and show prices in the collection and product pages. Stack the buttons within that column on narrower desktops. Compact windows simplify supporting copy and facts. Move the desktop canopy to the top-right to keep text clear without obscuring the photograph. Place Grey / Black / Pink buttons over the bottom of the scene and a quiet pause control in its upper-right corner. The selected colour supplies the label and the admin-backed Shop the Set destination; unavailable or hidden colours link to the collection instead. Phones place the headline over the top of the scene, all four tools below it, colour buttons inside the bottom edge, and a compact purchase panel below the image. Center the selected set label and Shop the Set button above one divided row of four facts. Omit the studio caption on mobile and the hero review shortcut. Keep delivery, four-piece set information and support links in a quiet strip beneath the facts. Colour switching preserves scale, position and the motion timeline. Keep the neutral, mint and rose brand system.
 
-Use one homepage collection, followed by the four included tools, a compact lifestyle photo row, customer notes, and practical delivery/payment/support questions. Avoid repeating the same three products or displaying unconfigured promotion codes. Section layouts are unframed, with restrained borders and shared horizontal gutters.
+Use one homepage collection, followed by the full-set campaign band, the four included tools, the care campaign band, a compact lifestyle photo row, customer notes, and practical delivery/payment/support questions. Avoid repeating the same three products or displaying unconfigured promotion codes. Section layouts are unframed, with restrained borders and shared horizontal gutters.
 
 Hero color fades finish one dissolve at a time. Rapid taps retain only the latest pending color; decode all four replacement images before switching. Keep the outgoing set opaque underneath, reset covered color layers without an extra fade, and paint their hidden state before reusing them. Never recreate the moving product wrappers or restart their floating animation. Reduced motion changes colors directly.
 
@@ -179,7 +181,7 @@ Use a compact 1 + 1 combo offer below the catalog and product purchase area, wit
 
 For local design testing only, `?demo=activity` may add separately labeled Demo data below the real product figures. Enable it only on loopback hosts, never public domains or checkout/admin pages. Sample viewers, sold counts and stock are read-only fixtures with a persistent preview clock, explicit pause/reset/exit controls and a reduced-motion pause. They must not change the catalog, cart, structured data, backend or checkout, or replace real metrics. The original hero is unchanged.
 
-Reserve large display typography for the homepage hero. Information-page titles use 40px on desktop and 28px on mobile; section headings use 32px and 26px. Checkout headings remain at 24px to 26px. Supporting hero images are capped at 260px on desktop and 180px on mobile, and customer photos at 200px to 220px. Main product galleries and collection imagery remain large enough to inspect.
+Reserve large display typography for the homepage hero. Information-page titles use 40px on desktop and 28px on mobile; section headings use 32px and 26px. On the homepage only, section headings scale from 28px on phones to 40px, and the two campaign bands may reach 64px. Checkout headings remain at 24px to 26px. Supporting hero images are capped at 260px on desktop and 180px on mobile, and customer photos at 200px to 220px. Main product galleries and collection imagery remain large enough to inspect.
 
 Use section padding around 5rem on desktop and reduce gradually on mobile. Keep repeated product and review cards on predictable grids with stable dimensions so hover states do not shift the layout.
 
@@ -188,6 +190,23 @@ reserving space beneath the header and breadcrumb for the thumbnail row and
 caption. Show the complete photo with contained sizing, and keep enlargement
 available. On phones, reserve space for the smaller thumbnail row without a
 caption. Resizing the window must preserve the visible gallery controls.
+
+### Homepage campaign bands
+
+Added 11 December 2026 after the owner liked the Tooletries store. Borrow its
+structure (one short message, one large product photo, one action per band),
+never its yellow, packaging, humour, lettering or claims.
+
+- The full-set band uses `--rf-action` with white text and the grey stone-shelf
+  photo. The care band uses `--rf-accent` and the rinsing photo, and holds the
+  three care points with the `#features` anchor.
+- Bands run edge to edge, with copy aligned to the shared gutters. Below 821px
+  the photo stacks above the copy. Limit the homepage to these two bands.
+- Both photos are AI-styled scenes: keep the "Digitally styled scene." note and
+  keep them out of reviews. Admin > Image editor can replace them through the
+  `campaign-set` and `campaign-care` slots.
+- The four tool photos fill matching rounded square tiles and show the whole
+  photo, so they do not use scroll depth.
 
 ## Elevation & Depth
 
@@ -229,10 +248,10 @@ Their artboard follows the backdrop exactly, so shadows remain fixed on the
 pedestal; disable their scale and opacity breathing animation. Product movement
 is relative to that ground plane. The backdrop stays proportionally sized; its exposed top lies
 above the sticky header, and its lower edge stays clipped within the scene.
-Keep text and buying controls on their normal page plane. Use 24–36px of depth
-on included-tool photos and 36–64px on desktop lifestyle photos. Preserve
+Keep text and buying controls on their normal page plane. Use 36–64px of depth
+on desktop lifestyle photos; included-tool tiles stay still. Preserve
 every image's proportions and complete crop. Phones use 48px / -48px / -120px
-for background / tools / leaves, 12–20px on tool photos, and retain the normal
+for background / tools / leaves, and retain the normal
 horizontal lifestyle strip. The hero motion control pauses the scroll effects
 too. Disable parallax during the intro and for reduced motion; browsers without
 both scroll timelines and animation ranges retain the normal layout. Do not
@@ -246,13 +265,20 @@ When a native page transition starts before deferred section setup has finished,
 Use the Atelier North reference's eased wheel scrolling on public storefront
 pages, with the locally served Lenis 1.3.26 distribution, a 1.2-second duration
 and cubic ease-out. Keep touch input native and skip smoothing for reduced
-motion. Pause page scrolling for the opening intro, mobile navigation and
+motion. Run its animation frames only while a wheel gesture is easing, so idle
+pages do no work, and do not load it on touch-only devices. Pause page scrolling for the opening intro, mobile navigation and
 modal dialogs. Nested scroll areas, forms and keyboard navigation remain
 usable. Keep CSS scroll behavior automatic so reloads, fragment destinations
 and browser history restore directly. Never force a reload to the top or
 replace browser history restoration. Admin keeps its normal scrolling.
 
 Exclude animated targets and replaceable catalog grids from scroll anchoring, without turning anchoring off for the entire document. Lay out this small storefront's sections normally; do not apply generic content-visibility placeholders with guessed section heights, which shift restored positions as content renders. Keep below-fold photos lazy-loaded. Tool-photo frames use shrinkable grid tracks and bounded images, so their fixed responsive height never lets a photo overlap its label.
+
+Ease native disclosures open and closed in about 260ms with CSS
+`::details-content`; unsupported browsers and reduced motion toggle instantly.
+The combo and cart delivery offers appear after the checkout rule is confirmed:
+open their space over 360ms instead of jumping the content below. Their prices
+and buttons do not animate separately.
 
 ### Customer accounts
 
@@ -449,6 +475,17 @@ colors, borders, visibility and motion. Keep the white/sage workspace consistent
 with the existing admin, with clearly labeled fields, visible focus, and 44px
 touch controls on phones. Smaller admin screens stack the preview and inspector.
 
+Keep Brand colors separate from element styling. Its five global controls change
+the original droplet, logo lettering, primary buttons, soft accents and page
+background at every screen size. Offer the current Coastal blue trial alongside
+Forest, Graphite, Deep teal and Olive presets, native color pickers, validated
+six-digit hex fields and Reset to Coastal blue. Forest remains available for
+comparison and restoration. Use the existing private draft, undo/redo, backup and explicit
+publication flow. Recolor only the trusted original SVG by changing fills;
+preserve every path, proportion and image dimension. Replacement photos and
+custom logos retain their own colors. Choose black or white button labels for
+contrast; logo lettering changes do not recolor body text.
+
 All-screen values form the base. Phone (0–600px), tablet (601–1000px), desktop
 (1001px+) and owner-defined inclusive width ranges override only edited values.
 The preview accepts 280–4000px widths and scales the display without changing
@@ -491,11 +528,24 @@ four-part symbol.
   dependency. Keep its 1040:220 aspect ratio and explicit image dimensions.
 - Reuse `assets/brand/rinseform-mark.svg` for the standalone mark. The browser
   favicon and touch icon derive from the same master silhouette.
-- Charcoal `#202522`, White `#FFFFFF`, Sage `#DBE5DF`, Stone `#9AA8A1`.
-  Stone provides the original muted green mark; pale sage belongs on supporting
-  surfaces. The owner preferred this original logo tone after reviewing lighter variants.
+- Forest palette selected 3 December 2026: droplet and main actions `#355C4B`,
+  charcoal lettering `#202522`, white cards `#FFFFFF`, soft accent `#E3ECE6`
+  and neutral background `#F7F9F7`. This replaces the former Stone logo fill.
+  Keep the original traced silhouette and lettering, with no product-photo tint.
+- Later on 3 December, the owner requested a subtle blue trial: Coastal blue
+  `#426B83` replaces the droplet and main action fill, with accent `#E6EEF3` and
+  background `#F7F9FA`. Lettering remains charcoal. Preserve Forest as a preset;
+  this trial does not change the logo paths or product imagery.
 - Tagline: “Four tools. One clean routine.” Body and UI remain Open Sans;
   Montserrat remains the heading family. The logo is custom outlined lettering.
+- Every primary shopping action (product Add to cart, sticky cart and product
+  bars, mobile-menu action, forms) uses `--rf-action`, has no browser border and
+  darkens slightly on hover. Do not use blend-mode hover fills, which invert the
+  brand color. Cart progress and account links use the same token.
+- Retail page sections are transparent over the brand background; white is kept
+  for product, review and order-summary cards, so no page shows a background seam.
+- Deliver saved Cloudinary website images through the bounded automatic-format
+  URL (1400px, backgrounds 2400px). Never load an admin original on the storefront.
 - Keep existing product photos, scene geometry, color selection, product prices,
   delivery policies, checkout and authentication behavior.
 - Existing `pureform-*` filenames, product IDs, storage keys, routes, JS globals

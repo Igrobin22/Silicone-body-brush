@@ -12,6 +12,11 @@ Each asset has a 1200 x 1200 WebP and a 600 x 600 WebP. Original generated PNG c
 - `grey-rinse.webp`, `grey-rinse-600.webp`: Grey body brush held under a tap.
 - `pink-shower.webp`, `pink-shower-600.webp`: Pink four-piece set on a shower shelf.
 
+- `grey-stone.webp`, `grey-stone-900.webp` (1536 x 1024, 900 x 600): Grey four-piece set on a wet stone shelf. Homepage campaign band, added 2026-12-11.
+- `grey-lather.webp`, `grey-lather-700.webp` (1200 x 1200, 700 x 700): Grey body brush rinsed in the hand. Homepage care band, added 2026-12-11.
+
+The two campaign photos were generated on 2026-12-03. Their masters and final prompts are in `output/photography-concepts-2026-12-03/`.
+
 ## References
 
 - Grey set: existing Cloudinary product asset `grey_transparent_all_4_piece_med27b.png`.

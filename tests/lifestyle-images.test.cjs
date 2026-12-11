@@ -59,3 +59,16 @@ test('image provenance and final prompts are documented without modifying catalo
   for (const prompt of ['Grey Vanity', 'Pink Shower', 'Grey Rinse']) assert.ok(notes.includes('### ' + prompt));
   assert.doesNotMatch(read('assets/pureform-public-catalog.js'), /assets\/lifestyle\//);
 });
+
+test('campaign bands disclose styled photos, stay replaceable in admin and keep the care anchor', () => {
+  const bands = [...html.matchAll(/<section class="home-campaign[\s\S]*?<\/section>/g)].map(match => match[0]);
+  const slots = read('assets/pureform-site-images.js');
+  assert.equal(bands.length, 2);
+  assert.match(bands[1], /id="features"/);
+  for (const band of bands) {
+    assert.match(band, /Digitally styled scene\./);
+    assert.match(band, /loading="lazy" decoding="async"/);
+    assert.ok(slots.includes('"id": "' + band.match(/data-pf-image="([^"]+)"/)[1] + '"'));
+    for (const [file] of band.matchAll(/assets\/lifestyle\/[\w-]+\.webp/g)) assert.ok(statSync(path.join(root, file)).size < 190000, file);
+  }
+});

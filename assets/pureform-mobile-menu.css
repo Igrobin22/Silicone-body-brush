@@ -555,7 +555,7 @@ body > nav.site-header + .hero,
   .pf-mobile-sidebar-brand span {
     display: block;
     margin-top: .35rem;
-    color: var(--light);
+    color: var(--mid, #666660);
     font-size: 10px;
     letter-spacing: 0;
     text-transform: uppercase;

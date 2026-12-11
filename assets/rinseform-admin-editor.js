@@ -26,6 +26,9 @@
     $('rfCancelPublish').disabled = saving;
     $('rfEditorBadge').textContent = changed() ? 'Private draft' : 'Published design';
     $('rfChangeCount').textContent = doc.rules.length + (doc.rules.length === 1 ? ' edited element' : ' edited elements');
+    var brandControls = $('rfBrandControls');
+    if (brandControls && !brandControls.contains(document.activeElement)) renderBranding();
+    else if (brandControls) updateBrandPreset();
   }
   function changeDocument(next, commit) {
     try { doc = model.normalize(next, true); } catch (error) { status(error.message, true); return; }
@@ -44,6 +47,42 @@
     } catch (error) { status(error.message, true); }
   }
   function option(select, value, label) { var item = node('option', label); item.value = value; select.append(item); }
+  function editBrand(key, value, typing) {
+    var next = model.clone(doc); next.settings[key] = value;
+    try { next = model.normalize(next, true); history.push(next, typing ? 'brand-' + key : null); changeDocument(next, false); }
+    catch (error) { status(error.message, true); }
+  }
+  function updateBrandPreset() {
+    var preset = $('rfBrandPreset'); if (!preset) return;
+    var colors = model.brandValues(doc.settings), matching = model.brandPalettes.find(function (palette) { return Object.keys(colors).every(function (key) { return colors[key] === palette.colors[key]; }); });
+    preset.value = matching ? matching.name : 'custom';
+  }
+  function renderBranding() {
+    var list = $('rfBrandControls'); if (!list) return; list.replaceChildren();
+    var colors = model.brandValues(doc.settings), matching = model.brandPalettes.find(function (palette) { return Object.keys(colors).every(function (key) { return colors[key] === palette.colors[key]; }); });
+    var preset = node('select'); option(preset, 'custom', 'Custom colors');
+    model.brandPalettes.forEach(function (palette) { option(preset, palette.name, palette.name); }); preset.value = matching ? matching.name : 'custom'; preset.disabled = loading;
+    preset.addEventListener('change', function () {
+      var palette = model.brandPalettes.find(function (item) { return item.name === preset.value; }); if (!palette) return;
+      var next = model.clone(doc); Object.assign(next.settings, palette.colors); changeDocument(next); renderBranding();
+    });
+    var presetField = field('Brand palette', preset); preset.id = 'rfBrandPreset'; presetField.querySelector('label').htmlFor = preset.id;
+    list.append(presetField, node('p', 'Applies to the original logo, buttons and accents on every page and screen size. Changes stay in your draft until Publish.', 'rf-help'));
+    [['logoMark', 'Droplet color'], ['logoWord', 'Lettering color'], ['brandAction', 'Button color'], ['brandAccent', 'Soft accent'], ['brandBackground', 'Page background']].forEach(function (entry) {
+      var key = entry[0], input = node('input'), picker = node('input'); input.type = 'text'; input.value = colors[key]; input.maxLength = 7; input.autocomplete = 'off'; input.spellcheck = false; input.disabled = loading;
+      picker.type = 'color'; picker.value = colors[key]; picker.disabled = loading; picker.setAttribute('aria-label', 'Pick ' + entry[1].toLowerCase());
+      function update(commit) {
+        var color = input.value.trim();
+        if (model.validBrandColor(color)) { input.setCustomValidity(''); input.removeAttribute('aria-invalid'); picker.value = color; editBrand(key, color.toUpperCase(), !commit); }
+        else if (commit) { input.setCustomValidity('Use a six-digit hex color, for example #355C4B.'); input.setAttribute('aria-invalid', 'true'); input.reportValidity(); }
+      }
+      input.addEventListener('input', function () { input.setCustomValidity(''); update(false); }); input.addEventListener('change', function () { update(true); });
+      picker.addEventListener('input', function () { input.value = picker.value.toUpperCase(); input.setCustomValidity(''); input.removeAttribute('aria-invalid'); editBrand(key, input.value, true); }); picker.addEventListener('change', function () { history.push(doc); controls(); });
+      var wrapper = field(entry[1], input); wrapper.append(picker); wrapper.classList.add('rf-color-field'); list.append(wrapper);
+    });
+    var reset = node('button', 'Reset to Coastal blue'); reset.type = 'button'; reset.disabled = loading;
+    reset.addEventListener('click', function () { var next = model.clone(doc); Object.keys(model.brandDefaults).forEach(function (key) { delete next.settings[key]; }); changeDocument(next); renderBranding(); }); list.append(reset);
+  }
   function renderRanges() {
     var select = $('rfEditRange'); select.replaceChildren(); option(select, 'all', 'All screens — base settings');
     doc.ranges.forEach(function (item) { option(select, item.id, item.label + ' · ' + item.min + '–' + (item.max === null ? 'any width' : item.max + 'px')); });
@@ -115,6 +154,7 @@
     $('rfSelectedName').textContent = selection.name;
     var parent = $('rfParent'); parent.replaceChildren(); option(parent, '', 'Select a larger container…'); selection.parents.forEach(function (item) { option(parent, item.selector, item.name); });
     var content = group('Text, photo & link', true);
+    if (selection.brandLogo) content.append(node('p', 'Change the droplet and lettering in Brand colors on the left. Replacing this image uses the replacement logo’s own colors.', 'rf-help'));
     if (selection.protectedText) content.append(node('p', 'Prices, stock and order details come from Listings and checkout. You can style them here.', 'rf-help'));
     else if (selection.text !== null) contentField(content, 'Text', 'text', selection.text, true);
     else if (!selection.src) content.append(node('p', 'Choose a heading or a smaller text element to edit its wording.', 'rf-help'));
@@ -191,6 +231,7 @@
     var headerTools = node('div', undefined, 'rf-editor-header-tools'), expand = node('button', 'Expand editor'); expand.id = 'rfExpand'; expand.type = 'button'; expand.setAttribute('aria-expanded', 'false');
     $('rfEditorBadge').before(headerTools); headerTools.append($('rfEditorBadge'), expand); expand.addEventListener('click', function () { expandEditor(!root.classList.contains('rf-editor-expanded')); });
     frame = $('rfSitePreview'); model.pages.forEach(function (entry) { option($('rfPageSelect'), entry[0], entry[1]); });
+    var brandSection = node('details', undefined, 'rf-brand-section'), brandBody = node('div'); brandBody.id = 'rfBrandControls'; brandSection.append(node('summary', 'Brand colors'), brandBody); root.querySelector('.rf-layers').prepend(brandSection);
     renderRanges(); renderInspector(); renderEdits(); resizePreview(); controls();
     $('rfPageSelect').addEventListener('change', function () { page = this.value; loadPage(); saveLocal(); });
     root.querySelectorAll('[data-rf-device]').forEach(function (button) { button.addEventListener('click', function () {
@@ -220,7 +261,7 @@
     $('rfPause').addEventListener('change', function () { post('pause', { paused: this.checked }); });
     $('rfUndo').addEventListener('click', function () { history.push(doc); doc = history.undo(); changeDocument(doc, false); renderRanges(); renderInspector(); renderGlobalMotion(); });
     $('rfRedo').addEventListener('click', function () { doc = history.redo(); changeDocument(doc, false); renderRanges(); renderInspector(); renderGlobalMotion(); });
-    $('rfPublish').addEventListener('click', function () { history.push(doc); $('rfPublishSummary').textContent = doc.rules.length + ' edited elements; ' + Object.keys(doc.settings).length + ' website motion settings.'; $('rfPublishError').textContent = ''; $('rfPublishDialog').showModal(); });
+    $('rfPublish').addEventListener('click', function () { history.push(doc); $('rfPublishSummary').textContent = doc.rules.length + ' edited elements; ' + Object.keys(doc.settings).length + ' website-wide settings.'; $('rfPublishError').textContent = ''; $('rfPublishDialog').showModal(); });
     $('rfCancelPublish').addEventListener('click', function () { if (!saving) $('rfPublishDialog').close(); }); $('rfConfirmPublish').addEventListener('click', publish);
     $('rfExport').addEventListener('click', function () { var url = URL.createObjectURL(new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' })), link = node('a'); link.href = url; link.download = 'rinseform-design-' + new Date().toISOString().slice(0, 10) + '.json'; link.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); });
     $('rfImport').addEventListener('change', async function () { var file = this.files[0]; this.value = ''; if (!file) return; try { if (file.size > 800000) throw Error('Choose a design backup smaller than 800 KB.'); changeDocument(model.normalize(await file.text(), true)); renderRanges(); renderInspector(); renderGlobalMotion(); status('Backup loaded into your private draft.'); } catch (error) { status(error.message, true); } });

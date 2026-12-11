@@ -180,7 +180,7 @@ async function accountFixture(options = {}) {
   };
   vm.runInNewContext(readFileSync(path.join(__dirname, '../assets/pureform-account.js'), 'utf8'), {
     window: { PureFormCustomerAuth: auth, location, history: { replaceState(_state, _title, url) { cleaned = url; } } },
-    document: { getElementById: id => elements[id] }, URL, URLSearchParams
+    document: { getElementById: id => elements[id] }, URL, URLSearchParams, setTimeout: () => 0, clearTimeout() {}
   });
   await settle();
   return { elements, controls, cleaned };

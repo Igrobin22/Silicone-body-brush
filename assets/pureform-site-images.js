@@ -51,6 +51,16 @@ window.PUREFORM_SITE_IMAGES = [
     "src": "assets/floating-scene/grey-face.webp"
   },
   {
+    "id": "campaign-set",
+    "label": "Homepage campaign \u00b7 Full set",
+    "src": "assets/lifestyle/grey-stone.webp"
+  },
+  {
+    "id": "campaign-care",
+    "label": "Homepage campaign \u00b7 Rinse and care",
+    "src": "assets/lifestyle/grey-lather.webp"
+  },
+  {
     "id": "lifestyle-vanity",
     "label": "Homepage lifestyle \u00b7 Vanity",
     "src": "assets/lifestyle/grey-vanity.webp"

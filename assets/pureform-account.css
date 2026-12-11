@@ -18,11 +18,11 @@
 .account-field input:user-invalid { border-color: #a52a2a; }
 .account-password { position: relative; }
 .account-password input { padding-right: 64px; }
-.account-password button { position: absolute; top: 2px; right: 2px; min-height: 44px; min-width: 56px; padding: 8px; border: 0; border-radius: 4px; background: #fff; color: #38594b; font: 600 12px/1.5 var(--sans); cursor: pointer; }
+.account-password button { position: absolute; top: 2px; right: 2px; min-height: 44px; min-width: 56px; padding: 8px; border: 0; border-radius: 4px; background: #fff; color: var(--rf-action); font: 600 12px/1.5 var(--sans); cursor: pointer; }
 .account-helper { margin: 0; color: #666660; font-size: 12px; line-height: 1.7; }
 .account-card :is(.btn-p, .btn-s) { display: inline-flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; font-size: 14px; box-shadow: none; }
 .account-card button:disabled { opacity: .55; cursor: wait; }
-.account-card a { color: #38594b; text-underline-offset: 4px; }
+.account-card a { color: var(--rf-action); text-underline-offset: 4px; }
 .account-card a.btn-p { color: #fff; }
 .account-switch { margin: 0; color: #666660; font-size: 13px; text-align: center; }
 .account-forgot { display: inline-flex; align-items: center; min-height: 32px; font-size: 12px; }
@@ -41,7 +41,7 @@
 .account-profile-details dd { margin: 4px 0 0; font-size: 15px; overflow-wrap: anywhere; }
 .account-profile-actions { display: grid; gap: 12px; }
 .account-guest-link { display: block; max-width: max-content; margin: 16px auto 0; color: #666660; font-size: 13px; text-underline-offset: 4px; }
-.account-card :is(input, button, a):focus-visible { outline: 2px solid #38594b; outline-offset: 3px; }
+.account-card :is(input, button, a):focus-visible { outline: 2px solid var(--rf-action); outline-offset: 3px; }
 @media (max-width: 820px) {
   .account-page main nav.retail-breadcrumb { padding: 12px 20px 4px; }
   .account-shell { grid-template-columns: minmax(0, 440px); justify-content: center; padding: 12px 20px 36px; gap: 0; }

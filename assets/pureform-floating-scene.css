@@ -163,7 +163,7 @@ body.float-preview-page { margin: 0; background: #faf9f8; color: #111; font-fami
   .home-hero[data-floating-scene] .home-hero-actions a { min-width: 0; padding-inline: 7px; text-align: center; }
   .home-hero[data-floating-scene] .home-hero-specs dd { font-size: 13px; }
 }
-@media (min-width: 1001px) and (max-width: 1240px) {
+@media (min-width: 1001px) and (max-width: 1320px) {
   .home-hero[data-floating-scene] .home-hero-actions { flex-direction: column; }
   .home-hero[data-floating-scene] .home-hero-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -268,7 +268,6 @@ body.float-preview-page { margin: 0; background: #faf9f8; color: #111; font-fami
   .home-hero[data-floating-scene] .home-hero-specs { margin-top: 18px; padding-top: 14px; }
   .home-hero[data-floating-scene] .home-hero-specs dt { color: #5d655f; font-size: .5625rem; }
   .home-hero[data-floating-scene] .home-hero-specs dd { color: #333c36; font-size: .8125rem; }
-  }
 }
 @media (min-width: 1001px) and (max-height: 720px) {
   .home-hero[data-floating-scene] .home-hero-specs { display: none; }

@@ -158,7 +158,8 @@
       ['.pgrid > .pcard, .collection-grid > .collection-card', 'rise'],
       ['.home-included .home-section-head', 'right'],
       ['.home-tools > div, .pdp-tool-grid > figure, .home-lifestyle-shot', 'zoom'],
-      ['.home-benefits > div', 'rise'],
+      ['.home-benefits > li', 'rise'],
+      ['.home-campaign-copy > h2', 'left'],
       ['.home-reviews .home-section-head, .home-lifestyle .home-section-head, .pdp-section-head', 'drop'],
       ['.home-review, .review-card, .pdp-review-card', 'left'],
       ['.home-faq > div:first-child', 'zoom'],
@@ -311,17 +312,28 @@
       stickyLabel.textContent = disabled ? 'Out of stock' : 'Add to cart';
     }
 
+    var stickyVisible = null;
+    var stickyFrame = null;
+
     function setStickyVisibility() {
+      stickyFrame = null;
       var visible = window.matchMedia('(max-width: 820px)').matches && productOrderLink.getBoundingClientRect().bottom < 72;
+      if (visible === stickyVisible) return;
+      stickyVisible = visible;
       sticky.classList.toggle('is-visible', visible);
       sticky.inert = !visible;
       document.body.classList.toggle('pf-has-sticky-order', visible);
     }
 
+    // Read layout at most once per painted frame and write only on a change.
+    function queueStickyVisibility() {
+      if (stickyFrame === null) stickyFrame = window.requestAnimationFrame(setStickyVisibility);
+    }
+
     syncSticky();
     setStickyVisibility();
-    window.addEventListener('scroll', setStickyVisibility, { passive: true });
-    window.addEventListener('resize', setStickyVisibility);
+    window.addEventListener('scroll', queueStickyVisibility, { passive: true });
+    window.addEventListener('resize', queueStickyVisibility);
     stickyLink.addEventListener('click', function (event) {
       event.preventDefault();
       productOrderLink.click();

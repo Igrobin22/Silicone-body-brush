@@ -23,6 +23,26 @@
   var LENGTHS = ('padding-top padding-right padding-bottom padding-left margin-top margin-right margin-bottom margin-left gap row-gap column-gap width height min-width max-width min-height max-height font-size letter-spacing border-radius border-width top right bottom left --float-x --float-y').split(' ');
   var SHADOWS = { none: 'none', soft: '0 4px 20px rgba(32,37,34,.08)', lifted: '0 10px 32px rgba(32,37,34,.14)' };
   var MOTIONS = ['original', 'none', 'fade', 'rise', 'slide', 'zoom', 'float'];
+  var BRAND = { logoMark: '#426B83', logoWord: '#202522', brandAction: '#426B83', brandAccent: '#E6EEF3', brandBackground: '#F7F9FA' };
+  var BRAND_TOKENS = { logoMark: '--rf-logo-mark', logoWord: '--rf-logo-word', brandAction: '--rf-action', brandAccent: '--rf-accent', brandBackground: '--rf-background' };
+  var PALETTES = [
+    { name: 'Coastal blue', colors: clone(BRAND) },
+    { name: 'Forest', colors: { logoMark: '#355C4B', logoWord: '#202522', brandAction: '#355C4B', brandAccent: '#E3ECE6', brandBackground: '#F7F9F7' } },
+    { name: 'Graphite', colors: { logoMark: '#303837', logoWord: '#202522', brandAction: '#303837', brandAccent: '#E6EAE8', brandBackground: '#F8F9F8' } },
+    { name: 'Deep teal', colors: { logoMark: '#176569', logoWord: '#202A2C', brandAction: '#176569', brandAccent: '#E0EFEF', brandBackground: '#F6FAFA' } },
+    { name: 'Olive', colors: { logoMark: '#5A6545', logoWord: '#252922', brandAction: '#5A6545', brandAccent: '#E9EDE2', brandBackground: '#F9FAF6' } }
+  ];
+  function validBrandColor(value) { return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value); }
+  function brandValues(settings) { var colors = clone(BRAND); Object.keys(BRAND).forEach(function (key) { if (settings && validBrandColor(settings[key])) colors[key] = settings[key].toUpperCase(); }); return colors; }
+  function actionForeground(color) {
+    var rgb = color.slice(1).match(/../g).map(function (part) { var value = parseInt(part, 16) / 255; return value <= .04045 ? value / 12.92 : Math.pow((value + .055) / 1.055, 2.4); });
+    var luminance = .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+    return 1.05 / (luminance + .05) >= (luminance + .05) / .05 ? '#FFFFFF' : '#000000';
+  }
+  function logoDataUrl(source, settings) {
+    var colors = brandValues(settings);
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source.replace(/fill="#(?:426B83|202522)"/gi, function (fill) { return 'fill="' + (fill.toUpperCase().includes('426B83') ? colors.logoMark : colors.logoWord) + '"'; }));
+  }
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
   function empty() { return { version: 1, ranges: clone(RANGES), rules: [], settings: {} }; }
   function validPage(page) { return page === '*' || PAGES.some(function (entry) { return entry[0] === page; }); }
@@ -97,6 +117,7 @@
     });
     if (value.settings && typeof value.settings === 'object') {
       ['introEnabled', 'floatingEnabled', 'parallaxEnabled', 'revealsEnabled', 'smoothScrollEnabled'].forEach(function (key) { if (typeof value.settings[key] === 'boolean') doc.settings[key] = value.settings[key]; });
+      Object.keys(BRAND).forEach(function (key) { if (value.settings[key] === undefined) return; if (validBrandColor(value.settings[key])) doc.settings[key] = value.settings[key].toUpperCase(); else reject('Use a six-digit hex color for ' + key + '.'); });
     }
     if (JSON.stringify(doc).length > 800000) throw new Error('This design is too large. Export a backup and reduce long text overrides.');
     return doc;
@@ -116,7 +137,7 @@
   }
   function scope(selector, page) { var body = 'body' + (page === '*' ? '' : '[data-rf-design-page="' + page + '"]'); return selector === 'body' ? body : body + ' ' + selector; }
   function compile(doc) {
-    var css = '', reduced = [];
+    var brand = brandValues(doc.settings), css = ':root{' + Object.keys(BRAND).map(function (key) { return BRAND_TOKENS[key] + ':' + brand[key]; }).join(';') + ';--rf-action-text:' + actionForeground(brand.brandAction) + '}\n', reduced = [];
     ['all'].concat(doc.ranges.map(function (range) { return range.id; })).forEach(function (id) {
       var block = '';
       doc.rules.forEach(function (rule) {
@@ -164,6 +185,7 @@
     };
   }
   var api = { key: 'website.design.v1', pages: PAGES, ranges: RANGES, fonts: FONTS, enums: ENUMS, lengths: LENGTHS, shadows: SHADOWS, motions: MOTIONS,
+    brandDefaults: BRAND, brandPalettes: PALETTES, validBrandColor: validBrandColor, brandValues: brandValues, logoDataUrl: logoDataUrl, actionForeground: actionForeground,
     empty: empty, clone: clone, normalize: normalize, validSelector: validSelector, safeUrl: safeUrl, validStyle: validStyle, ruleFor: ruleFor, edit: edit, compile: compile, contentAt: contentAt, history: history };
   root.RinseFormDesignModel = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

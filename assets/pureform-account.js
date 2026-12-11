@@ -5,6 +5,7 @@
   var root = document.getElementById('customerAccount');
   if (!auth || !root) return;
   var status = document.getElementById('accountStatus');
+  var connecting;
   var title = document.getElementById('accountTitle');
   var intro = document.getElementById('accountIntro');
   var guest = document.getElementById('accountGuest');
@@ -32,6 +33,7 @@
   };
 
   function setStatus(message, tone) {
+    clearTimeout(connecting);
     status.textContent = message || '';
     status.className = 'account-status' + (tone ? ' is-' + tone : '');
   }
@@ -183,7 +185,8 @@
   async function initialize() {
     showView(requested === 'reset' ? 'forgot' : requested, false);
     controls();
-    setStatus('Connecting securely…');
+    // Announce only a slow connection; a brief message would shift the form twice.
+    connecting = setTimeout(function () { setStatus('Connecting securely…'); }, 900);
     try {
       var rejectedCallback = callbackError;
       if (callback && !callbackError) {

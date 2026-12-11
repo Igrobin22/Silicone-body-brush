@@ -6,9 +6,11 @@
   };
   var root = document.documentElement;
   var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wheelPointer = window.matchMedia('(any-pointer: fine)');
   var libraryUrl = new URL('vendor/lenis/lenis-1.3.26.min.js', document.currentScript.src);
   var libraryPromise;
   var scroll;
+  var frame = null;
   var active = true;
   if (document.body.classList.contains('admin-page')) return;
 
@@ -26,6 +28,21 @@
     return libraryPromise;
   }
 
+  // Run frames only while a wheel gesture is easing, so idle pages stay idle.
+  function tick(time) {
+    frame = null;
+    if (!scroll) return;
+    scroll.raf(time);
+    if (scroll.isScrolling === 'smooth') frame = window.requestAnimationFrame(tick);
+  }
+
+  function wake() {
+    if (frame !== null || !scroll) return;
+    // Forget the idle gap: the next gesture must start from its first frame.
+    scroll.time = 0;
+    frame = window.requestAnimationFrame(tick);
+  }
+
   function cancelInertia() {
     if (scroll && scroll.isScrolling) {
       scroll.scrollTo(scroll.actualScroll, { immediate: true, force: true });
@@ -33,12 +50,15 @@
   }
 
   function destroy() {
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    frame = null;
     if (scroll) scroll.destroy();
     scroll = null;
   }
 
   async function refresh() {
-    if (!active || preference.matches || root.classList.contains('rf-design-no-smooth')) {
+    // Touch scrolling is always native, so touch-only devices never need the library.
+    if (!active || preference.matches || !wheelPointer.matches || root.classList.contains('rf-design-no-smooth')) {
       destroy();
       return;
     }
@@ -50,7 +70,7 @@
         scroll = new window.Lenis({
           duration: settings.duration,
           easing: settings.easing,
-          autoRaf: true,
+          autoRaf: false,
           smoothWheel: true,
           syncTouch: false,
           allowNestedScroll: true,
@@ -60,6 +80,7 @@
             return node.matches && node.matches('input, textarea, select, [contenteditable="true"], dialog, .pf-mobile-sidebar');
           }
         });
+        scroll.on('virtual-scroll', wake);
       }
     }
     var locked = root.classList.contains('pf-intro-active') ||
@@ -81,5 +102,6 @@
   window.addEventListener('pagehide', function () { active = false; destroy(); });
   window.addEventListener('pageshow', function () { active = true; refresh(); });
   preference.addEventListener('change', refresh);
+  wheelPointer.addEventListener('change', refresh);
   refresh();
 })();

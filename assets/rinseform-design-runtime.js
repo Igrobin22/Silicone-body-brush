@@ -15,6 +15,8 @@
   var channel = preview ? params.get('pf_editor') : '', controlled = false, design = model.empty(), originals = new Map(), imageLoads = new Map(), imageRequests = new WeakMap();
   var style, observer, refreshFrame, bridgeRefresh, selected, outline, pick = true, paused = false;
   var cacheKey = 'rinseform.design.published.v1';
+  var logoRecords = new Map(), logoMaster;
+  var logoPath = new URL('assets/brand/rinseform-logo.svg', location.href);
   var protectedText = '.pf-listing-price,.pf-live-product-status,[data-pf-home-color-label],[data-float-color-name],.pdp-price,.pdp-status,#productPrice,#productQuantityTotal,#cartItemsList,#cartSubtotal,#cartShipping,#cartTotal,#cartSummaryCount,#checkoutSummaryList,.checkout-totals,#checkoutReview,#checkoutMobileTotal,#checkoutStatus,#checkoutSubmitLabel,#accountProfile';
   var blocked = 'script,style,iframe,object,embed,option,svg,path,[data-rf-editor-ui]';
 
@@ -22,8 +24,9 @@
   function textEditable(element) { return !element.closest(protectedText) && !element.matches(blocked + ',input,textarea,select') && Array.from(element.children).every(function (child) { return child.localName === 'br'; }); }
   function remember(element) {
     var scene = element.dataset.pfImage === 'hero-background' ? element.closest('.home-hero-scene') : null;
+    var logo = logoRecords.get(element);
     if (!originals.has(element)) originals.set(element, {
-      text: element.textContent, src: element.getAttribute('src'), srcset: element.getAttribute('srcset'), alt: element.getAttribute('alt'), href: element.getAttribute('href'),
+      text: element.textContent, src: logo ? logo.src : element.getAttribute('src'), srcset: logo ? logo.srcset : element.getAttribute('srcset'), alt: element.getAttribute('alt'), href: element.getAttribute('href'),
       scene: scene, sceneBackground: scene ? scene.style.getPropertyValue('--studio-background') : '',
       sources: element.localName === 'img' && element.parentElement.localName === 'picture' ? Array.from(element.parentElement.querySelectorAll('source')).map(function (source) { return [source, source.getAttribute('srcset')]; }) : []
     });
@@ -34,6 +37,34 @@
     else if (element.getAttribute(key) !== value) element.setAttribute(key, value);
   }
   function photoUrl(value) { return new URL(value, new URL('./', location.href)).href; }
+  function isOriginalLogo(element) {
+    if (!element.matches('img.rf-brand-image')) return false;
+    if (logoRecords.has(element)) return true;
+    try { var url = new URL(element.getAttribute('src'), location.href); return url.origin === logoPath.origin && url.pathname === logoPath.pathname; } catch (_) { return false; }
+  }
+  function applyLogoColors(desired) {
+    var brand = model.brandValues(design.settings), generation = design;
+    var custom = brand.logoMark !== model.brandDefaults.logoMark || brand.logoWord !== model.brandDefaults.logoWord;
+    logoRecords.forEach(function (_, element) { if (!element.isConnected) logoRecords.delete(element); });
+    document.querySelectorAll('img.rf-brand-image').forEach(function (element) {
+      if (desired.get(element)?.src || !isOriginalLogo(element)) return;
+      var record = logoRecords.get(element), source = element.getAttribute('src');
+      if (record && source !== record.colored && source !== record.src) { logoRecords.delete(element); return; }
+      if (!custom) {
+        if (record) { writeAttribute(element, 'src', record.src); writeAttribute(element, 'srcset', record.srcset); logoRecords.delete(element); }
+        return;
+      }
+      if (!record) { record = { src: source, srcset: element.getAttribute('srcset'), colored: null }; logoRecords.set(element, record); }
+      if (!logoMaster) logoMaster = fetch(logoPath.href + '?v=coastal-blue-1', { signal: AbortSignal.timeout(8000) }).then(function (response) { if (!response.ok) throw Error('Logo unavailable'); return response.text(); }).then(function (svg) { if (svg.length > 100000 || !svg.includes('<svg')) throw Error('Logo unavailable'); return svg; }).catch(function () { return ''; });
+      logoMaster.then(function (svg) {
+        if (!svg || generation !== design || !element.isConnected || logoRecords.get(element) !== record) return;
+        var current = element.getAttribute('src');
+        if (current !== record.src && current !== record.colored) return;
+        record.colored = model.logoDataUrl(svg, brand);
+        element.removeAttribute('srcset'); writeAttribute(element, 'src', record.colored);
+      });
+    });
+  }
   function replacePhoto(element, value, generation) {
     var url = photoUrl(value);
     imageRequests.set(element, url);
@@ -96,6 +127,7 @@
       });
       if (content.src && element.localName === 'img') replacePhoto(element, content.src, design);
     });
+    applyLogoColors(desired);
   }
   function apply(doc) {
     try { design = model.normalize(doc); } catch (_) { return; }
@@ -144,7 +176,7 @@
     model.lengths.concat(Object.keys(model.enums), ['font-family', 'line-height', 'color', 'background-color', 'border-color', 'box-shadow', 'grid-template-columns', 'opacity']).forEach(function (key) { values[key] = computed.getPropertyValue(key); });
     var info = { selector: selectorFor(element), name: labelFor(element), tag: element.localName, computed: values,
       text: textEditable(element) ? element.textContent : null, protectedText: Boolean(element.closest(protectedText)),
-      src: element.localName === 'img' ? element.getAttribute('src') : null, alt: element.localName === 'img' ? element.alt : null,
+      brandLogo: isOriginalLogo(element), src: element.localName === 'img' ? (isOriginalLogo(element) ? 'assets/brand/rinseform-logo.svg' : element.getAttribute('src')) : null, alt: element.localName === 'img' ? element.alt : null,
       href: element.localName === 'a' ? element.getAttribute('href') : null, parents: [] };
     if (parents) {
       var parent = element.parentElement;
