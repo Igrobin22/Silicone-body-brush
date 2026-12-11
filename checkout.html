@@ -34,7 +34,7 @@
 
   <main id="main-content" class="checkout-page">
     <nav class="retail-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="cart.html">Cart</a></li><li aria-current="page">Checkout</li></ol></nav>
-    <header class="retail-heading retail-wrap"><h1 id="checkoutTitle">Checkout</h1><p id="checkoutInstructions" hidden>Add your delivery details, then review your order before payment. You can check out as a guest.</p></header>
+    <header class="retail-heading retail-wrap"><h1 id="checkoutTitle">Checkout</h1><p id="checkoutInstructions" hidden>Add your delivery details, then review your order before payment. You can check out as a guest.</p><p id="checkoutMode" role="status"></p></header>
     <section class="checkout-unavailable retail-wrap" id="checkoutEmpty" aria-labelledby="checkoutEmptyTitle" hidden>
       <h2 id="checkoutEmptyTitle">Your cart is empty.</h2>
       <p>Choose a shower set to start checkout.</p>
@@ -232,6 +232,7 @@
       var paymentConfirmed = false;
       var checkoutEmpty = document.getElementById('checkoutEmpty');
       var checkoutInstructions = document.getElementById('checkoutInstructions');
+      var checkoutMode = document.getElementById('checkoutMode');
       var checkoutSteps = document.getElementById('checkoutSteps');
       var checkoutShell = document.getElementById('checkoutShell');
       var deliveryStage = document.getElementById('checkoutDelivery');
@@ -334,6 +335,7 @@
         var showCheckout = items.length > 0 && !showPaymentFeedback;
         var resumingPayment = showCheckout && canResumePayment();
         checkoutInstructions.hidden = !showCheckout;
+        checkoutMode.hidden = !showCheckout;
         checkoutSteps.hidden = !showCheckout;
         checkoutShell.hidden = !showCheckout;
         checkoutEmpty.hidden = showCheckout || showPaymentFeedback;
@@ -488,6 +490,24 @@
         return true;
       }
 
+      async function checkPaymentSetup() {
+        var setupResponse = await fetch(String(config.url).replace(/\/+$/, '') + '/functions/v1/checkout-status', {
+          method: 'GET',
+          headers: { 'Authorization': 'Bearer ' + config.anonKey, 'apikey': config.anonKey },
+          signal: AbortSignal.timeout(15000)
+        });
+        var setup = await setupResponse.json();
+        if (setupResponse.ok && setup.configured === true) {
+          var notice = setup.payment_mode === 'sandbox'
+            ? 'Test checkout is active. Online orders are unavailable. Use test details only.'
+            : '';
+          if (checkoutMode.textContent !== notice) checkoutMode.textContent = notice;
+        }
+        if (!setupResponse.ok || setup.configured !== true || setup.currency !== 'AED' || setup.shipping_total !== 10 || setup.free_shipping_min_sets !== 2) {
+          throw new Error('Delivery settings are being updated. Please contact support before paying.');
+        }
+      }
+
       async function createCheckoutSession(payload) {
         var endpoint = checkoutEndpoint();
         var response;
@@ -497,15 +517,7 @@
           throw new Error('Checkout is missing the Supabase function URL or anon key.');
         }
 
-        var setupResponse = await fetch(String(config.url).replace(/\/+$/, '') + '/functions/v1/checkout-status', {
-          method: 'GET',
-          headers: { 'Authorization': 'Bearer ' + config.anonKey, 'apikey': config.anonKey },
-          signal: AbortSignal.timeout(15000)
-        });
-        var setup = await setupResponse.json();
-        if (!setupResponse.ok || setup.configured !== true || setup.currency !== 'AED' || setup.shipping_total !== 10 || setup.free_shipping_min_sets !== 2) {
-          throw new Error('Delivery settings are being updated. Please contact support before paying.');
-        }
+        await checkPaymentSetup();
 
         response = await fetch(endpoint, {
           method: 'POST',
@@ -681,6 +693,10 @@
       verifyButton.addEventListener('click', handlePaymentReturn);
       setReview(false, false);
       handlePaymentReturn();
+      if (!paymentReturnPending && cart.getCount() && config.url && config.anonKey) {
+        // The final submission checks again and handles setup errors visibly.
+        checkPaymentSetup().catch(function () {});
+      }
       updateShippingCopy();
       renderSummary();
     })();
