@@ -1,11 +1,15 @@
-import { confirmPaidSession, database, json, originAllowed, corsHeaders, paymentConfigurationReady, stripeRequest, uaeShippingTotal, freeShippingMinSets } from '../_shared/payments.ts';
+import { confirmPaidSession, database, env, json, originAllowed, corsHeaders, paymentConfigurationReady, stripeRequest, uaeShippingTotal, freeShippingMinSets } from '../_shared/payments.ts';
 
 export async function handler(request: Request) {
   if (!originAllowed(request)) return json(request, { error: 'Storefront origin is not allowed.' }, 403);
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(request) });
   if (request.method === 'GET') {
-    const configured = paymentConfigurationReady();
-    return json(request, { configured, shipping_total: uaeShippingTotal, free_shipping_min_sets: freeShippingMinSets, currency: 'AED' }, configured ? 200 : 503);
+    // A public environment label lets launch checks distinguish test and live
+    // credentials without revealing a key or creating a payment session.
+    const key = env('STRIPE_SECRET_KEY');
+    const mode = /^[sr]k_live_/.test(key) ? 'live' : /^[sr]k_test_/.test(key) ? 'sandbox' : 'unconfigured';
+    const configured = paymentConfigurationReady() && mode !== 'unconfigured';
+    return json(request, { configured, payment_mode: configured ? mode : 'unconfigured', shipping_total: uaeShippingTotal, free_shipping_min_sets: freeShippingMinSets, currency: 'AED' }, configured ? 200 : 503);
   }
   if (request.method !== 'POST') return json(request, { error: 'Use POST to verify payment.' }, 405);
   if (!paymentConfigurationReady()) return json(request, { error: 'Secure card checkout is not configured yet.' }, 503);

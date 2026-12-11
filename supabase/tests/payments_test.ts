@@ -151,7 +151,22 @@ Deno.test('secure checkout and signed payment handling', async (test) => {
     });
     await test.step('public setup reports the full delivery policy without exposing credentials', async () => {
       const response = await status(new Request(site + '/checkout', { headers: { Origin: site } }));
-      assert.deepEqual(await response.json(), { configured: true, shipping_total: 10, free_shipping_min_sets: 2, currency: 'AED' });
+      assert.deepEqual(await response.json(), { configured: true, payment_mode: 'sandbox', shipping_total: 10, free_shipping_min_sets: 2, currency: 'AED' });
+    });
+    await test.step('launch mode distinguishes live and sandbox keys without making a gateway or order request', async () => {
+      calls.length = 0;
+      try {
+        for (const [key, mode] of [['rk_live_fixture_only','live'],['sk_live_fixture_only','live'],['rk_test_fixture_only','sandbox'],['not-a-server-key','unconfigured']]) {
+          Deno.env.set('STRIPE_SECRET_KEY', key);
+          const response = await status(new Request(site + '/checkout', { headers: { Origin: site } }));
+          const data = await response.json();
+          assert.equal(data.payment_mode, mode);
+          assert.equal(response.status, mode === 'unconfigured' ? 503 : 200);
+          assert.equal(data.configured, mode !== 'unconfigured');
+          assert(!JSON.stringify(data).includes(key));
+        }
+        assert.equal(calls.length, 0);
+      } finally { Deno.env.set('STRIPE_SECRET_KEY', settings.STRIPE_SECRET_KEY); }
     });
     await test.step('oversized bodies and durable rate limits fail before stock or gateway requests', async () => {
       calls.length = 0;
