@@ -17,10 +17,21 @@
   var config = window.PUREFORM_SUPABASE_CONFIG || {};
   var greyPhotos = [
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1779553521/Main_with_background_anlah0.png',
-    'https://res.cloudinary.com/dqjilscgl/image/upload/v1792822128/grey_body_acy8rv.jpg',
-    'https://res.cloudinary.com/dqjilscgl/image/upload/v1779553535/grey_Head_h1duwj.png',
-    'https://res.cloudinary.com/dqjilscgl/image/upload/v1779553529/grey_face_qpwaey.png',
-    'https://res.cloudinary.com/dqjilscgl/image/upload/v1779553512/grey_Handle_zkieiu.png'
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/01_Front_Hero_hmq58x',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/11_Your_Chosen_Closeup_djpn0z',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_03_Front_Right_Quarter',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_08_Hanging_Slot_Detail',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_01_Front_Hero',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_09_Grip_Gap_Detail',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_01_Front_Hero',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_08_Bare_Rim_Corner_Detail'
+  ];
+  // Square crops keep each tool large in the small product-detail slots.
+  var greyToolPhotos = [
+    'https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_2000,h_2000/f_auto,q_auto,w_800/03_Front_Right_Quarter_jefcxf',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1200,h_1200/f_auto,q_auto,w_800/body_pad_01_Front_Hero',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1100,h_1100/f_auto,q_auto,w_800/scalp_massager_03_Front_Low',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1000,h_1000/f_auto,q_auto,w_800/hex_scrubber_06_Face_On_Inspection'
   ];
   var blackPhotos = [
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1792821805/main_rjtosu.png',
@@ -140,7 +151,7 @@
   function toolPhotosForColor(color) {
     var photos = color === 'Black' ? [blackPhotos[4], blackPhotos[5], blackPhotos[3], blackPhotos[6]]
       : color === 'Pink' ? [pinkPhotos[1], pinkPhotos[5], pinkPhotos[8], pinkPhotos[3]]
-      : [greyPhotos[4], greyPhotos[1], greyPhotos[2], greyPhotos[3]];
+      : greyToolPhotos;
     return photos.map(storefrontPhotoUrl);
   }
 

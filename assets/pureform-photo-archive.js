@@ -13,6 +13,67 @@ window.PUREFORM_PHOTO_ARCHIVE = [
     ]
   },
   {
+    name: 'Grey back scrubber (studio)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/01_Front_Hero_hmq58x',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/02_Reverse_Full_jrxakr',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/03_Front_Right_Quarter_jefcxf',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/04_Reverse_Left_Quarter_mfe1u9',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/05_Full_Side_Profile_ea6nzw',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/06_Full_Face_On_Diagonal_j7kzo4',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/07_Hollow_Nub_Macro_s2yxvm',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/08_Solid_Rod_Macro_op1hq4',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/09_Handle_Grip_Hole_wvnvka',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/10_Dual_Face_Edge_Detail_zgznv6',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/11_Your_Chosen_Closeup_djpn0z'
+    ]
+  },
+  {
+    name: 'Grey body brush (studio)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_01_Front_Hero',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_02_Front_Left_Quarter',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_03_Front_Right_Quarter',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_04_Rear_Full',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_05_Side_Profile',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_06_Front_Laid_Oblique',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_07_Fine_Bristle_Macro',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_08_Hanging_Slot_Detail',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_09_Rear_Paddle_Chevrons',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_10_Curved_Edge_Oblique'
+    ]
+  },
+  {
+    name: 'Grey scalp massager (studio)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_01_Front_Hero',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_02_Opposite_Quarter',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_03_Front_Low',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_04_Side_Profile',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_05_Finger_Pattern_Face_On',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_06_Reverse_Grip',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_07_Soft_Tip_Macro',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_08_Rim_Root_Seam_Detail',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_09_Grip_Gap_Detail',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/scalp_massager_10_Diagonal_Oblique_Hero'
+    ]
+  },
+  {
+    name: 'Grey face brush (studio)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_01_Front_Hero',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_02_Left_Quarter',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_03_Right_Quarter',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_04_Rear_Full',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_05_Side_Profile',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_06_Face_On_Inspection',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_07_Fine_Hair_Macro',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_08_Bare_Rim_Corner_Detail',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_09_Rear_Solid_Grip_Detail',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/hex_scrubber_10_Elevated_Diagonal_Hero'
+    ]
+  },
+  {
     name: 'Black set',
     photos: [
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1792821805/main_rjtosu.png',

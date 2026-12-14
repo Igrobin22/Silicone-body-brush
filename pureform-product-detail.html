@@ -214,9 +214,9 @@
   </footer>
 
   <script src="assets/pureform-supabase-config.js"></script>
-  <script src="assets/pureform-site-images.js"></script>
+  <script src="assets/pureform-site-images.js?v=grey-studio-1"></script>
   <script src="assets/pureform-image-overrides.js?v=smooth-1" defer></script>
-  <script src="assets/pureform-public-catalog.js?v=rinseform-1"></script>
+  <script src="assets/pureform-public-catalog.js?v=grey-studio-1"></script>
   <script src="assets/pureform-cart.js?v=website-editor-1"></script>
   <script src="assets/pureform-combo.js" defer></script>
   <script src="assets/pureform-store-flow.js?v=smooth-1"></script>
@@ -385,7 +385,7 @@
           dot.className = 'pdp-gallery-dot' + (index === 0 ? ' is-active' : '');
           dot.type = 'button';
           dot.setAttribute('aria-label', 'Show product image ' + (index + 1));
-          thumbnail.src = images[index];
+          thumbnail.src = images[index].replace('/image/upload/f_auto,q_auto,w_1200/', '/image/upload/f_auto,q_auto,w_400/');
           thumbnail.alt = '';
           thumbnail.width = 76;
           thumbnail.height = 76;

@@ -33,22 +33,22 @@ window.PUREFORM_SITE_IMAGES = [
   {
     "id": "home-tool-back",
     "label": "Homepage \u00b7 back",
-    "src": "assets/pureform-body-brush.webp"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1800,h_1800,y_100/f_auto,q_auto,w_800/06_Full_Face_On_Diagonal_j7kzo4"
   },
   {
     "id": "home-tool-body",
     "label": "Homepage \u00b7 body",
-    "src": "assets/pureform-scalp-massager.webp"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1200,h_1200/f_auto,q_auto,w_800/body_pad_10_Curved_Edge_Oblique"
   },
   {
     "id": "home-tool-scalp",
     "label": "Homepage \u00b7 scalp",
-    "src": "assets/pureform-face-brush.webp"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1100,h_1100/f_auto,q_auto,w_800/scalp_massager_10_Diagonal_Oblique_Hero"
   },
   {
     "id": "home-tool-face",
     "label": "Homepage \u00b7 face",
-    "src": "assets/floating-scene/grey-face.webp"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1000,h_1000/f_auto,q_auto,w_800/hex_scrubber_10_Elevated_Diagonal_Hero"
   },
   {
     "id": "campaign-set",
@@ -133,7 +133,7 @@ window.PUREFORM_SITE_IMAGES = [
   {
     "id": "about-product",
     "label": "About \u00b7 Product image",
-    "src": "assets/pureform-body-brush.png"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_2000,h_2000/f_auto,q_auto,w_800/02_Reverse_Full_jrxakr"
   },
   {
     "id": "hero-background-mobile",
@@ -183,22 +183,22 @@ window.PUREFORM_SITE_IMAGES = [
   {
     "id": "grey-tool-back",
     "label": "Grey product page \u00b7 back",
-    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1779553512/grey_Handle_zkieiu.png"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_2000,h_2000/f_auto,q_auto,w_800/03_Front_Right_Quarter_jefcxf"
   },
   {
     "id": "grey-tool-body",
     "label": "Grey product page \u00b7 body",
-    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1792822128/grey_body_acy8rv.jpg"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1200,h_1200/f_auto,q_auto,w_800/body_pad_01_Front_Hero"
   },
   {
     "id": "grey-tool-scalp",
     "label": "Grey product page \u00b7 scalp",
-    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1779553535/grey_Head_h1duwj.png"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1100,h_1100/f_auto,q_auto,w_800/scalp_massager_03_Front_Low"
   },
   {
     "id": "grey-tool-face",
     "label": "Grey product page \u00b7 face",
-    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1779553529/grey_face_qpwaey.png"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1000,h_1000/f_auto,q_auto,w_800/hex_scrubber_06_Face_On_Inspection"
   },
   {
     "id": "black-tool-back",

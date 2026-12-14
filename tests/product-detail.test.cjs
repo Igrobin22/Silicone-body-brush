@@ -215,7 +215,7 @@ test('retained unavailable history records do not appear as related colors', () 
 });
 
 test('tool photographs match their labels and routine content makes no new product promises', () => {
-  const sources = ['pureform-body-brush.webp', 'pureform-scalp-massager.webp', 'pureform-face-brush.webp', 'floating-scene/grey-face.webp'];
+  const sources = ['/06_Full_Face_On_Diagonal_j7kzo4"', '/body_pad_10_Curved_Edge_Oblique"', '/scalp_massager_10_Diagonal_Oblique_Hero"', '/hex_scrubber_10_Elevated_Diagonal_Hero"'];
   const labels = ['Back scrubber', 'Body brush', 'Scalp massager', 'Face brush'];
   const home = readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   for (const [index, label] of labels.entries()) {

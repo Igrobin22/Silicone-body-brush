@@ -73,13 +73,18 @@ test('raw versioned Cloudinary photos use bounded delivery without modifying adm
 
 test('every gallery, tool detail and local fallback stays in its selected color; admin order wins', async () => {
   const catalog = await fixture();
-  for (const [color, count] of Object.entries({ grey: 5, black: 7, pink: 9 })) {
+  for (const [color, count] of Object.entries({ grey: 9, black: 7, pink: 9 })) {
     const row = { slug: 'pureform-4pc-set-' + color, price: 40 };
     const product = catalog.normalizeListing(row);
     assert.equal(product.images.length, count);
     assert.equal(product.imageFallback, 'assets/products/' + color + '-main.webp');
     assert.equal(product.toolImages.length, 4);
-    for (const url of product.toolImages) assert.ok(product.images.includes(url));
+    if (color === 'grey') {
+      const tools = ['03_Front_Right_Quarter_jefcxf', 'body_pad_01_Front_Hero', 'scalp_massager_03_Front_Low', 'hex_scrubber_06_Face_On_Inspection'];
+      product.toolImages.forEach((url, index) => assert.ok(url.includes('/f_auto,q_auto,w_800/') && url.endsWith('/' + tools[index])));
+    } else {
+      for (const url of product.toolImages) assert.ok(product.images.includes(url));
+    }
     const admin = catalog.normalizeListing({ ...row, photo_urls: ['https://example.test/new-main.webp', product.images[0]] });
     assert.equal(admin.image, 'https://example.test/new-main.webp');
     assert.equal(admin.images.length, 2);

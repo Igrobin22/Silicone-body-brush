@@ -8,7 +8,11 @@ The cloud name is `dqjilscgl`; this identifies the image cloud, not its login em
 of each gallery's first image, with no change to the product or colors. Use only
 the matching color when a remote product image cannot load. They are not reviews.
 
-The product galleries store the original Cloudinary URLs in owner-supplied order.
+The Grey gallery keeps its original main photo and uses eight unversioned studio
+photos added 14 December 2026 (`f_auto,q_auto,w_1200`; thumbnails use `w_400`). All
+41 are listed in `assets/pureform-photo-archive.js`.
+
+The other product galleries store the original Cloudinary URLs in owner-supplied order.
 Public delivery uses format/quality optimization with a 1400px limit, without cropping.
 Admin photo changes override the fallback galleries; never reset them on page load.
 

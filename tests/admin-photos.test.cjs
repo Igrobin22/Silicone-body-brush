@@ -20,22 +20,27 @@ function fixture() {
   return { ...context.photosTest, document, window };
 }
 
-test('owner galleries contain all 21 original links in saved order, matching the migration and seed', () => {
+test('owner galleries keep their order, link to the photo library and match their original source', () => {
   const seed = readFileSync(path.join(__dirname, '../supabase/admin-schema.sql'), 'utf8');
   const mains = { grey: 'Main_with_background_anlah0.png', black: 'main_rjtosu.png', pink: 'main_img_voei63.png' };
-  for (const [color, count] of Object.entries({ grey: 5, black: 7, pink: 9 })) {
+  for (const [color, count] of Object.entries({ grey: 9, black: 7, pink: 9 })) {
     const photos = vm.runInNewContext('(' + catalogSource.match(new RegExp('var ' + color + 'Photos = (\\[[\\s\\S]*?\\n  \\]);'))[1] + ')');
     assert.equal(photos.length, count);
     assert.equal(new Set(photos).size, count);
     assert.ok(photos[0].endsWith(mains[color]));
     let position = -1;
-    for (const url of photos) {
+    for (const [index, url] of photos.entries()) {
+      assert.ok(archiveSource.includes(url));
+      // Grey keeps its original main photo; the December studio photos postdate the migration.
+      if (color === 'grey' && index) {
+        assert.match(url, /\/image\/upload\/f_auto,q_auto,w_1200\/[a-z0-9_]+$/i);
+        continue;
+      }
       assert.ok(url.startsWith('https://res.cloudinary.com/dqjilscgl/image/upload/v'));
       const next = migration.indexOf("'" + url + "'");
       assert.ok(next > position);
       position = next;
       assert.ok(seed.includes(url));
-      assert.ok(archiveSource.includes(url));
     }
   }
   assert.equal((migration.match(/update public.site_listings set photo_urls/g) || []).length, 3);
