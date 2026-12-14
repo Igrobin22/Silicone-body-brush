@@ -101,6 +101,12 @@ window.PUREFORM_PHOTO_ARCHIVE = [
     ]
   },
   {
+    name: 'Silicone set in black, grey and pink (all 4 products)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/silicone_set_black_grey_pink'
+    ]
+  },
+  {
     name: 'Customer review photos',
     photos: [
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1780243836/b49922d6-d5cd-4254-b166-be53bd47132e_675x1200_tspgdx.avif',
