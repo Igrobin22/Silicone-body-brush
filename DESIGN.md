@@ -342,7 +342,7 @@ wrapping within the content column on phones.
 Use a native dialog with thumbnails and search to choose an existing photo for
 a listing or website image position. Keep selections as an unsaved draft until
 Save listing or Save content succeeds. Keep Photos dedicated to photo previews
-and links. List website positions on the separate Image editor admin page.
+and links. List every visible listing's gallery photos, then all fixed website positions, on the separate Image editor admin page. Gallery changes open the listing form as an unsaved draft.
 Preserve separate desktop/mobile backgrounds
 and each hero color layer. Native dialog dismissal restores keyboard focus.
 

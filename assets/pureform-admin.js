@@ -2278,6 +2278,25 @@
       setDashboardStatus('Image selected. Save content to publish the change.', 'neutral');
       return;
     }
+    if (target.type === 'listing-slot') {
+      var listing = findListing(target.listingId);
+      if (!listing) {
+        setDashboardStatus('This listing is no longer available. Refresh and try again.', 'error');
+        return;
+      }
+      fillListingForm(listing);
+      setView('listings', { push: true, listing: listing.id });
+      setEditorVisible('listing', true);
+      var fields = els.listingPhotoPreview.querySelectorAll('[data-photo-url-input]');
+      var field = fields[target.index] || addPhotoUrlField(value);
+      field.value = value;
+      updatePhotoRowPreview(field.closest('.photo-url-row'));
+      syncPhotoUrlsFromFields();
+      setPhotoStatus('Photo selected. Save listing to publish the change.', 'neutral');
+      setDashboardStatus('Photo selected. Save listing to publish the change.', 'neutral');
+      field.focus();
+      return;
+    }
     if (target.type === 'content') {
       document.getElementById('contentValue').value = value;
       updateContentPhotoPreview();
@@ -2304,37 +2323,74 @@
     else els.contentPhotoPreview.removeAttribute('src');
   }
 
+  // Every replaceable website photo: product galleries first, then fixed page positions.
+  function getWebsiteImageGroups(listings, slots, blocks) {
+    var groups = listings.filter(function (listing) { return listing.visible !== false; }).map(function (listing) {
+      var photos = parsePhotoUrls((Array.isArray(listing.photo_urls) ? listing.photo_urls : []).join('\n'));
+      var items = photos.map(function (value, index) {
+        return {
+          label: index === 0 ? 'Main photo (gallery, shop cards, cart and checkout)' : 'Gallery photo ' + (index + 1),
+          name: listing.name + ' ' + (index === 0 ? 'main photo' : 'gallery photo ' + (index + 1)),
+          value: value,
+          target: { type: 'listing-slot', listingId: listing.id, index: index }
+        };
+      });
+      if (photos.length < MAX_PHOTOS) {
+        items.push({ label: 'Add another gallery photo', name: 'gallery photo to ' + listing.name, value: '', add: true, target: { type: 'listing-slot', listingId: listing.id, index: photos.length } });
+      }
+      return { name: listing.name, items: items };
+    });
+    groups.push({
+      name: 'Website pages',
+      items: slots.map(function (slot) {
+        var block = blocks.find(function (item) { return item.key === 'image.' + slot.id; });
+        return { label: slot.label, name: slot.label, value: block && resolvePhotoLink(block.value) ? block.value : slot.src, target: { type: 'site', slot: slot } };
+      })
+    });
+    return groups;
+  }
+
   function renderWebsiteImages() {
     if (!els.websiteImages || !state.profile) return;
     els.websiteImages.replaceChildren();
+    getWebsiteImageGroups(state.listings, window.PUREFORM_SITE_IMAGES || [], state.contentBlocks).forEach(renderWebsiteImageGroup);
+  }
+
+  function renderWebsiteImageGroup(group) {
+    var section = document.createElement('section');
+    section.className = 'photo-library-group';
+    var heading = document.createElement('h3');
+    heading.textContent = group.name;
     var list = document.createElement('ul');
     list.className = 'photo-library-list';
-    (window.PUREFORM_SITE_IMAGES || []).forEach(function (slot) {
-      var block = state.contentBlocks.find(function (item) { return item.key === 'image.' + slot.id; });
-      var url = resolvePhotoLink(block ? block.value : slot.src);
+    group.items.forEach(function (item) {
+      var url = resolvePhotoLink(item.value);
       var row = document.createElement('li');
       var preview = document.createElement('div');
       preview.className = 'photo-library-preview';
       var image = document.createElement('img');
       image.alt = '';
       image.loading = 'lazy';
-      image.src = url ? photoPreviewUrl(url.href) : '';
       image.addEventListener('error', function () { preview.textContent = 'No preview'; }, { once: true });
-      preview.appendChild(image);
+      if (url) {
+        image.src = photoPreviewUrl(url.href);
+        preview.appendChild(image);
+      } else preview.textContent = item.add ? '+' : 'No preview';
       var label = document.createElement('strong');
-      label.textContent = slot.label;
+      label.textContent = item.label;
       var choose = document.createElement('button');
       choose.type = 'button';
       choose.className = 'btn btn-secondary';
-      choose.textContent = 'Change photo';
-      choose.setAttribute('aria-label', 'Change ' + slot.label);
+      choose.textContent = item.add ? 'Add photo' : 'Change photo';
+      choose.setAttribute('aria-label', (item.add ? 'Add ' : 'Change ') + item.name);
       choose.addEventListener('click', function () {
-        openPhotoPicker({ type: 'site', slot: slot, trigger: choose });
+        openPhotoPicker(Object.assign({ trigger: choose }, item.target));
       });
       row.append(preview, label, choose);
       list.appendChild(row);
     });
-    els.websiteImages.appendChild(list);
+    section.append(heading, list);
+    els.websiteImages.appendChild(section);
   }
 
   function refreshPhotoRowIndexes() {

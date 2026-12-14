@@ -46,9 +46,9 @@
         delete element.dataset.pfFallbackApplied;
       }
       element.setAttribute(attribute, url);
-      if (key === 'hero-background') {
+      if (key === 'hero-background' || key === 'hero-background-mobile') {
         var scene = element.closest('.home-hero-scene');
-        if (scene) scene.style.setProperty('--studio-background', 'url(' + JSON.stringify(url) + ')');
+        if (scene) scene.style.setProperty(key === 'hero-background' ? '--studio-background' : '--studio-background-mobile', 'url(' + JSON.stringify(url) + ')');
       }
     };
     probe.onerror = function () { if (pending.get(element) === request) pending.delete(element); };

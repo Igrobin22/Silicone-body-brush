@@ -199,7 +199,7 @@ body.float-preview-page { margin: 0; background: #faf9f8; color: #111; font-fami
 @media (max-width: 700px) {
   .home-hero[data-floating-scene] { --hero-scene-height: min(480px, calc(100svh - var(--hero-header-height))); }
   .home-studio .home-hero-scene::before {
-    background-image: url('floating-scene/background.webp');
+    background-image: var(--studio-background-mobile, url('floating-scene/background.webp'));
     background-position: center bottom;
   }
   .home-hero[data-floating-scene] .float-scene-background { object-fit: cover; object-position: center bottom; }

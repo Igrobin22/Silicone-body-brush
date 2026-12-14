@@ -7,22 +7,22 @@ window.PUREFORM_SITE_IMAGES = [
   },
   {
     "id": "hero-grey-back",
-    "label": "Homepage hero \u00b7 Grey back",
+    "label": "Homepage hero \u00b7 Grey back scrubber",
     "src": "assets/floating-scene/grey-back.webp"
   },
   {
     "id": "hero-grey-body",
-    "label": "Homepage hero \u00b7 Grey body",
+    "label": "Homepage hero \u00b7 Grey body brush",
     "src": "assets/floating-scene/grey-body.webp"
   },
   {
     "id": "hero-grey-scalp",
-    "label": "Homepage hero \u00b7 Grey scalp",
+    "label": "Homepage hero \u00b7 Grey scalp massager",
     "src": "assets/floating-scene/grey-scalp.webp"
   },
   {
     "id": "hero-grey-face",
-    "label": "Homepage hero \u00b7 Grey face",
+    "label": "Homepage hero \u00b7 Grey face brush",
     "src": "assets/floating-scene/grey-face.webp"
   },
   {
@@ -32,22 +32,22 @@ window.PUREFORM_SITE_IMAGES = [
   },
   {
     "id": "home-tool-back",
-    "label": "Homepage \u00b7 back",
+    "label": "Homepage \u00b7 What's included \u00b7 Back scrubber",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1800,h_1800,y_100/f_auto,q_auto,w_800/06_Full_Face_On_Diagonal_j7kzo4"
   },
   {
     "id": "home-tool-body",
-    "label": "Homepage \u00b7 body",
+    "label": "Homepage \u00b7 What's included \u00b7 Body brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1200,h_1200/f_auto,q_auto,w_800/body_pad_10_Curved_Edge_Oblique"
   },
   {
     "id": "home-tool-scalp",
-    "label": "Homepage \u00b7 scalp",
+    "label": "Homepage \u00b7 What's included \u00b7 Scalp massager",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1100,h_1100/f_auto,q_auto,w_800/scalp_massager_10_Diagonal_Oblique_Hero"
   },
   {
     "id": "home-tool-face",
-    "label": "Homepage \u00b7 face",
+    "label": "Homepage \u00b7 What's included \u00b7 Face brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1000,h_1000/f_auto,q_auto,w_800/hex_scrubber_10_Elevated_Diagonal_Hero"
   },
   {
@@ -136,108 +136,113 @@ window.PUREFORM_SITE_IMAGES = [
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_2000,h_2000/f_auto,q_auto,w_800/02_Reverse_Full_jrxakr"
   },
   {
+    "id": "account-product",
+    "label": "My account \u00b7 Product image",
+    "src": "assets/products/grey-main.webp"
+  },
+  {
     "id": "hero-background-mobile",
     "label": "Homepage hero background (mobile)",
     "src": "assets/floating-scene/background.webp"
   },
   {
     "id": "hero-black-back",
-    "label": "Homepage hero \u00b7 Black back",
+    "label": "Homepage hero \u00b7 Black back scrubber",
     "src": "assets/floating-scene/black-back.webp"
   },
   {
     "id": "hero-black-body",
-    "label": "Homepage hero \u00b7 Black body",
+    "label": "Homepage hero \u00b7 Black body brush",
     "src": "assets/floating-scene/black-body.webp"
   },
   {
     "id": "hero-black-scalp",
-    "label": "Homepage hero \u00b7 Black scalp",
+    "label": "Homepage hero \u00b7 Black scalp massager",
     "src": "assets/floating-scene/black-scalp.webp"
   },
   {
     "id": "hero-black-face",
-    "label": "Homepage hero \u00b7 Black face",
+    "label": "Homepage hero \u00b7 Black face brush",
     "src": "assets/floating-scene/black-face.webp"
   },
   {
     "id": "hero-pink-back",
-    "label": "Homepage hero \u00b7 Pink back",
+    "label": "Homepage hero \u00b7 Pink back scrubber",
     "src": "assets/floating-scene/pink-back.webp"
   },
   {
     "id": "hero-pink-body",
-    "label": "Homepage hero \u00b7 Pink body",
+    "label": "Homepage hero \u00b7 Pink body brush",
     "src": "assets/floating-scene/pink-body.webp"
   },
   {
     "id": "hero-pink-scalp",
-    "label": "Homepage hero \u00b7 Pink scalp",
+    "label": "Homepage hero \u00b7 Pink scalp massager",
     "src": "assets/floating-scene/pink-scalp.webp"
   },
   {
     "id": "hero-pink-face",
-    "label": "Homepage hero \u00b7 Pink face",
+    "label": "Homepage hero \u00b7 Pink face brush",
     "src": "assets/floating-scene/pink-face.webp"
   },
   {
     "id": "grey-tool-back",
-    "label": "Grey product page \u00b7 back",
+    "label": "Grey product details \u00b7 Back scrubber",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_2000,h_2000/f_auto,q_auto,w_800/03_Front_Right_Quarter_jefcxf"
   },
   {
     "id": "grey-tool-body",
-    "label": "Grey product page \u00b7 body",
+    "label": "Grey product details \u00b7 Body brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1200,h_1200/f_auto,q_auto,w_800/body_pad_01_Front_Hero"
   },
   {
     "id": "grey-tool-scalp",
-    "label": "Grey product page \u00b7 scalp",
+    "label": "Grey product details \u00b7 Scalp massager",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1100,h_1100/f_auto,q_auto,w_800/scalp_massager_03_Front_Low"
   },
   {
     "id": "grey-tool-face",
-    "label": "Grey product page \u00b7 face",
+    "label": "Grey product details \u00b7 Face brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1000,h_1000/f_auto,q_auto,w_800/hex_scrubber_06_Face_On_Inspection"
   },
   {
     "id": "black-tool-back",
-    "label": "Black product page \u00b7 back",
+    "label": "Black product details \u00b7 Back scrubber",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1792821846/b_handle_1_wo3prl.jpg"
   },
   {
     "id": "black-tool-body",
-    "label": "Black product page \u00b7 body",
+    "label": "Black product details \u00b7 Body brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1792821842/b_body_l5gx9z.jpg"
   },
   {
     "id": "black-tool-scalp",
-    "label": "Black product page \u00b7 scalp",
+    "label": "Black product details \u00b7 Scalp massager",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1792821851/b_head_1_jz208y.jpg"
   },
   {
     "id": "black-tool-face",
-    "label": "Black product page \u00b7 face",
+    "label": "Black product details \u00b7 Face brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1792821844/b_face_1_xnh9qv.jpg"
   },
   {
     "id": "pink-tool-back",
-    "label": "Pink product page \u00b7 back",
+    "label": "Pink product details \u00b7 Back scrubber",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1780227619/p_handle_1_crtic9.png"
   },
   {
     "id": "pink-tool-body",
-    "label": "Pink product page \u00b7 body",
+    "label": "Pink product details \u00b7 Body brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1780227616/p_body_1_kgg059.png"
   },
   {
     "id": "pink-tool-scalp",
-    "label": "Pink product page \u00b7 scalp",
+    "label": "Pink product details \u00b7 Scalp massager",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1780227619/p_head_1_yquyts.png"
   },
   {
     "id": "pink-tool-face",
-    "label": "Pink product page \u00b7 face",
+    "label": "Pink product details \u00b7 Face brush",
     "src": "https://res.cloudinary.com/dqjilscgl/image/upload/v1780227617/p_face_1_f4vdyz.png"
   }
 ];
