@@ -299,6 +299,8 @@
 
 @media (width > 1000px) {
   .home-page .home-collection-layout { padding-inline: max(40px, calc((100% - 960px) / 2)); }
+  /* Desktop: the three set cards fill the collection column, matching the heading width. */
+  .home-page .pgrid { max-width: 960px; gap: 24px; }
 }
 @media (width > 820px) {
   .retail-page .cart-sticky-checkout { display: none; }
