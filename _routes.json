@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/index",
+    "/index.html",
+    "/about",
+    "/about.html",
+    "/account",
+    "/account.html",
+    "/reviews",
+    "/reviews.html",
+    "/pureform-product-detail",
+    "/pureform-product-detail.html"
+  ],
+  "exclude": []
+}

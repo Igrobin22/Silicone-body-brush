@@ -69,12 +69,13 @@ test('touch-only devices keep native scrolling without starting the library', as
 test('saved website photos are delivered bounded instead of as multi-megabyte originals', async () => {
   const requested = [];
   const raw = 'https://res.cloudinary.com/demo/image/upload/v1/tool.png';
-  const element = { dataset: { pfImage: 'home-tool-face' }, localName: 'img', isConnected: true, getAttribute: () => 'assets/old.webp' };
+  // An on-screen (already loaded) photo is decoded before the swap.
+  const element = { dataset: { pfImage: 'home-tool-face' }, localName: 'img', complete: true, isConnected: true, getAttribute: () => 'assets/old.webp' };
   const rows = [{ key: 'image.home-tool-face', value: raw }];
   vm.runInNewContext(read('pureform-image-overrides.js'), {
-    window: { PUREFORM_SITE_IMAGES: [{ id: 'home-tool-face' }], PUREFORM_SUPABASE_CONFIG: { url: 'https://db.test', anonKey: 'public' } },
-    document: { nodeType: 9, baseURI: 'https://shop.test/', body: {}, querySelectorAll: () => [element] },
-    URL, AbortSignal, MutationObserver: class { observe() {} },
+    window: { PUREFORM_SITE_IMAGES: [{ id: 'home-tool-face' }], PUREFORM_SUPABASE_CONFIG: { url: 'https://db.test', anonKey: 'public' }, PUREFORM_IMAGE_URL: require('../assets/pureform-image-url.js') },
+    document: { nodeType: 9, baseURI: 'https://shop.test/', body: {}, documentElement: null, getElementById: () => null, querySelectorAll: () => [element] },
+    URL, AbortSignal, setTimeout, clearTimeout, MutationObserver: class { observe() {} },
     Image: class { set src(value) { requested.push(value); } },
     fetch: async () => ({ ok: true, json: async () => rows })
   });
