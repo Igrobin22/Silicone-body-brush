@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  var SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  // Keep in step with LISTING_FIELDS in functions/_middleware.js.
+  var LISTING_FIELDS = 'id,slug,name,description,price,discount,discount_mode,discount_starts_at,discount_ends_at,inventory_quantity,inventory_status,visible,photo_urls,sort_order,updated_at';
   var OFFICIAL_SLUGS = [
     'pureform-4pc-set-grey',
     'pureform-4pc-set-black',
@@ -106,7 +107,6 @@
     sales: null
   };
   var refreshPromise = null;
-  var publicClient;
 
   function toNumber(value, fallback) {
     var numeric = Number(value);
@@ -641,59 +641,84 @@
     }));
   }
 
-  async function fetchListings() {
-    var supabaseModule;
-    var client;
-    var result;
-    var listings;
+  function parseSales(rows) {
+    return Array.isArray(rows) ? rows.reduce(function (totals, row) {
+      if (row && OFFICIAL_SLUGS.includes(row.slug) && Number.isSafeInteger(Number(row.total_sold)) && Number(row.total_sold) >= 0 &&
+          Number.isSafeInteger(Number(row.sold_this_week)) && Number(row.sold_this_week) >= 0 && Number(row.sold_this_week) <= Number(row.total_sold)) {
+        totals[row.slug] = { total_sold: Number(row.total_sold), sold_this_week: Number(row.sold_this_week) };
+      }
+      return totals;
+    }, Object.create(null)) : null;
+  }
 
+  // Plain REST requests: the public catalog does not need the 78 KB supabase-js
+  // library, and not loading it lets listing photos start several hundred ms sooner.
+  function restHeaders() {
+    return { apikey: config.anonKey, Authorization: 'Bearer ' + config.anonKey, Accept: 'application/json' };
+  }
+
+  async function fetchListings() {
     if (!config.url || !config.anonKey) {
       return state.listings;
     }
 
-    if (!publicClient) {
-      supabaseModule = await import(SUPABASE_CDN);
-      publicClient = supabaseModule.createClient(config.url, config.anonKey, {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false
-        }
-      });
+    var endpoint = new URL('/rest/v1/site_listings', config.url);
+    endpoint.searchParams.set('select', LISTING_FIELDS);
+    endpoint.searchParams.set('slug', 'in.(' + QUERY_SLUGS.join(',') + ')');
+    endpoint.searchParams.set('visible', 'eq.true');
+    endpoint.searchParams.set('order', 'sort_order.asc,name.asc');
+    var response = await fetch(endpoint.href, { headers: restHeaders(), cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error('Listings unavailable (' + response.status + ')');
     }
-    client = publicClient;
-    result = await client
-      .from('site_listings')
-      .select('id,slug,name,description,price,discount,discount_mode,discount_starts_at,discount_ends_at,inventory_quantity,inventory_status,visible,photo_urls,sort_order,updated_at')
-      .in('slug', QUERY_SLUGS)
-      .eq('visible', true)
-      .order('sort_order', { ascending: true })
-      .order('name', { ascending: true });
-
-    if (result.error) {
-      throw result.error;
-    }
+    var rows = await response.json();
 
     try {
-      var salesResult = await client.rpc('get_public_sales_totals');
-      state.sales = !salesResult.error && Array.isArray(salesResult.data) ? salesResult.data.reduce(function (totals, row) {
-        if (OFFICIAL_SLUGS.includes(row.slug) && Number.isSafeInteger(Number(row.total_sold)) && Number(row.total_sold) >= 0 &&
-            Number.isSafeInteger(Number(row.sold_this_week)) && Number(row.sold_this_week) >= 0 && Number(row.sold_this_week) <= Number(row.total_sold)) {
-          totals[row.slug] = { total_sold: Number(row.total_sold), sold_this_week: Number(row.sold_this_week) };
-        }
-        return totals;
-      }, Object.create(null)) : null;
+      var sales = await fetch(new URL('/rest/v1/rpc/get_public_sales_totals', config.url).href, {
+        method: 'POST',
+        headers: Object.assign(restHeaders(), { 'Content-Type': 'application/json' }),
+        body: '{}',
+        cache: 'no-store'
+      });
+      state.sales = sales.ok ? parseSales(await sales.json()) : null;
     } catch (_error) { state.sales = null; }
 
-    listings = normalizeListings(result.data);
-    return listings;
+    return normalizeListings(rows);
   }
 
-  var readyPromise = fetchListings()
+  // On the live site functions/_middleware.js embeds the same rows in the page, so
+  // product cards are drawn with the admin's photos, prices and stock from the start.
+  function readEmbeddedCatalog() {
+    var node = document.getElementById && document.getElementById('pf-catalog-data');
+    if (!node) return null;
+    try {
+      var data = JSON.parse(node.textContent);
+      return data && Array.isArray(data.listings) ? data : null;
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  // If the server could not embed the listings it hides the card photos
+  // (data-pf-catalog="pending"); show them once the real ones are drawn, or after 3s.
+  function revealCatalogPhotos() {
+    var root = document.documentElement;
+    if (root && root.getAttribute && root.getAttribute('data-pf-catalog') === 'pending') root.setAttribute('data-pf-catalog', 'client');
+  }
+  var catalogRevealTimer = window.setTimeout ? window.setTimeout(revealCatalogPhotos, 3000) : null;
+
+  var embedded = readEmbeddedCatalog();
+  if (embedded) {
+    state.listings = normalizeListings(embedded.listings);
+    state.sales = parseSales(embedded.sales);
+    state.source = 'supabase';
+  }
+
+  var readyPromise = (embedded ? Promise.resolve() : fetchListings()
     .then(function (listings) {
       state.listings = listings;
       state.source = config.url && config.anonKey ? 'supabase' : 'fallback';
-    })
+    }))
     .catch(function (error) {
       state.source = 'fallback';
       if (window.console && typeof window.console.warn === 'function') {
@@ -703,6 +728,8 @@
     .then(function () {
       state.ready = true;
       renderPage();
+      if (catalogRevealTimer && window.clearTimeout) window.clearTimeout(catalogRevealTimer);
+      revealCatalogPhotos();
       announceReady();
       return getListingsSync();
     });

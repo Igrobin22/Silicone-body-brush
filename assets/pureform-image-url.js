@@ -32,6 +32,20 @@
     return url.href;
   }
 
+  // Listing photos (Admin > Listings), exactly as storefrontPhotoUrl in
+  // pureform-public-catalog.js delivers them; tests keep the two in step.
+  function listingPhotoUrl(value) {
+    try {
+      var url = new URL(value);
+      var rawUpload = /^(\/[^/]+\/image\/upload\/)(v\d+\/)/;
+      if (url.protocol !== 'https:' || url.hostname !== 'res.cloudinary.com' || url.username || url.password || url.port || url.search || url.hash || !rawUpload.test(url.pathname)) return value;
+      url.pathname = url.pathname.replace(rawUpload, '$1f_auto,q_auto,c_limit,w_1400/$2');
+      return url.href;
+    } catch (_error) {
+      return value;
+    }
+  }
+
   // site_content_blocks rows ({ key: 'image.<position>', value }) -> { position: deliveryUrl }.
   function overridesFromRows(rows, base, known) {
     var overrides = {};
@@ -46,5 +60,5 @@
     return overrides;
   }
 
-  return { safePhotoUrl: safePhotoUrl, deliveryUrl: deliveryUrl, overridesFromRows: overridesFromRows, KEY_PATTERN: KEY_PATTERN };
+  return { safePhotoUrl: safePhotoUrl, deliveryUrl: deliveryUrl, listingPhotoUrl: listingPhotoUrl, overridesFromRows: overridesFromRows, KEY_PATTERN: KEY_PATTERN };
 });

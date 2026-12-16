@@ -11,7 +11,11 @@
     "/reviews",
     "/reviews.html",
     "/pureform-product-detail",
-    "/pureform-product-detail.html"
+    "/pureform-product-detail.html",
+    "/products",
+    "/products.html",
+    "/cart",
+    "/cart.html"
   ],
   "exclude": []
 }

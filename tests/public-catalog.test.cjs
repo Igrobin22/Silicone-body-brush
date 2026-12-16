@@ -120,32 +120,33 @@ async function liveFixture() {
     readyState: 'loading', visibilityState: 'visible', addEventListener() {}, querySelector() { return null; },
     querySelectorAll(selector) { return selector === '[data-pf-live-status]' ? [status] : selector === '.promo-message' ? [announcement] : []; }
   };
-  const client = {
-    from() {
+  const urls = [];
+  // The catalog reads Supabase REST directly (no supabase-js library).
+  const fetch = async (href, options = {}) => {
+    const url = new URL(href);
+    urls.push({ url, options });
+    if (url.pathname === '/rest/v1/site_listings') {
       requests++;
-      const query = {
-        select() { return query; }, in() { return query; }, eq() { return query; }, order() { return query; },
-        then(resolve) { return Promise.resolve({ data: rows, error }).then(resolve); }
-      };
-      return query;
-    },
-    async rpc() { return { data: sales, error: null }; }
+      return error ? { ok: false, status: 503, json: async () => ({}) } : { ok: true, status: 200, json: async () => rows };
+    }
+    if (url.pathname === '/rest/v1/rpc/get_public_sales_totals') return { ok: true, status: 200, json: async () => sales };
+    throw new Error('Unexpected request ' + href);
   };
   const window = {
     PUREFORM_SUPABASE_CONFIG: { url: 'https://catalog.test', anonKey: 'public-test-key' },
     dispatchEvent(event) { events.push(event.type); }, addEventListener() {}, setInterval() {}
   };
   const context = vm.createContext({
-    window, document, URL, catalogModule: { createClient() { return client; } },
+    window, document, URL, fetch,
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } }
   });
-  new vm.Script(source.replace('await import(SUPABASE_CDN)', 'catalogModule')).runInContext(context);
+  new vm.Script(source).runInContext(context);
   await window.PureFormCatalog.ready;
   window.PureFormCatalog.updateLiveStatus();
   return {
     catalog: window.PureFormCatalog, status, announcement, document, events,
     setRows(value) { rows = value; }, setSales(value) { sales = value; }, setError(value) { error = value; },
-    requests() { return requests; }
+    requests() { return requests; }, urls
   };
 }
 
@@ -252,4 +253,55 @@ test('invalid aggregate sales do not create fake sold counts', async () => {
   await live.catalog.refresh();
   assert.equal(live.status.textContent, '');
   assert.equal(live.status.hidden, true);
+});
+
+test('listings are read with one REST query and no third-party library', async () => {
+  assert.doesNotMatch(source, /cdn\.jsdelivr|createClient|import\(['"]https/);
+  const live = await liveFixture();
+  const listing = live.urls.find(entry => entry.url.pathname === '/rest/v1/site_listings');
+  assert.equal(listing.url.searchParams.get('visible'), 'eq.true');
+  assert.equal(listing.url.searchParams.get('order'), 'sort_order.asc,name.asc');
+  assert.match(listing.url.searchParams.get('slug'), /^in\.\(pureform-4pc-set-grey,pureform-4pc-set-black,pureform-4pc-set-pink,/);
+  assert.equal(listing.options.headers.apikey, 'public-test-key');
+  const sales = live.urls.find(entry => entry.url.pathname === '/rest/v1/rpc/get_public_sales_totals');
+  assert.equal(sales.options.method, 'POST');
+});
+
+test('listings embedded by the server are drawn at once without a request', async () => {
+  const rows = [{ slug: 'pureform-4pc-set-black', name: 'Black', price: 70, inventory_quantity: 9, visible: true, photo_urls: ['https://res.cloudinary.com/demo/image/upload/v9/black.png'] }];
+  const attributes = { 'data-pf-catalog': 'server' };
+  let requested = 0;
+  const window = { PUREFORM_SUPABASE_CONFIG: { url: 'https://catalog.test', anonKey: 'k' }, dispatchEvent() {}, addEventListener() {} };
+  const document = {
+    readyState: 'loading', visibilityState: 'visible', addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; },
+    documentElement: { getAttribute: name => attributes[name], setAttribute: (name, value) => { attributes[name] = value; } },
+    getElementById: id => (id === 'pf-catalog-data' ? { textContent: JSON.stringify({ listings: rows, sales: [{ slug: 'pureform-4pc-set-black', total_sold: 3, sold_this_week: 1 }] }) } : null)
+  };
+  const context = vm.createContext({ window, document, URL, fetch: async () => { requested++; throw new Error('must not fetch'); },
+    CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } } });
+  new vm.Script(source).runInContext(context);
+  // Available synchronously, before the first paint.
+  const listings = window.PureFormCatalog.getListingsSync();
+  assert.deepEqual(Array.from(listings, item => item.id), ['pureform-4pc-set-black']);
+  assert.equal(listings[0].image, 'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,c_limit,w_1400/v9/black.png');
+  await window.PureFormCatalog.ready;
+  assert.equal(requested, 0);
+  assert.equal(window.PureFormCatalog.isFresh(), true);
+});
+
+test('the server delivers listing photos with exactly the catalog URL rules', async () => {
+  const shared = require('../assets/pureform-image-url.js');
+  const catalog = await fixture();
+  for (const photo of [
+    'https://res.cloudinary.com/demo/image/upload/v123/photo.png',
+    'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,w_1600/silicone_set_grey',
+    'https://res.cloudinary.com/demo/image/upload/v123/photo.png?x=1',
+    'https://images.example.test/photo.png',
+    'assets/products/grey-main.webp'
+  ]) {
+    assert.equal(shared.listingPhotoUrl(photo), catalog.normalizeListing({ slug: 'pureform-4pc-set-grey', photo_urls: [photo] }).image, photo);
+  }
+  const middleware = readFileSync(path.join(__dirname, '../functions/_middleware.js'), 'utf8');
+  const fields = /LISTING_FIELDS = '([^']+)'/;
+  assert.equal(middleware.match(fields)[1], source.match(fields)[1]);
 });

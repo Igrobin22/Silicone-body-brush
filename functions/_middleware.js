@@ -1,17 +1,30 @@
-// Cloudflare Pages middleware: puts photos saved in Admin > Image editor into the
-// page HTML before it reaches the browser, so the first paint already shows them.
+// Cloudflare Pages middleware: puts photos saved in Admin > Image editor and the
+// product listings (Admin > Listings) into the page HTML before it reaches the
+// browser, so the first paint already shows the admin's photos.
 //
-// Static pages contain each position's original photo. Without this step the
-// browser painted those first and swapped in the saved photo 1-2 seconds later.
-// _routes.json limits this function to the pages that have editable photos.
+// Static pages contain each position's original photo and built-in product cards.
+// Without this step the browser painted those first and swapped in the saved
+// photos 1-2 seconds later. _routes.json limits this function to those pages.
 import imageUrl from '../assets/pureform-image-url.js';
 
 const DATABASE_TIMEOUT_MS = 1500;
 const CONFIG_PATH = '/assets/pureform-supabase-config.js';
+// Same query as assets/pureform-public-catalog.js, so the browser can use the rows as-is.
+const LISTING_FIELDS = 'id,slug,name,description,price,discount,discount_mode,discount_starts_at,discount_ends_at,inventory_quantity,inventory_status,visible,photo_urls,sort_order,updated_at';
+const LISTING_SLUGS = {
+  'pureform-4pc-set-grey': 'pureform-4pc-set-grey',
+  'pureform-4pc-set-black': 'pureform-4pc-set-black',
+  'pureform-4pc-set-pink': 'pureform-4pc-set-pink',
+  'grey-4-piece-silicone-brush-set': 'pureform-4pc-set-grey',
+  'black-4-piece-silicone-brush-set': 'pureform-4pc-set-black',
+  'pink-4-piece-silicone-brush-set': 'pureform-4pc-set-pink'
+};
 // Shown while the browser fetches the list itself; the <noscript> copy and the
 // browser script's own timeout make sure photos are never hidden for good.
 const PENDING_STYLE = '<style>html[data-pf-images="pending"] img[data-pf-image]{visibility:hidden}</style>' +
   '<noscript><style>html[data-pf-images="pending"] img[data-pf-image]{visibility:visible!important}</style></noscript>';
+const CATALOG_PENDING_STYLE = '<style>html[data-pf-catalog="pending"] [data-pf-catalog-grid] img{visibility:hidden}</style>' +
+  '<noscript><style>html[data-pf-catalog="pending"] [data-pf-catalog-grid] img{visibility:visible!important}</style></noscript>';
 
 let configPromise = null;
 
@@ -45,32 +58,92 @@ async function loadOverrides(env, pageUrl) {
   return imageUrl.overridesFromRows(await response.json(), pageUrl.origin + '/');
 }
 
+function restHeaders(config) {
+  return { apikey: config.anonKey, Authorization: 'Bearer ' + config.anonKey, Accept: 'application/json' };
+}
+
+async function loadCatalog(env, pageUrl) {
+  const config = await loadConfig(env, pageUrl.origin);
+  const endpoint = new URL('/rest/v1/site_listings', config.url);
+  endpoint.searchParams.set('select', LISTING_FIELDS);
+  endpoint.searchParams.set('slug', 'in.(' + Object.keys(LISTING_SLUGS).join(',') + ')');
+  endpoint.searchParams.set('visible', 'eq.true');
+  endpoint.searchParams.set('order', 'sort_order.asc,name.asc');
+  const salesRequest = fetch(new URL('/rest/v1/rpc/get_public_sales_totals', config.url), {
+    method: 'POST',
+    headers: { ...restHeaders(config), 'Content-Type': 'application/json' },
+    body: '{}',
+    signal: AbortSignal.timeout(DATABASE_TIMEOUT_MS)
+  }).then((response) => (response.ok ? response.json() : null)).catch(() => null);
+  const response = await fetch(endpoint, { headers: restHeaders(config), signal: AbortSignal.timeout(DATABASE_TIMEOUT_MS) });
+  if (!response.ok) throw new Error('Listings unavailable');
+  const listings = await response.json();
+  if (!Array.isArray(listings)) throw new Error('Listings unavailable');
+  const sales = await salesRequest;
+  return { listings, sales: Array.isArray(sales) ? sales : null };
+}
+
+// The first photo of each visible listing, delivered as the catalog script does.
+function listingPhotos(listings) {
+  const photos = {};
+  listings.forEach((row) => {
+    const slug = row && LISTING_SLUGS[row.slug];
+    if (!slug || photos[slug] || row.visible === false || !Array.isArray(row.photo_urls)) return;
+    const first = row.photo_urls.find((value) => typeof value === 'string' && value);
+    if (first && imageUrl.safePhotoUrl(first, 'https://invalid.test/')) photos[slug] = imageUrl.listingPhotoUrl(first);
+  });
+  return photos;
+}
+
+function scriptJson(id, value) {
+  // "<" is escaped so a saved value can never close the script element.
+  return '<script type="application/json" id="' + id + '">' + JSON.stringify(value).replace(/</g, '\\u003c') + '</script>';
+}
+
 function attributeFor(tagName) {
   if (tagName === 'source') return 'srcset';
   if (tagName === 'image') return 'href';
   return 'src';
 }
 
-function rewrite(response, overrides) {
+function rewrite(response, overrides, catalog) {
   const hero = [];
   if (overrides && overrides['hero-background']) hero.push('--studio-background:url(' + JSON.stringify(overrides['hero-background']) + ')');
   if (overrides && overrides['hero-background-mobile']) hero.push('--studio-background-mobile:url(' + JSON.stringify(overrides['hero-background-mobile']) + ')');
 
   let rewriter = new HTMLRewriter()
     .on('html', {
-      element(element) { element.setAttribute('data-pf-images', overrides ? 'server' : 'pending'); }
+      element(element) {
+        element.setAttribute('data-pf-images', overrides ? 'server' : 'pending');
+        element.setAttribute('data-pf-catalog', catalog ? 'server' : 'pending');
+      }
+    })
+    .on('head', {
+      element(element) {
+        element.append(
+          (overrides ? scriptJson('pf-image-overrides', overrides) : PENDING_STYLE) +
+          (catalog ? scriptJson('pf-catalog-data', catalog) : CATALOG_PENDING_STYLE),
+          { html: true }
+        );
+      }
     });
 
-  if (!overrides) {
-    return rewriter.on('head', { element(element) { element.append(PENDING_STYLE, { html: true }); } }).transform(response);
+  if (catalog) {
+    const photos = listingPhotos(catalog.listings);
+    rewriter = rewriter.on('img[data-pf-listing-photo]', {
+      element(element) {
+        const url = photos[element.getAttribute('data-pf-listing-photo')];
+        if (!url) return;
+        element.setAttribute('data-pf-fallback', element.getAttribute('src') || '');
+        element.removeAttribute('srcset');
+        element.setAttribute('src', url);
+      }
+    });
   }
 
-  // "<" is escaped so a saved value can never close the script element.
-  const json = JSON.stringify(overrides).replace(/</g, '\\u003c');
+  if (!overrides) return rewriter.transform(response);
+
   rewriter = rewriter
-    .on('head', {
-      element(element) { element.append('<script type="application/json" id="pf-image-overrides">' + json + '</script>', { html: true }); }
-    })
     .on('[data-pf-image]', {
       element(element) {
         const url = overrides[element.getAttribute('data-pf-image')];
@@ -102,8 +175,9 @@ export async function onRequest(context) {
   if (request.method !== 'GET') return context.next();
 
   const pageUrl = new URL(request.url);
-  // Start the database read while the static page is being fetched.
+  // Start the database reads while the static page is being fetched.
   const overridesPromise = loadOverrides(env, pageUrl).catch(() => null);
+  const catalogPromise = loadCatalog(env, pageUrl).catch(() => null);
 
   // Ask for the full page, never a 304: the photo list can change while the file does not.
   const headers = new Headers(request.headers);
@@ -114,7 +188,8 @@ export async function onRequest(context) {
   const type = response.headers.get('Content-Type') || '';
   if (response.status !== 200 || !type.includes('text/html')) return response;
 
-  const transformed = rewrite(response, await overridesPromise);
+  const [overrides, catalog] = await Promise.all([overridesPromise, catalogPromise]);
+  const transformed = rewrite(response, overrides, catalog);
   const output = new Response(transformed.body, transformed);
   // The rewritten page depends on database data, so it must not be revalidated by file hash.
   output.headers.delete('ETag');

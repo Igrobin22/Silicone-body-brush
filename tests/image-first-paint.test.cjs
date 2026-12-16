@@ -112,16 +112,30 @@ test('every page with editable photos runs the middleware and loads the shared U
   const pages = readdirSync(root).filter(file => file.endsWith('.html') && file !== 'floating-studio-preview.html');
   for (const page of pages) {
     const html = read(page);
-    const hasPhotos = /data-pf-image=|pureform-image-overrides\.js/.test(html);
+    const hasPhotos = /data-pf-image=|pureform-image-overrides\.js|data-pf-listing-photo=/.test(html);
     const name = page.replace(/\.html$/, '');
     if (!hasPhotos) {
       assert.ok(!routes.include.includes('/' + page), page + ' should not run the middleware');
       continue;
     }
     for (const route of name === 'index' ? ['/', '/index', '/index.html'] : ['/' + name, '/' + page]) assert.ok(routes.include.includes(route), page + ' missing route ' + route);
+    if (!html.includes('pureform-image-overrides.js')) continue;
     const helper = html.indexOf('assets/pureform-image-url.js');
     const overrides = html.indexOf('assets/pureform-image-overrides.js');
     assert.ok(helper > 0 && helper < overrides, page + ' must load pureform-image-url.js before the overrides script');
   }
   assert.ok(!routes.include.some(route => route.startsWith('/admin') || route.startsWith('/assets')));
+});
+
+test('built-in product card photos are tagged so the server can draw the listing photo', () => {
+  for (const page of ['index.html', 'products.html', 'cart.html']) {
+    const html = read(page);
+    for (const [tag] of html.matchAll(/<img[^>]*assets\/products\/(?:grey|black|pink)-main\.webp[^>]*>/g)) {
+      const color = tag.match(/(grey|black|pink)-main/)[1];
+      assert.match(tag, new RegExp('data-pf-listing-photo="pureform-4pc-set-' + color + '"'), page);
+    }
+  }
+  const middleware = read('functions/_middleware.js');
+  assert.match(middleware, /img\[data-pf-listing-photo\]/);
+  assert.match(middleware, /pf-catalog-data/);
 });
