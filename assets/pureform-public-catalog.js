@@ -342,15 +342,49 @@
     parent.appendChild(price);
   }
 
+  // Card facts shared by every set: real specifications and the store's delivery rule
+  // (AED 10 for one set, free for two or more; 2-3 working days within the UAE).
+  var CARD_FEATURES = '4 pieces \u00b7 Silicone \u00b7 Back, body, face & scalp';
+  var CARD_DELIVERY_LEAD = 'Free UAE delivery';
+  var CARD_DELIVERY_REST = ' on 2+ sets \u00b7 2\u20133 working days';
+  var LOW_STOCK_UNDER = 5;
+
+  // Amazon-style price: small currency, large whole number, small decimals.
+  // Screen readers hear the plain price once.
+  function appendCardPrice(parent, amount, className) {
+    var text = formatAED(amount);
+    var parts = toNumber(amount, 0).toFixed(2).split('.');
+    var price = createElement('span', className || 'pf-card-price');
+    var spoken = createElement('span', 'sr-only', text);
+    var visual = createElement('span', 'pf-card-price-visual');
+    visual.setAttribute('aria-hidden', 'true');
+    visual.appendChild(createElement('span', 'pf-card-price-currency', 'AED'));
+    visual.appendChild(createElement('span', 'pf-card-price-whole', parts[0]));
+    visual.appendChild(createElement('span', 'pf-card-price-fraction', '.' + parts[1]));
+    price.appendChild(spoken);
+    price.appendChild(visual);
+    parent.appendChild(price);
+  }
+
+  function cardDiscountPercent(item) {
+    if (!item.discountActive || !(item.regularPrice > item.price)) return 0;
+    return Math.round((1 - item.price / item.regularPrice) * 100);
+  }
+
+  function lowStockText(item) {
+    if (state.source !== 'supabase' || item.inventory_status === 'out_of_stock') return '';
+    return item.inventory_quantity > 0 && item.inventory_quantity < LOW_STOCK_UNDER ? 'Only ' + item.inventory_quantity + ' left' : '';
+  }
+
   function inventoryBadgeText(item) {
     if (item.inventory_quantity <= 0 || item.inventory_status === 'out_of_stock') return 'Out of stock';
     return 'In stock';
   }
 
-  function liveStatusText(item) {
+  function liveStatusText(item, withoutStock) {
     if (state.source !== 'supabase') return '';
     var parts = [];
-    if (item.inventory_quantity > 0 && item.inventory_quantity <= 4 && item.inventory_status !== 'out_of_stock') {
+    if (!withoutStock && item.inventory_quantity > 0 && item.inventory_quantity <= 4 && item.inventory_status !== 'out_of_stock') {
       parts.push('Only ' + item.inventory_quantity + ' left');
     }
     var sales = state.sales && state.sales[item.id];
@@ -359,9 +393,10 @@
     return parts.join(' / ');
   }
 
-  function appendLiveStatus(parent, item) {
-    var status = createElement('p', 'pf-live-product-status', liveStatusText(item));
+  function appendLiveStatus(parent, item, withoutStock) {
+    var status = createElement('p', 'pf-live-product-status', liveStatusText(item, withoutStock));
     status.setAttribute('data-pf-live-status', item.id);
+    if (withoutStock) status.setAttribute('data-pf-live-without-stock', 'true');
     status.hidden = !status.textContent;
     parent.appendChild(status);
   }
@@ -369,7 +404,12 @@
   function updateLiveStatus() {
     document.querySelectorAll('[data-pf-live-status]').forEach(function (node) {
       var item = state.listings.find(function (listing) { return listing.id === node.getAttribute('data-pf-live-status'); });
-      node.textContent = item ? liveStatusText(item) : '';
+      node.textContent = item ? liveStatusText(item, node.getAttribute('data-pf-live-without-stock') === 'true') : '';
+      node.hidden = !node.textContent;
+    });
+    document.querySelectorAll('[data-pf-stock-warning]').forEach(function (node) {
+      var item = state.listings.find(function (listing) { return listing.id === node.getAttribute('data-pf-stock-warning'); });
+      node.textContent = item ? lowStockText(item) : '';
       node.hidden = !node.textContent;
     });
     document.querySelectorAll('[data-pf-product]').forEach(function (node) {
@@ -417,11 +457,36 @@
 
       media.appendChild(img);
       media.appendChild(badge);
+      var discountPercent = cardDiscountPercent(item);
+      if (discountPercent > 0) {
+        var discountBadge = createElement('span', 'pf-listing-discount', '-' + discountPercent + '%');
+        discountBadge.setAttribute('aria-label', discountPercent + '% off');
+        media.appendChild(discountBadge);
+      }
       title.appendChild(link);
       info.appendChild(title);
-      appendPrice(price, item);
+      // No per-product reviews are stored yet, so every set shows the honest "New arrival" label.
+      var rating = createElement('p', 'pf-listing-rating');
+      rating.appendChild(createElement('span', 'pf-listing-new', 'New arrival'));
+      info.appendChild(rating);
+      info.appendChild(createElement('p', 'pf-listing-features', CARD_FEATURES));
+      appendCardPrice(price, item.price);
+      if (discountPercent > 0) {
+        var was = createElement('s', 'pf-listing-was');
+        was.appendChild(createElement('span', 'sr-only', 'Was '));
+        was.appendChild(document.createTextNode(formatAED(item.regularPrice)));
+        price.appendChild(was);
+      }
       info.appendChild(price);
-      appendLiveStatus(info, item);
+      var delivery = createElement('p', 'pf-listing-delivery');
+      delivery.appendChild(createElement('strong', '', CARD_DELIVERY_LEAD));
+      delivery.appendChild(document.createTextNode(CARD_DELIVERY_REST));
+      info.appendChild(delivery);
+      var stockWarning = createElement('p', 'pf-listing-stock-warning', lowStockText(item));
+      stockWarning.setAttribute('data-pf-stock-warning', item.id);
+      stockWarning.hidden = !stockWarning.textContent;
+      info.appendChild(stockWarning);
+      appendLiveStatus(info, item, true);
       button.type = 'button';
       button.disabled = item.inventory_quantity <= 0 || item.inventory_status === 'out_of_stock';
       if (button.disabled) button.textContent = 'Out of stock';

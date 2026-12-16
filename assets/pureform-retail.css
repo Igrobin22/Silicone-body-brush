@@ -126,6 +126,22 @@
 .pf-listing-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin: 0; font: 400 13px/1.4 var(--sans); }
 .pf-listing-price strong { font: 600 16px/1.3 var(--sans); white-space: nowrap; }
 .pf-listing-info .pf-live-product-status { min-height: 0; margin: 0; font-size: 11px; }
+/* Richer card details: review label, feature line, Amazon-style price, discount, delivery, low stock. */
+.pf-product-card .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.pf-listing-rating { display: flex; align-items: center; gap: 6px; min-height: 22px; margin: 0; }
+.pf-listing-new { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--rf-accent, #e6eef3); color: #202522; font: 600 11px/1.5 var(--sans); }
+.pf-listing-features { margin: 0; color: #50504b; font: 400 12px/1.45 var(--sans); }
+.pf-card-price { display: inline-flex; }
+.pf-card-price-visual { display: inline-flex; align-items: flex-start; color: #111; line-height: 1; white-space: nowrap; }
+.pf-card-price-currency { margin: 3px 3px 0 0; font: 600 12px/1 var(--sans); }
+.pf-card-price-whole { font: 600 26px/1 var(--sans); letter-spacing: -.01em; }
+.pf-card-price-fraction { margin-top: 3px; font: 600 12px/1 var(--sans); }
+.pf-listing-was { align-self: center; color: #666660; font: 400 13px/1.4 var(--sans); white-space: nowrap; }
+.pf-listing-discount { position: absolute; inset: 8px 8px auto auto; padding: 3px 8px; border-radius: 999px; background: #b42318; color: #fff; font: 700 12px/1.45 var(--sans); }
+.pf-listing-delivery { margin: 0; color: #50504b; font: 400 12px/1.5 var(--sans); }
+.pf-listing-delivery strong { color: #111; font-weight: 600; }
+.pf-listing-stock-warning { margin: 0; color: #b42318; font: 600 12px/1.5 var(--sans); }
+.pf-listing-stock-warning[hidden] { display: none; }
 .pf-listing-footer { display: grid; gap: 8px; margin-top: auto; padding-top: 4px; }
 .pf-product-card .pf-listing-add,
 .pf-product-card .pf-listing-view {
@@ -159,6 +175,11 @@
   .pf-listing-price strong { font-size: 16px; }
   .pf-listing-footer { margin-top: 0; padding-top: 0; }
   .pf-listing-badge { inset: 6px auto auto 6px; padding: 3px 6px; font-size: 10px; }
+  .pf-listing-discount { inset: 6px 6px auto auto; padding: 3px 6px; font-size: 11px; }
+  .pf-listing-features, .pf-listing-delivery, .pf-listing-stock-warning { font-size: 11px; }
+  .pf-card-price-whole { font-size: 22px; }
+  .pf-card-price-currency, .pf-card-price-fraction { font-size: 11px; }
+  .pf-listing-new { font-size: 10px; }
   .pf-product-card .pf-listing-add, .pf-product-card .pf-listing-view { padding-inline: 6px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
