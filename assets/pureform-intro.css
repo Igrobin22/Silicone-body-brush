@@ -144,15 +144,15 @@ html.pf-intro-active:not(.pf-intro-mounted)::before {
   min-width: 54px;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid rgba(42, 30, 35, .16);
+  border: 1px solid #dddcd7;
   border-radius: 999px;
   background: #fff;
-  color: #2A1E23;
+  color: #333;
   font: 500 13px/1.2 var(--sans, Arial, sans-serif);
   cursor: pointer;
 }
 
 .pf-intro-skip:focus-visible {
-  outline: 2px solid #2A1E23;
+  outline: 2px solid #111;
   outline-offset: 3px;
 }

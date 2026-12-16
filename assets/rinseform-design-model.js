@@ -23,11 +23,11 @@
   var LENGTHS = ('padding-top padding-right padding-bottom padding-left margin-top margin-right margin-bottom margin-left gap row-gap column-gap width height min-width max-width min-height max-height font-size letter-spacing border-radius border-width top right bottom left --float-x --float-y').split(' ');
   var SHADOWS = { none: 'none', soft: '0 4px 20px rgba(32,37,34,.08)', lifted: '0 10px 32px rgba(32,37,34,.14)' };
   var MOTIONS = ['original', 'none', 'fade', 'rise', 'slide', 'zoom', 'float'];
-  var BRAND = { logoMark: '#2A1E23', logoWord: '#2A1E23', brandAction: '#C93D74', brandAccent: '#F7DCE6', brandBackground: '#FBF5F6' };
+  var BRAND = { logoMark: '#426B83', logoWord: '#202522', brandAction: '#426B83', brandAccent: '#E6EEF3', brandBackground: '#F7F9FA' };
   var BRAND_TOKENS = { logoMark: '--rf-logo-mark', logoWord: '--rf-logo-word', brandAction: '--rf-action', brandAccent: '--rf-accent', brandBackground: '--rf-background' };
   var PALETTES = [
-    { name: 'Blush Studio', colors: clone(BRAND) },
-    { name: 'Coastal blue', colors: { logoMark: '#426B83', logoWord: '#202522', brandAction: '#426B83', brandAccent: '#E6EEF3', brandBackground: '#F7F9FA' } },
+    { name: 'Coastal blue', colors: clone(BRAND) },
+    { name: 'Blush Studio', colors: { logoMark: '#2A1E23', logoWord: '#2A1E23', brandAction: '#C93D74', brandAccent: '#F7DCE6', brandBackground: '#FBF5F6' } },
     { name: 'Forest', colors: { logoMark: '#355C4B', logoWord: '#202522', brandAction: '#355C4B', brandAccent: '#E3ECE6', brandBackground: '#F7F9F7' } },
     { name: 'Graphite', colors: { logoMark: '#303837', logoWord: '#202522', brandAction: '#303837', brandAccent: '#E6EAE8', brandBackground: '#F8F9F8' } },
     { name: 'Deep teal', colors: { logoMark: '#176569', logoWord: '#202A2C', brandAction: '#176569', brandAccent: '#E0EFEF', brandBackground: '#F6FAFA' } },

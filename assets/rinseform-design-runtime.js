@@ -55,7 +55,7 @@
         return;
       }
       if (!record) { record = { src: source, srcset: element.getAttribute('srcset'), colored: null }; logoRecords.set(element, record); }
-      if (!logoMaster) logoMaster = fetch(logoPath.href + '?v=blush-1', { signal: AbortSignal.timeout(8000) }).then(function (response) { if (!response.ok) throw Error('Logo unavailable'); return response.text(); }).then(function (svg) { if (svg.length > 100000 || !svg.includes('<svg')) throw Error('Logo unavailable'); return svg; }).catch(function () { return ''; });
+      if (!logoMaster) logoMaster = fetch(logoPath.href + '?v=coastal-2', { signal: AbortSignal.timeout(8000) }).then(function (response) { if (!response.ok) throw Error('Logo unavailable'); return response.text(); }).then(function (svg) { if (svg.length > 100000 || !svg.includes('<svg')) throw Error('Logo unavailable'); return svg; }).catch(function () { return ''; });
       logoMaster.then(function (svg) {
         if (!svg || generation !== design || !element.isConnected || logoRecords.get(element) !== record) return;
         var current = element.getAttribute('src');

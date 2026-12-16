@@ -6,15 +6,15 @@ const path = require('node:path');
 const model = require('../assets/rinseform-design-model.js');
 const read = file => readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('old publications inherit Blush Studio without losing responsive or motion settings', () => {
+test('old publications inherit Coastal blue without losing responsive or motion settings', () => {
   const original = model.edit(model.empty(), 'index.html', '#heroTitle', 'Title', 'mobile', 'styles', 'font-size', '30px');
   original.settings.floatingEnabled = false;
   const doc = model.normalize(JSON.stringify(original), true);
   assert.deepEqual(doc, original);
-  assert.match(model.compile(doc), /--rf-logo-mark:#2A1E23/);
-  assert.match(model.compile(doc), /--rf-action:#C93D74/);
-  assert.match(model.compile(doc), /--rf-accent:#F7DCE6/);
-  assert.match(model.compile(doc), /--rf-background:#FBF5F6/);
+  assert.match(model.compile(doc), /--rf-logo-mark:#426B83/);
+  assert.match(model.compile(doc), /--rf-action:#426B83/);
+  assert.match(model.compile(doc), /--rf-accent:#E6EEF3/);
+  assert.match(model.compile(doc), /--rf-background:#F7F9FA/);
   assert.match(model.compile(doc), /--rf-action-text:#FFFFFF/);
   assert.match(model.compile(doc), /font-size:30px!important/);
 });
@@ -48,7 +48,7 @@ test('recoloring preserves the approved four-tool mark and independently replace
   assert.doesNotMatch(mark, /#[0-9A-Fa-f]{6}/);
   // Approved geometry fingerprints exclude colours and work in a source-only ZIP.
   const approved = {
-    'assets/brand/rinseform-logo.svg': '034d097357d32c15acf8b4063c7c53e61b4776b60e491498376a50d6cde346d1',
+    'assets/brand/rinseform-logo.svg': '1f19849bc1a7e412a5e784792592b13e495188576dd0f1051fc4c7043cd39fcd',
     'assets/brand/rinseform-mark.svg': '3e7f3100eab255f59035e595098586ad7dddbc231a7fcb9d44e54020703736d9'
   };
   for (const [file, expected] of Object.entries(approved)) {
@@ -65,8 +65,8 @@ test('every page header, footer and menu uses the inline four-tool lockup', () =
     const html = read(page);
     assert.ok(html.includes(lockup), page);
     assert.doesNotMatch(html, /rf-brand-image|#426B83/i, page);
-    assert.match(html, /<link rel="icon" href="favicon\.svg\?v=blush-1"/, page);
-    assert.match(html, /<link rel="apple-touch-icon" href="apple-touch-icon\.png\?v=blush-1">/, page);
+    assert.match(html, /<link rel="icon" href="favicon\.svg\?v=coastal-2"/, page);
+    assert.match(html, /<link rel="apple-touch-icon" href="apple-touch-icon\.png\?v=coastal-2">/, page);
   }
   assert.ok(read('assets/pureform-mobile-menu.js').includes(lockup));
 });

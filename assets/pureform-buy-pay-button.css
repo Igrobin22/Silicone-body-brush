@@ -19,7 +19,7 @@
   font-family: inherit;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 5px 5px 10px rgba(42, 30, 35, 0.103);
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.103);
   position: relative;
   overflow: hidden;
   text-decoration: none;
@@ -51,7 +51,7 @@
 }
 
 .Btn.buy-pay-button:focus-visible {
-  outline: 2px solid rgba(42, 30, 35, .55);
+  outline: 2px solid rgba(17, 17, 17, .55);
   outline-offset: 4px;
 }
 
