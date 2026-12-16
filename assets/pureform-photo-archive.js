@@ -143,5 +143,125 @@ window.PUREFORM_PHOTO_ARCHIVE = [
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1779553521/Main_with_background_anlah0.webp',
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1780227617/main_img_voei63.webp'
     ]
+  },
+  {
+    name: 'Single tools, transparent background (black, grey, pink)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416494/packshot_Body_Pad_Black.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416498/packshot_Body_Pad_Grey.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416500/packshot_Body_Pad_Pink.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416504/packshot_Hex_Scrubber_Black.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416507/packshot_Hex_Scrubber_Grey.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416510/packshot_Hex_Scrubber_Pink.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416513/packshot_Long_Brush_Black.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416515/packshot_Long_Brush_Grey.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416518/packshot_Long_Brush_Pink.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416521/packshot_Scalp_Massager_Black.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416524/packshot_Scalp_Massager_Grey.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416527/packshot_Scalp_Massager_Pink.png'
+    ]
+  },
+  {
+    name: 'Single tools, white background (black, grey, pink)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416529/packshot_white_Body_Pad_Black.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416532/packshot_white_Body_Pad_Grey.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416534/packshot_white_Body_Pad_Pink.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416536/packshot_white_Hex_Scrubber_Black.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416538/packshot_white_Hex_Scrubber_Grey.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416540/packshot_white_Hex_Scrubber_Pink.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416542/packshot_white_Long_Brush_Black.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416544/packshot_white_Long_Brush_Grey.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416546/packshot_white_Long_Brush_Pink.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416548/packshot_white_Scalp_Massager_Black.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416549/packshot_white_Scalp_Massager_Grey.jpg',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416551/packshot_white_Scalp_Massager_Pink.jpg'
+    ]
+  },
+  {
+    name: 'Set flat lays (black, grey, pink)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416554/brand_Flat_Lay_Black.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416558/brand_Flat_Lay_Grey.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416561/brand_Flat_Lay_Pink.png'
+    ]
+  },
+  {
+    name: 'Set on matching colour backdrop (black, grey, pink)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416564/brand_Tonal_Black.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416567/brand_Tonal_Grey.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416570/brand_Tonal_Pink.png'
+    ]
+  },
+  {
+    name: 'Close-ups',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416574/brand_Macro_Body_Pad_Grey.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416578/brand_Macro_Brush_Head_Pink.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416581/brand_Macro_Massager_Black.png'
+    ]
+  },
+  {
+    name: 'One tool in all three colours',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416584/brand_Colour_Trio_Body_Pad.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416587/brand_Colour_Trio_Hex_Scrubber.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416591/brand_Colour_Trio_Long_Brush.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416594/brand_Colour_Trio_Scalp_Massager.png'
+    ]
+  },
+  {
+    name: 'All 12 pieces flat lay',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416597/brand_All_12_Flat_Lay.png'
+    ]
+  },
+  {
+    name: 'Website banner',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416600/brand_Banner_Black_Night.png'
+    ]
+  },
+  {
+    name: 'Bathroom scenes (digitally styled)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416606/lifestyle_Bath_Ledge_Grey_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416609/lifestyle_Counter_Black_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416612/lifestyle_Counter_Black_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416615/lifestyle_Counter_Grey_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416619/lifestyle_Counter_Grey_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416622/lifestyle_Counter_Pink_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416625/lifestyle_Counter_Pink_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416627/lifestyle_Flat_Lay_Black_Stone_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416631/lifestyle_Flat_Lay_Black_Stone_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416634/lifestyle_Flat_Lay_Pink_Linen_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416637/lifestyle_Flat_Lay_Pink_Linen_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416639/lifestyle_Hex_Sink_Pink_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416643/lifestyle_Hex_Sink_Pink_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416651/lifestyle_Massager_Trio_Shelf_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416655/lifestyle_Pad_Stool_Grey_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416658/lifestyle_Pad_Stool_Grey_v2.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416661/lifestyle_Shower_Niche_Pink_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416664/lifestyle_Shower_Niche_Pink_v2.png'
+    ]
+  },
+  {
+    name: 'In use, woman (digitally styled)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416667/in_use_Back_Brush_Black_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416670/in_use_Body_Pad_Pink_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416673/in_use_Face_Hex_Grey_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416676/in_use_Head_Massager_Pink_v1.png'
+    ]
+  },
+  {
+    name: 'In use, man (digitally styled)',
+    photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416679/in_use_Man_Back_Brush_Black_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416684/in_use_Man_Body_Pad_Pink_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416687/in_use_Man_Face_Hex_Grey_v1.png',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416690/in_use_Man_Head_Massager_Pink_v1.png'
+    ]
   }
 ];
