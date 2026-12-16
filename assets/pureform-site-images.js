@@ -73,7 +73,7 @@ window.PUREFORM_SITE_IMAGES = [
   {
     "id": "lifestyle-pink",
     "label": "Homepage lifestyle \u00b7 Pink shower",
-    "src": "assets/lifestyle/pink-shower.webp"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_fill,ar_1:1,g_auto,f_auto,q_auto,w_1400/lifestyle_Shower_Niche_Pink_Hot"
   },
   {
     "id": "review-1",

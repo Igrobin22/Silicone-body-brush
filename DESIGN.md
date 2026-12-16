@@ -1,34 +1,28 @@
 ---
 version: alpha
-name: RinseForm Rinse Drop
+name: RinseForm Blush Studio
 description: A soft, hygienic product-commerce design system for the RinseForm silicone body brush website.
 colors:
-  primary: "#202522"
-  brand: "#426B83"
-  secondary: "#666660"
-  muted: "#AAA9A4"
-  surface: "#FFFFFF"
-  surface-soft: "#F7F9FA"
-  surface-muted: "#EEEEEC"
-  border: "#E8E9E6"
-  wash: "#E7F0F0"
-  sage: "#E3ECE6"
-  accent: "#E6EEF3"
-  stone: "#9AA8A1"
-  rose: "#EDF2EF"
-  mint: "#DCEEE7"
-  gold: "#E7ECE9"
+  primary: "#2A1E23"      # Plum ink: text, headings, logo, announcement bar
+  brand: "#C93D74"        # Rose: primary buttons and actions
+  brand-hover: "#B0305F"  # Rose hover; also small rose text links (5.7:1 on blush)
+  on-brand: "#FFFFFF"
+  secondary: "#6E6468"    # Graphite: secondary text and captions
+  surface: "#FFFFFF"      # Product cards
+  surface-soft: "#FBF5F6" # Blush white: page background
+  accent: "#F7DCE6"       # Petal: section bands, badges, soft highlights
+  border: "rgba(42, 30, 35, 0.08)"
 typography:
   display:
-    fontFamily: Montserrat
+    fontFamily: Manrope
     fontSize: 56px
-    fontWeight: 500
+    fontWeight: 700
     lineHeight: 1.1
     letterSpacing: 0em
   headline:
-    fontFamily: Montserrat
+    fontFamily: Manrope
     fontSize: 32px
-    fontWeight: 500
+    fontWeight: 700
     lineHeight: 1.2
     letterSpacing: 0em
   body:
@@ -105,30 +99,30 @@ The design personality is soft spa minimalism: white space, delicate glass-like 
 
 ## Colors
 
-Use high-contrast neutrals as the backbone. `primary` is charcoal for headings, nav and prices. The current Coastal blue trial uses `brand` (#426B83) for the droplet and main shopping actions, with white labels, a pale blue-grey accent (#E6EEF3) and a near-white background (#F7F9FA). Keep blue restrained to these accents rather than dominant blocks. `secondary` and `muted` carry body copy, captions, metadata, and secondary navigation.
+The palette is **Blush Studio** (approved 16 December 2026). Plum ink (#2A1E23) carries text, headings, the logo and the announcement bar. Rose (#C93D74) is the primary action: pill buttons with white bold labels, darkening to #B0305F on hover. Petal (#F7DCE6) is for section bands, badges and soft highlights; blush white (#FBF5F6) is the page background; product cards stay white. Graphite (#6E6468) carries secondary text and captions. Hairlines are rgba(42, 30, 35, 0.08).
 
-The supporting palette uses softened bath and skincare tones: `sage`, `stone`, `wash`, and `mint`. These colors should appear as atmospheric gradients, small accents, swatches, or background washes. Keep them pale and spacious; do not turn them into saturated brand blocks.
+CSS lives in `assets/rinseform-brand.css` as `--rf-*` tokens; older variables (`--off`, `--wash`, `--rose`, `--mint`, `--gold`, `--lg`, `--mid`, `--light`, `--border`) map to the nearest role. No blue, teal or green tints remain in the storefront, except the semantic success message green and error red, and the product swatches.
 
 White and off-white surfaces are essential. Prefer `surface`, `surface-soft`, and light borders for content structure before adding heavy color.
 
-Use secondary grey (#666660) for small storefront captions, crossed-out prices, helper text and section labels on white or off-white. The pale muted swatch is for decorative treatments, not small readable text. Admin sign-in labels use the workspace grey (#59635e). Keep text contrast at least 4.5:1 without changing the palette or hero composition.
+Keep text contrast at WCAG AA. White on rose is 4.8:1 (passes for button labels). Rose text on blush is only 4.4:1, so small rose text links use #B0305F. Graphite on petal is 4.4:1, so small text on petal surfaces (the footer, the easy-care band, badges) stays plum. Admin sign-in labels use the workspace grey (#59635e).
 
 ## Typography
 
-Use the approved outlined image asset for the RinseForm wordmark. Use Montserrat for the hero, section headings, and product titles. Use regular to medium weights (400 to 500) for a familiar, clean storefront feel, with enough line height for multi-line headings.
+The logo lockup sets the word `rinseform` in Manrope 700. Headings (h1 and h2 at 700, h3 at 600) and other `--heading` text use Manrope with slightly tight letter spacing (-0.02em), with enough line height for multi-line headings.
 
-Use Open Sans for navigation, body copy, product facts, forms, buttons, and utility labels. Body copy uses regular weight (400), usually 13px to 15px with comfortable line height; controls and important details can use 500 to 600. Larger price totals may use Montserrat to match nearby headings.
+Use Open Sans for navigation, body copy, product facts, forms, buttons, and utility labels. Body copy uses regular weight (400), usually 13px to 15px with comfortable line height; controls and important details can use 500 to 600. Larger price totals may use Manrope to match nearby headings.
 
 Use normal letter spacing (0) throughout. Labels and eyebrows may be uppercase, used sparingly to create quiet hierarchy.
 
-Load the same Montserrat and Open Sans Google Fonts request on every storefront and admin page, with `display=swap` and preconnections to the font hosts. Use Arial and the browser sans-serif as fallbacks. Normalize fallback size with `font-size-adjust: from-font` where supported; older browsers retain the normal fallback stack.
+Load the same Manrope and Open Sans Google Fonts request on every storefront and admin page, with `display=swap` and preconnections to the font hosts. Use Arial and the browser sans-serif as fallbacks. Normalize fallback size with `font-size-adjust: from-font` where supported; older browsers retain the normal fallback stack.
 
 On tall phone screens, give each phrase in the homepage headline its own line.
-Use Montserrat for “Soft touch.”, a larger Instrument Serif italic for “Deep
+Use Manrope for “Soft touch.”, a larger Instrument Serif italic for “Deep
 clean.”, and a quiet Open Sans closing line for “Every day.” Keep all three in
 charcoal. The serif accent is limited to the mobile hero. Keep the headline in
 the upper left so the tools and canopy have room, and use the compact heading
-layout on short screens. Set the selected color in Montserrat beside smaller
+layout on short screens. Set the selected color in Manrope beside smaller
 set details, above the primary action and a restrained row of product facts.
 
 ## Layout
@@ -311,7 +305,7 @@ Keep the orders workspace compact and work-focused: 28px page headings, 20px sec
 
 ### Admin Workspaces
 
-The admin is a quiet operational workspace, using the same Montserrat/Open Sans wordmark and fonts with white/neutral surfaces, thin borders, restrained mint selection states and amber/red semantic statuses. Avoid storefront-style glass panels, atmospheric gradients, oversized headings and floating page-section cards. Use a 216px desktop sidebar, a compact title/action header, 6px command controls and an icon/text navigation row on mobile. Keep authentication and recovery secure, with a compact sign-in form and the existing recovery link.
+The admin is a quiet operational workspace, using the same logo lockup and Manrope/Open Sans fonts with white/neutral surfaces, thin borders, restrained mint selection states and amber/red semantic statuses. Avoid storefront-style glass panels, atmospheric gradients, oversized headings and floating page-section cards. Use a 216px desktop sidebar, a compact title/action header, 6px command controls and an icon/text navigation row on mobile. Keep authentication and recovery secure, with a compact sign-in form and the existing recovery link.
 
 Use seven actual store metrics in a flat overview strip, followed by divided inventory, discounts and recent-order lists. Each overview row opens its actual record. Do not add fabricated charts, visitor counts, comparisons or a Today label to lifetime/loaded-order metrics. Keep sandbox orders excluded from revenue and identifiable in the order list; payment statuses remain gateway-controlled and read-only.
 
@@ -477,12 +471,12 @@ touch controls on phones. Smaller admin screens stack the preview and inspector.
 
 Keep Brand colors separate from element styling. Its five global controls change
 the original droplet, logo lettering, primary buttons, soft accents and page
-background at every screen size. Offer the current Coastal blue trial alongside
-Forest, Graphite, Deep teal and Olive presets, native color pickers, validated
-six-digit hex fields and Reset to Coastal blue. Forest remains available for
-comparison and restoration. Use the existing private draft, undo/redo, backup and explicit
-publication flow. Recolor only the trusted original SVG by changing fills;
-preserve every path, proportion and image dimension. Replacement photos and
+background at every screen size. Offer Blush Studio (the default) alongside
+Coastal blue, Forest, Graphite, Deep teal and Olive presets, native color pickers,
+validated six-digit hex fields and Reset to Blush Studio. Use the existing private
+draft, undo/redo, backup and explicit publication flow. The inline logo lockup takes
+the mark and word colours from `--rf-logo-mark` and `--rf-logo-word`; the SVG
+master recolors only its `data-rf` colour attributes and keeps every shape. Replacement photos and
 custom logos retain their own colors. Choose black or white button labels for
 contrast; logo lettering changes do not recolor body text.
 
@@ -506,16 +500,37 @@ Keep catalog prices, stock and transaction data authoritative. Preview clicks
 must not create carts, orders, account actions or payments.
 
 - Do keep product imagery large, inspectable, and central to the first screen.
-- Do use restrained sage and neutral accents over white surfaces. Keep Pink limited to the actual product and its swatch.
-- Do keep CTAs dark, clear, and limited to the main action per section.
+- Do use petal bands and blush surfaces sparingly around white product cards. Product swatches keep the product's own colours; never recolour them to the brand rose.
+- Do keep CTAs rose, clear, and limited to the main action per section.
 - Do preserve generous spacing and thin borders for a premium bath-care feel.
 - Don't introduce neon colors, heavy gradients, or loud ecommerce sale styling.
 - Don't add nested cards or busy decorative panels around already framed content.
-- Don't use dark blue, purple, beige, or brown as the dominant palette.
+- Don't reintroduce blue, teal, green or cool grey tints into storefront surfaces.
 - Don't make hover, badge, or label text resize its container.
 
 
-## RinseForm branding — approved 26 November 2026
+## Blush Studio logo — approved 16 December 2026
+
+The logo is four shapes, one per tool in the set: the round brush head, the body
+pad, the hex face scrubber and the scalp massager drawn as bristles. It replaces
+the earlier droplet and traced lettering below.
+
+- Mark: `assets/brand/rinseform-mark.svg`, drawn in `currentColor`.
+- Lockup: the mark inlined in the HTML, then the word `rinseform` in lowercase
+  Manrope 700, letter-spacing -0.035em. Mark height = 1.6x the word's cap height;
+  gap = 0.4x the mark's width (`.rf-logo` in `rinseform-brand.css`). Plum on
+  light backgrounds, #FBF5F6 on dark ones (`.rf-logo.is-on-dark`).
+- The lockup is inlined in every header, footer, mobile menu, checkout and admin
+  placement; its link keeps an accessible "RinseForm" name.
+- `assets/brand/rinseform-logo.svg` / `.png` are the shareable exports, with the
+  word converted to outlines. Favicon: `favicon.svg` (blush mark on a plum
+  rounded square); `apple-touch-icon.png` is its 180x180 PNG.
+- The site has no og:image or twitter:image.
+- Product cards and the pink shower scene use exact Cloudinary renders
+  (`silicone_set_grey`, `silicone_set_black`, `silicone_set_pink_hot`,
+  `lifestyle_Shower_Niche_Pink_Hot`). For pink, use only the `_hot` images.
+
+## RinseForm branding — approved 26 November 2026 (superseded logo and palette)
 
 The public brand name is RinseForm. Its visual wordmark is lowercase `rinseform`,
 with rounded custom lettering from the approved Rinse Drop board. Pair it with

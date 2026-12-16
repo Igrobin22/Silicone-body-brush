@@ -1,67 +1,137 @@
-/* RinseForm: approved Rinse Drop mark and rounded, outlined wordmark.
-   Every placement uses assets/brand/rinseform-logo.svg; never redraw it in CSS. */
+/* RinseForm "Blush Studio" brand layer. Loaded last on every page.
+   The logo is an inline lockup: the four-tool mark (assets/brand/rinseform-mark.svg,
+   drawn with currentColor) followed by the word "rinseform" set in Manrope 700. */
 :root {
-  --rf-logo-mark: #426b83;
-  --rf-logo-word: #202522;
-  --rf-action: #426b83;
+  --rf-logo-mark: #2a1e23;
+  --rf-logo-word: #2a1e23;
+  --rf-action: #c93d74;
+  --rf-action-hover: #b0305f;
   --rf-action-text: #ffffff;
-  --rf-accent: #e6eef3;
-  --rf-background: #f7f9fa;
-  --rf-charcoal: #202522;
+  /* Rose for small text links: #C93D74 is 4.4:1 on blush, so small text uses the deeper rose (5.7:1). */
+  --rf-action-ink: #b0305f;
+  --rf-accent: #f7dce6;
+  --rf-background: #fbf5f6;
+  --rf-charcoal: #2a1e23;
   --rf-white: #ffffff;
+  --rf-stone: #6e6468;
+  --rf-hairline: rgba(42, 30, 35, 0.08);
   --rf-sage: var(--rf-accent);
-  --rf-stone: #9aa8a1;
   --dark: var(--rf-charcoal);
-  --sage: var(--rf-sage);
-  --rose: #edf2ef;
-  --gold: #e7ece9;
+  --sage: var(--rf-accent);
+  --rose: var(--rf-accent);
+  --gold: var(--rf-accent);
+  --heading: 'Manrope', Arial, sans-serif;
+}
+
+/* Older shared variables, mapped to the nearest Blush Studio role on the storefront.
+   The admin keeps its own working palette in pureform-admin.css. */
+body:is(.home-page, .retail-page) {
+  --white: var(--rf-white);
+  --off: var(--rf-background);
+  --wash: var(--rf-accent);
+  --mint: var(--rf-accent);
+  --lg: var(--rf-accent);
+  --mid: var(--rf-stone);
+  --light: var(--rf-stone);
+  --border: var(--rf-hairline);
 }
 
 body { color: var(--rf-charcoal); }
 body:not(.admin-page) { background-color: var(--rf-background); }
 
-.rf-brand-image {
+/* Logo lockup: mark = 1.6 x the word's cap height (Manrope caps are .72em),
+   gap = .4 x the mark's width. Colour follows --rf-logo-mark / --rf-logo-word. */
+.rf-logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.46em;
+  color: var(--rf-logo-word);
+  font: 700 28px/1 'Manrope', Arial, sans-serif;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.rf-logo-mark {
   display: block;
   flex: 0 0 auto;
-  width: 200px;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--rf-logo-mark);
 }
+.rf-logo-word { display: block; padding-bottom: 0.06em; }
+/* On dark backgrounds the lockup switches to blush white. */
+.rf-logo.is-on-dark, .is-dark .rf-logo { --rf-logo-mark: #fbf5f6; --rf-logo-word: #fbf5f6; }
 
 :is(.nav-logo, .retail-footer-brand, .checkout-brand, .admin-brand) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   line-height: 1;
+  color: var(--rf-logo-word);
   text-decoration: none;
 }
 
 body > nav.site-header .nav-logo { flex-shrink: 0; }
-.retail-footer-brand .rf-brand-image { width: 188px; }
-.admin-brand .rf-brand-image { width: 168px; }
-.checkout-brand .rf-brand-image { width: 192px; }
-.pf-mobile-sidebar-brand .rf-brand-image { width: 174px; }
+.retail-footer-brand .rf-logo { font-size: 24px; }
+.admin-brand .rf-logo { font-size: 22px; }
+.checkout-brand .rf-logo { font-size: 25px; }
+.pf-mobile-sidebar-brand .rf-logo { font-size: 22px; }
 .pf-mobile-sidebar-brand strong { display: block; }
 
-:is(.btn-p, .nav-cta, .retail-page .btn-p, .pf-combo-action .btn-p, .pdp-order-button, .retail-page .cart-sticky-button, .pf-mobile-sidebar-cta) {
+/* Announcement bar: plum with blush-white text. */
+.promo-bar { background: var(--rf-charcoal); color: var(--rf-background); }
+.promo-bar :is(.promo-message, .promo-links, .promo-links a) { color: var(--rf-background); }
+
+/* Primary buttons: rose pill, white bold text, deeper rose on hover. */
+:is(.btn-p, .nav-cta, .retail-page .btn-p, .pf-combo-action .btn-p, .pdp-order-button, .retail-page .cart-sticky-button, .pf-mobile-sidebar-cta, .pf-product-card .pf-listing-add, .Btn.buy-pay-button) {
+  border-color: transparent;
+  border-radius: 999px;
   background: var(--rf-action);
   color: var(--rf-action-text);
-  color: contrast-color(var(--rf-action));
+  font-weight: 700;
+}
+.Btn.buy-pay-button { --pf-buy-button-bg: var(--rf-action); }
+.btn-p { border: 0; }
+:is(.btn-p, .nav-cta, .pdp-order-button, .cart-sticky-button, .pf-mobile-sidebar-cta, .pf-product-card .pf-listing-add, .Btn.buy-pay-button):not(:disabled, [aria-disabled='true']):hover {
+  border-color: transparent;
+  background: var(--rf-action-hover);
+  box-shadow: none;
+  --pf-buy-button-bg: var(--rf-action-hover);
+}
+.pf-product-card .pf-listing-add:disabled { background: var(--rf-accent); color: var(--rf-charcoal); }
+
+/* Badges ("In stock", "1 + 1 combo", "Best seller"): petal with plum text. */
+:is(.pf-listing-badge, .pf-combo-kicker, .pdp-badge, .pdp-related-badge, .collection-badge) {
+  border-color: transparent;
+  background: var(--rf-accent);
+  color: var(--rf-charcoal);
 }
 
-.btn-p { border: 0; }
-:is(.btn-p, .nav-cta, .pdp-order-button, .cart-sticky-button, .pf-mobile-sidebar-cta):not(:disabled, [aria-disabled='true']):hover { background: var(--rf-action); box-shadow: inset 0 0 0 100px rgba(0,0,0,.08); }
+/* Text links that are primary actions. */
+:is(.home-text-link, .home-campaign-action, .retail-text-link) { color: var(--rf-action-ink); }
+
+/* Headings: Manrope 600-700, slightly tight. The :not(#rf) raises specificity above
+   the older per-section heading rules without !important. */
+body:not(.admin-page) :is(h1, h2, h3):not(#rf) {
+  font-family: var(--heading);
+  letter-spacing: -0.02em;
+}
+body:not(.admin-page) :is(h1, h2):not(#rf) { font-weight: 700; }
+body:not(.admin-page) h3:not(#rf) { font-weight: 600; }
+
 .retail-footer { background: var(--rf-accent); }
+/* Petal surfaces: graphite is 4.4:1 on petal, so their small text stays plum. */
+.retail-footer, :is(.retail-footer, .home-campaign-care) :is(p, a, li, span, small, h2):not(#rf, .btn-p, .home-campaign-action) { color: var(--rf-charcoal); }
+.pf-combo-copy .pf-combo-kicker { display: inline-block; justify-self: start; padding: 3px 10px; border-radius: 999px; background: var(--rf-accent); color: var(--rf-charcoal); }
 .pf-combo-card { background-color: var(--rf-background); }
 
 @media (max-width: 820px) {
-  .nav-logo .rf-brand-image { width: clamp(136px, 43vw, 174px); }
-  .retail-footer-brand .rf-brand-image { width: 168px; }
+  .nav-logo .rf-logo { font-size: clamp(20px, 5.8vw, 24px); }
+  .retail-footer-brand .rf-logo { font-size: 22px; }
 }
 
 @media (max-width: 380px) {
   body > nav.site-header .nav-logo { left: calc(50% - 20px); }
-  .nav-logo .rf-brand-image { width: clamp(116px, 38vw, 144px); }
-  .checkout-brand .rf-brand-image { width: 150px; }
+  .nav-logo .rf-logo { font-size: 19px; }
+  .checkout-brand .rf-logo { font-size: 21px; }
 }

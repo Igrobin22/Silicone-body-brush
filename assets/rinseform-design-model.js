@@ -10,7 +10,7 @@
     ['policy.html', 'Policies & FAQ'], ['cart.html', 'Cart'], ['checkout.html', 'Checkout'], ['account.html', 'Customer account']
   ];
   var RANGES = [{ id: 'mobile', label: 'Phone', min: 0, max: 600 }, { id: 'tablet', label: 'Tablet', min: 601, max: 1000 }, { id: 'desktop', label: 'Laptop & desktop', min: 1001, max: null }];
-  var FONTS = { 'Open Sans': "'Open Sans', Arial, sans-serif", Montserrat: 'Montserrat, Arial, sans-serif', 'Instrument Serif': "'Instrument Serif', Georgia, serif", Arial: 'Arial, sans-serif' };
+  var FONTS = { 'Open Sans': "'Open Sans', Arial, sans-serif", Manrope: "'Manrope', Arial, sans-serif", Montserrat: 'Montserrat, Arial, sans-serif', 'Instrument Serif': "'Instrument Serif', Georgia, serif", Arial: 'Arial, sans-serif' };
   var ENUMS = {
     display: ['block', 'inline-block', 'flex', 'grid', 'none'], 'text-align': ['left', 'center', 'right', 'justify'],
     'font-weight': ['400', '500', '600', '700'], 'font-style': ['normal', 'italic'],
@@ -23,10 +23,11 @@
   var LENGTHS = ('padding-top padding-right padding-bottom padding-left margin-top margin-right margin-bottom margin-left gap row-gap column-gap width height min-width max-width min-height max-height font-size letter-spacing border-radius border-width top right bottom left --float-x --float-y').split(' ');
   var SHADOWS = { none: 'none', soft: '0 4px 20px rgba(32,37,34,.08)', lifted: '0 10px 32px rgba(32,37,34,.14)' };
   var MOTIONS = ['original', 'none', 'fade', 'rise', 'slide', 'zoom', 'float'];
-  var BRAND = { logoMark: '#426B83', logoWord: '#202522', brandAction: '#426B83', brandAccent: '#E6EEF3', brandBackground: '#F7F9FA' };
+  var BRAND = { logoMark: '#2A1E23', logoWord: '#2A1E23', brandAction: '#C93D74', brandAccent: '#F7DCE6', brandBackground: '#FBF5F6' };
   var BRAND_TOKENS = { logoMark: '--rf-logo-mark', logoWord: '--rf-logo-word', brandAction: '--rf-action', brandAccent: '--rf-accent', brandBackground: '--rf-background' };
   var PALETTES = [
-    { name: 'Coastal blue', colors: clone(BRAND) },
+    { name: 'Blush Studio', colors: clone(BRAND) },
+    { name: 'Coastal blue', colors: { logoMark: '#426B83', logoWord: '#202522', brandAction: '#426B83', brandAccent: '#E6EEF3', brandBackground: '#F7F9FA' } },
     { name: 'Forest', colors: { logoMark: '#355C4B', logoWord: '#202522', brandAction: '#355C4B', brandAccent: '#E3ECE6', brandBackground: '#F7F9F7' } },
     { name: 'Graphite', colors: { logoMark: '#303837', logoWord: '#202522', brandAction: '#303837', brandAccent: '#E6EAE8', brandBackground: '#F8F9F8' } },
     { name: 'Deep teal', colors: { logoMark: '#176569', logoWord: '#202A2C', brandAction: '#176569', brandAccent: '#E0EFEF', brandBackground: '#F6FAFA' } },
@@ -41,7 +42,8 @@
   }
   function logoDataUrl(source, settings) {
     var colors = brandValues(settings);
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source.replace(/fill="#(?:426B83|202522)"/gi, function (fill) { return 'fill="' + (fill.toUpperCase().includes('426B83') ? colors.logoMark : colors.logoWord) + '"'; }));
+    // The logo master marks its two recolourable parts: data-rf="mark" and data-rf="word".
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source.replace(/data-rf="(mark|word)" color="#[0-9A-F]{6}"/gi, function (_, part) { return 'data-rf="' + part + '" color="' + (part === 'mark' ? colors.logoMark : colors.logoWord) + '"'; }));
   }
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
   function empty() { return { version: 1, ranges: clone(RANGES), rules: [], settings: {} }; }

@@ -6,13 +6,15 @@ const path = require('node:path');
 const model = require('../assets/rinseform-design-model.js');
 const read = file => readFileSync(path.join(__dirname, '..', file), 'utf8');
 
-test('old publications inherit Coastal blue without losing responsive or motion settings', () => {
+test('old publications inherit Blush Studio without losing responsive or motion settings', () => {
   const original = model.edit(model.empty(), 'index.html', '#heroTitle', 'Title', 'mobile', 'styles', 'font-size', '30px');
   original.settings.floatingEnabled = false;
   const doc = model.normalize(JSON.stringify(original), true);
   assert.deepEqual(doc, original);
-  assert.match(model.compile(doc), /--rf-logo-mark:#426B83/);
-  assert.match(model.compile(doc), /--rf-action:#426B83/);
+  assert.match(model.compile(doc), /--rf-logo-mark:#2A1E23/);
+  assert.match(model.compile(doc), /--rf-action:#C93D74/);
+  assert.match(model.compile(doc), /--rf-accent:#F7DCE6/);
+  assert.match(model.compile(doc), /--rf-background:#FBF5F6/);
   assert.match(model.compile(doc), /--rf-action-text:#FFFFFF/);
   assert.match(model.compile(doc), /font-size:30px!important/);
 });
@@ -33,22 +35,40 @@ test('brand colors round-trip through backups and reject executable or malformed
   }
 });
 
-test('recoloring preserves the approved paths and independently replaces both fills', () => {
+test('recoloring preserves the approved four-tool mark and independently replaces mark and word colours', () => {
   const source = read('assets/brand/rinseform-logo.svg');
-  const url = model.logoDataUrl(source, { logoMark: '#202522', logoWord: '#123ABC' });
+  const url = model.logoDataUrl(source, { logoMark: '#111111', logoWord: '#123ABC' });
   const output = decodeURIComponent(url.slice(url.indexOf(',') + 1));
-  assert.equal((output.match(/fill="#202522"/g) || []).length, (source.match(/fill="#426B83"/g) || []).length);
-  assert.equal((output.match(/fill="#123ABC"/g) || []).length, (source.match(/fill="#202522"/g) || []).length);
-  assert.equal(output.replace(/fill="#[0-9A-F]{6}"/g, 'fill="color"'), source.replace(/fill="#[0-9A-F]{6}"/g, 'fill="color"'));
-  // Approved geometry fingerprints exclude fills and work in a source-only ZIP.
+  assert.match(output, /data-rf="mark" color="#111111"/);
+  assert.match(output, /data-rf="word" color="#123ABC"/);
+  assert.equal(output.replace(/color="#[0-9A-F]{6}"/g, 'color="c"'), source.replace(/color="#[0-9A-F]{6}"/g, 'color="c"'));
+  // The mark file is drawn in currentColor so it takes the colour of where it is placed.
+  const mark = read('assets/brand/rinseform-mark.svg');
+  assert.match(mark, /fill="currentColor"/);
+  assert.doesNotMatch(mark, /#[0-9A-Fa-f]{6}/);
+  // Approved geometry fingerprints exclude colours and work in a source-only ZIP.
   const approved = {
-    'assets/brand/rinseform-logo.svg': '46984508cdeb8389277ee7cc7c20f949175281c410c8f053d3419c02a1e28cb0',
-    'assets/brand/rinseform-mark.svg': 'da8b36c4f42cedd45c88d17cb6380faa1202a7651941c3cbf1beec71c54cf0e8'
+    'assets/brand/rinseform-logo.svg': '034d097357d32c15acf8b4063c7c53e61b4776b60e491498376a50d6cde346d1',
+    'assets/brand/rinseform-mark.svg': '3e7f3100eab255f59035e595098586ad7dddbc231a7fcb9d44e54020703736d9'
   };
   for (const [file, expected] of Object.entries(approved)) {
-    const geometry = read(file).replace(/fill="#[0-9A-Fa-f]{6}"/g, 'fill="color"');
-    assert.equal(createHash('sha256').update(geometry).digest('hex'), expected, 'Only the existing logo fills may change');
+    const geometry = read(file).replace(/color="#[0-9A-Fa-f]{6}"/g, 'color="color"');
+    assert.equal(createHash('sha256').update(geometry).digest('hex'), expected, 'Only the logo colours may change');
   }
+});
+
+test('every page header, footer and menu uses the inline four-tool lockup', () => {
+  const lockup = read('index.html').match(/<span class="rf-logo"[\s\S]*?<\/span><\/span>/)[0];
+  assert.match(lockup, /role="img" aria-label="RinseForm"/);
+  assert.match(lockup, /<span class="rf-logo-word" aria-hidden="true">rinseform<\/span>/);
+  for (const page of ['index.html', 'products.html', 'pureform-product-detail.html', 'about.html', 'contact.html', 'cart.html', 'checkout.html', 'account.html', 'reviews.html', 'policy.html']) {
+    const html = read(page);
+    assert.ok(html.includes(lockup), page);
+    assert.doesNotMatch(html, /rf-brand-image|#426B83/i, page);
+    assert.match(html, /<link rel="icon" href="favicon\.svg\?v=blush-1"/, page);
+    assert.match(html, /<link rel="apple-touch-icon" href="apple-touch-icon\.png\?v=blush-1">/, page);
+  }
+  assert.ok(read('assets/pureform-mobile-menu.js').includes(lockup));
 });
 
 test('button foreground keeps readable contrast for every preset and light custom colors', () => {

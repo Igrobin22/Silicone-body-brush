@@ -19,7 +19,7 @@ test('every photo on a public page is editable, through a page position or its l
       if (tag.includes('rf-brand-image') || tag.includes('id="productZoomImage"') || tag.includes('data-pf-tool=')) continue;
       const key = tag.match(/data-pf-image="([^"]+)"/)?.[1];
       // Product cards are redrawn from the listing's main photo.
-      if (!key) { assert.match(tag, /assets\/products\/(grey|black|pink)-main\.webp/, page + ': ' + tag); assert.match(html, /data-pf-catalog-grid/); continue; }
+      if (!key) { assert.match(tag, /res\.cloudinary\.com\/dqjilscgl\/image\/upload\/f_auto,q_auto,w_1200\/silicone_set_(grey|black|pink_hot)" data-pf-listing-photo="pureform-4pc-set-(grey|black|pink)"/, page + ': ' + tag); assert.match(html, /data-pf-catalog-grid/); continue; }
       assert.ok(ids.has(key), page + ': ' + key);
       used.add(key);
       assert.match(html, /pureform-site-images\.js/, page);

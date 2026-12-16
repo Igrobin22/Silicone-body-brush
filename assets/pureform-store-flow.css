@@ -113,10 +113,10 @@
   max-width: 720px;
   margin: 0 auto;
   padding: .78rem .82rem .78rem 1rem;
-  border: .5px solid rgba(28, 32, 30, .1);
+  border: .5px solid rgba(42, 30, 35, .1);
   border-radius: 18px;
   background: rgba(255, 255, 255, .92);
-  box-shadow: 0 24px 70px rgba(19, 27, 24, .16);
+  box-shadow: 0 24px 70px rgba(42, 30, 35, .16);
   opacity: 0;
   pointer-events: none;
   transform: translateY(16px);
@@ -132,7 +132,7 @@
 .pf-sticky-order-title {
   display: block;
   overflow: hidden;
-  color: var(--dark, #111);
+  color: var(--dark, #2A1E23);
   font-family: var(--heading, Arial, sans-serif);
   font-size: clamp(1.1rem, 2vw, 1.55rem);
   font-weight: 400;
@@ -146,7 +146,7 @@
   flex-wrap: wrap;
   gap: .35rem .7rem;
   margin-top: .25rem;
-  color: var(--mid, #666660);
+  color: var(--mid, #6E6468);
   font-size: 11px;
 }
 

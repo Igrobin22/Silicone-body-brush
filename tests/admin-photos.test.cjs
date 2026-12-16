@@ -22,14 +22,16 @@ function fixture() {
 
 test('owner galleries keep their order, link to the photo library and match their original source', () => {
   const seed = readFileSync(path.join(__dirname, '../supabase/admin-schema.sql'), 'utf8');
-  const mains = { grey: 'Main_with_background_anlah0.png', black: 'main_rjtosu.png', pink: 'main_img_voei63.png' };
+  // Each fallback gallery opens with the exact studio render of its set (December 2026).
+  const mains = { grey: 'silicone_set_grey', black: 'silicone_set_black', pink: 'silicone_set_pink_hot' };
   for (const [color, count] of Object.entries({ grey: 9, black: 7, pink: 9 })) {
     const photos = vm.runInNewContext('(' + catalogSource.match(new RegExp('var ' + color + 'Photos = (\\[[\\s\\S]*?\\n  \\]);'))[1] + ')');
     assert.equal(photos.length, count);
     assert.equal(new Set(photos).size, count);
-    assert.ok(photos[0].endsWith(mains[color]));
+    assert.equal(photos[0], 'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/' + mains[color]);
     let position = -1;
     for (const [index, url] of photos.entries()) {
+      if (!index) { assert.ok(archiveSource.includes('/' + mains[color] + "'")); continue; }
       assert.ok(archiveSource.includes(url));
       // Grey keeps its original main photo; the December studio photos postdate the migration.
       if (color === 'grey' && index) {

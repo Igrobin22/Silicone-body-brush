@@ -38,7 +38,7 @@
       fadeOut: 480,
       driftDuration: 1700,
       ease: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
-      palette: { line: '#cbd6cf', faint: '#e0e7e2', fill: '#edf3ef', dot: '#91a69a' },
+      palette: { line: '#E6C7D3', faint: '#F1DFE6', fill: '#F9EDF2', dot: '#A9848F' },
       tracks: [
         ['orbit-wide', 'rotate(-21deg) scale(.86)', 'rotate(-12deg) scale(1.03)'],
         ['orbit-inner', 'rotate(12deg) scale(.91)', 'rotate(3deg) scale(1.04)'],

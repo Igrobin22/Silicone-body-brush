@@ -16,8 +16,10 @@
   var QUERY_SLUGS = OFFICIAL_SLUGS.concat(Object.keys(LEGACY_SLUG_ALIASES));
   var DEFAULT_SLUG = OFFICIAL_SLUGS[0];
   var config = window.PUREFORM_SUPABASE_CONFIG || {};
+  // Card photo descriptions; the product name is the card title.
+  var CARD_ALT = { Grey: 'Grey four-piece silicone bath set', Black: 'Black four-piece silicone bath set', Pink: 'Bright pink four-piece silicone bath set' };
   var greyPhotos = [
-    'https://res.cloudinary.com/dqjilscgl/image/upload/v1779553521/Main_with_background_anlah0.png',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/silicone_set_grey',
     'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/01_Front_Hero_hmq58x',
     'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/11_Your_Chosen_Closeup_djpn0z',
     'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/body_pad_03_Front_Right_Quarter',
@@ -35,7 +37,7 @@
     'https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_1000,h_1000/f_auto,q_auto,w_800/hex_scrubber_06_Face_On_Inspection'
   ];
   var blackPhotos = [
-    'https://res.cloudinary.com/dqjilscgl/image/upload/v1792821805/main_rjtosu.png',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/silicone_set_black',
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1792821849/b_handle_2_tphvrt.png',
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1792821853/b_head_2_o21dux.jpg',
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1792821851/b_head_1_jz208y.jpg',
@@ -44,7 +46,7 @@
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1792821844/b_face_1_xnh9qv.jpg'
   ];
   var pinkPhotos = [
-    'https://res.cloudinary.com/dqjilscgl/image/upload/v1780227617/main_img_voei63.png',
+    'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/silicone_set_pink_hot',
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1780227619/p_handle_1_crtic9.png',
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1780227619/p_handle_2_komo0m.png',
     'https://res.cloudinary.com/dqjilscgl/image/upload/v1780227617/p_face_1_f4vdyz.png',
@@ -247,6 +249,7 @@
       toolImages: toolPhotosForColor(color),
       imageFallback: 'assets/products/' + color.toLowerCase() + '-main.webp',
       image: photos[0],
+      imageAlt: CARD_ALT[color] || '',
       meta: color + ' set / 4 tools',
       tag: color + ' Set',
       color: color,
@@ -408,7 +411,7 @@
       img.src = item.image;
       img.width = 700;
       img.height = 700;
-      img.alt = '';
+      img.alt = item.imageAlt || '';
       img.decoding = 'async';
       if (home || index) img.loading = 'lazy';
 

@@ -18,7 +18,7 @@ test('lifestyle scenes are a distinct homepage section, not hero or customer rev
   assert.doesNotMatch(html.slice(html.indexOf('<section class="home-section home-reviews"')), /assets\/lifestyle\//);
 });
 
-test('each lifestyle image has responsive, lazy-loaded, square local assets and useful alt text', () => {
+test('each lifestyle image has responsive, lazy-loaded, square assets and useful alt text', () => {
   const images = [...section.matchAll(/<img\s[^>]+>/g)].map(match => match[0]);
   assert.equal(images.length, 3);
   for (const image of images) {
@@ -27,6 +27,12 @@ test('each lifestyle image has responsive, lazy-loaded, square local assets and 
     assert.match(image, /sizes="[^"]+"/);
     assert.doesNotMatch(image, /fetchpriority="high"|\.png/);
     const source = image.match(/src="([^"]+)"/)[1];
+    // Exact renders hosted on Cloudinary are cropped square and optimised there.
+    if (source.startsWith('https://res.cloudinary.com/dqjilscgl/image/upload/')) {
+      assert.match(source, /\/c_fill,ar_1:1,g_auto,f_auto,q_auto,w_1400\/[A-Za-z0-9_]+$/);
+      assert.ok(image.includes(source.replace('w_1400', 'w_700') + ' 700w, ' + source + ' 1400w'));
+      continue;
+    }
     assert.match(image, new RegExp(source.replace(/\.webp$/, '-600.webp') + ' 600w, ' + source + ' 1200w'));
     for (const file of [source, source.replace(/\.webp$/, '-600.webp')]) {
       const bytes = readFileSync(path.join(root, file));

@@ -111,7 +111,8 @@ window.PUREFORM_PHOTO_ARCHIVE = [
     photos: [
       'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/silicone_set_black',
       'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/silicone_set_grey',
-      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/silicone_set_pink'
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/silicone_set_pink',
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/silicone_set_pink_hot'
     ]
   },
   {
@@ -226,6 +227,7 @@ window.PUREFORM_PHOTO_ARCHIVE = [
   {
     name: 'Bathroom scenes (digitally styled)',
     photos: [
+      'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/lifestyle_Shower_Niche_Pink_Hot',
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416606/lifestyle_Bath_Ledge_Grey_v2.png',
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416609/lifestyle_Counter_Black_v1.png',
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416612/lifestyle_Counter_Black_v2.png',
