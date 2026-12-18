@@ -138,7 +138,7 @@
   }
 
   function swatchForColor(color) {
-    if (color === 'Pink') return 'linear-gradient(135deg, #ffd8e2, #d28ca1)';
+    if (color === 'Pink') return 'linear-gradient(135deg, #f7709f, #ec2b71)';
     if (color === 'Black') return 'linear-gradient(135deg, #5b5b5b, #070707)';
     return 'linear-gradient(135deg, #eeeeea, #868681)';
   }
