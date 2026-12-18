@@ -3,7 +3,7 @@
    drawn with currentColor) followed by the word "rinseform" in Nunito: "rinse" Light 300, "form" ExtraBold 800. */
 :root {
   --rf-logo-mark: #426b83;
-  --rf-logo-word: #202522;
+  --rf-logo-word: #426b83;
   --rf-action: #426b83;
   --rf-action-text: #ffffff;
   --rf-accent: #e6eef3;

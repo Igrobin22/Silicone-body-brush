@@ -23,7 +23,7 @@
   var LENGTHS = ('padding-top padding-right padding-bottom padding-left margin-top margin-right margin-bottom margin-left gap row-gap column-gap width height min-width max-width min-height max-height font-size letter-spacing border-radius border-width top right bottom left --float-x --float-y').split(' ');
   var SHADOWS = { none: 'none', soft: '0 4px 20px rgba(32,37,34,.08)', lifted: '0 10px 32px rgba(32,37,34,.14)' };
   var MOTIONS = ['original', 'none', 'fade', 'rise', 'slide', 'zoom', 'float'];
-  var BRAND = { logoMark: '#426B83', logoWord: '#202522', brandAction: '#426B83', brandAccent: '#E6EEF3', brandBackground: '#F7F9FA' };
+  var BRAND = { logoMark: '#426B83', logoWord: '#426B83', brandAction: '#426B83', brandAccent: '#E6EEF3', brandBackground: '#F7F9FA' };
   var BRAND_TOKENS = { logoMark: '--rf-logo-mark', logoWord: '--rf-logo-word', brandAction: '--rf-action', brandAccent: '--rf-accent', brandBackground: '--rf-background' };
   var PALETTES = [
     { name: 'Coastal blue', colors: clone(BRAND) },

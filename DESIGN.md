@@ -528,7 +528,7 @@ the earlier droplet and traced lettering below.
   Nunito (`rinse` Light 300, `form` ExtraBold 800, no space; changed from
   Manrope 700 on 18 December 2026), letter-spacing -0.02em. Mark height = 1.6x the word's cap height;
   gap = 0.4x the mark's width (`.rf-logo` in `rinseform-brand.css`). Coastal blue
-  mark (#426B83) and charcoal word (#202522); white on dark backgrounds
+  mark and word (both #426B83, word changed from charcoal on 18 December 2026); white on dark backgrounds
   (`.rf-logo.is-on-dark`).
 - The lockup is inlined in every header, footer, mobile menu, checkout and admin
   placement; its link keeps an accessible "RinseForm" name.
