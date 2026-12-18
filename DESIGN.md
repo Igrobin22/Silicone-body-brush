@@ -20,15 +20,15 @@ colors:
   gold: "#E7ECE9"
 typography:
   display:
-    fontFamily: Manrope
+    fontFamily: Nunito
     fontSize: 56px
-    fontWeight: 700
+    fontWeight: 800
     lineHeight: 1.1
     letterSpacing: 0em
   headline:
-    fontFamily: Manrope
+    fontFamily: Nunito
     fontSize: 32px
-    fontWeight: 700
+    fontWeight: 800
     lineHeight: 1.2
     letterSpacing: 0em
   body:
@@ -115,20 +115,20 @@ Use secondary grey (#666660) for small storefront captions, crossed-out prices, 
 
 ## Typography
 
-The logo lockup sets the word `rinseform` in Manrope 700. Headings (h1 and h2 at 700, h3 at 600) and other `--heading` text use Manrope with slightly tight letter spacing (-0.02em), with enough line height for multi-line headings.
+The logo lockup sets the word `rinseform` in Nunito, with no space: `rinse` in Light (300) and `form` in ExtraBold (800), letter-spacing -0.02em. Headings use Nunito ExtraBold to match (h1 and h2 at 800, h3 at 700), and other `--heading` text uses Nunito, with slightly tight letter spacing (-0.01em) and enough line height for multi-line headings.
 
-Use Open Sans for navigation, body copy, product facts, forms, buttons, and utility labels. Body copy uses regular weight (400), usually 13px to 15px with comfortable line height; controls and important details can use 500 to 600. Larger price totals may use Manrope to match nearby headings.
+Use Open Sans for navigation, body copy, product facts, forms, buttons, and utility labels. Body copy uses regular weight (400), usually 13px to 15px with comfortable line height; controls and important details can use 500 to 600. Larger price totals may use Nunito to match nearby headings.
 
 Use normal letter spacing (0) throughout. Labels and eyebrows may be uppercase, used sparingly to create quiet hierarchy.
 
-Load the same Manrope and Open Sans Google Fonts request on every storefront and admin page, with `display=swap` and preconnections to the font hosts. Use Arial and the browser sans-serif as fallbacks. Normalize fallback size with `font-size-adjust: from-font` where supported; older browsers retain the normal fallback stack.
+Load the same Nunito (weights 300 to 800) and Open Sans Google Fonts request on every storefront and admin page, with `display=swap` and preconnections to the font hosts. Use Arial and the browser sans-serif as fallbacks. Normalize fallback size with `font-size-adjust: from-font` where supported; older browsers retain the normal fallback stack.
 
 On tall phone screens, give each phrase in the homepage headline its own line.
-Use Manrope for “Soft touch.”, a larger Instrument Serif italic for “Deep
+Use Nunito for “Soft touch.”, a larger Instrument Serif italic for “Deep
 clean.”, and a quiet Open Sans closing line for “Every day.” Keep all three in
 charcoal. The serif accent is limited to the mobile hero. Keep the headline in
 the upper left so the tools and canopy have room, and use the compact heading
-layout on short screens. Set the selected color in Manrope beside smaller
+layout on short screens. Set the selected color in Nunito beside smaller
 set details, above the primary action and a restrained row of product facts.
 
 ## Layout
@@ -313,7 +313,7 @@ Keep the orders workspace compact and work-focused: 28px page headings, 20px sec
 
 ### Admin Workspaces
 
-The admin is a quiet operational workspace, using the same logo lockup and Manrope/Open Sans fonts with white/neutral surfaces, thin borders, restrained mint selection states and amber/red semantic statuses. Avoid storefront-style glass panels, atmospheric gradients, oversized headings and floating page-section cards. Use a 216px desktop sidebar, a compact title/action header, 6px command controls and an icon/text navigation row on mobile. Keep authentication and recovery secure, with a compact sign-in form and the existing recovery link.
+The admin is a quiet operational workspace, using the same logo lockup and Nunito/Open Sans fonts with white/neutral surfaces, thin borders, restrained mint selection states and amber/red semantic statuses. Avoid storefront-style glass panels, atmospheric gradients, oversized headings and floating page-section cards. Use a 216px desktop sidebar, a compact title/action header, 6px command controls and an icon/text navigation row on mobile. Keep authentication and recovery secure, with a compact sign-in form and the existing recovery link.
 
 Use seven actual store metrics in a flat overview strip, followed by divided inventory, discounts and recent-order lists. Each overview row opens its actual record. Do not add fabricated charts, visitor counts, comparisons or a Today label to lifetime/loaded-order metrics. Keep sandbox orders excluded from revenue and identifiable in the order list; payment statuses remain gateway-controlled and read-only.
 
@@ -525,7 +525,8 @@ the earlier droplet and traced lettering below.
 
 - Mark: `assets/brand/rinseform-mark.svg`, drawn in `currentColor`.
 - Lockup: the mark inlined in the HTML, then the word `rinseform` in lowercase
-  Manrope 700, letter-spacing -0.035em. Mark height = 1.6x the word's cap height;
+  Nunito (`rinse` Light 300, `form` ExtraBold 800, no space; changed from
+  Manrope 700 on 18 December 2026), letter-spacing -0.02em. Mark height = 1.6x the word's cap height;
   gap = 0.4x the mark's width (`.rf-logo` in `rinseform-brand.css`). Coastal blue
   mark (#426B83) and charcoal word (#202522); white on dark backgrounds
   (`.rf-logo.is-on-dark`).

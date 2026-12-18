@@ -10,10 +10,10 @@
     ['policy.html', 'Policies & FAQ'], ['cart.html', 'Cart'], ['checkout.html', 'Checkout'], ['account.html', 'Customer account']
   ];
   var RANGES = [{ id: 'mobile', label: 'Phone', min: 0, max: 600 }, { id: 'tablet', label: 'Tablet', min: 601, max: 1000 }, { id: 'desktop', label: 'Laptop & desktop', min: 1001, max: null }];
-  var FONTS = { 'Open Sans': "'Open Sans', Arial, sans-serif", Manrope: "'Manrope', Arial, sans-serif", Montserrat: 'Montserrat, Arial, sans-serif', 'Instrument Serif': "'Instrument Serif', Georgia, serif", Arial: 'Arial, sans-serif' };
+  var FONTS = { 'Open Sans': "'Open Sans', Arial, sans-serif", Nunito: "'Nunito', Arial, sans-serif", Manrope: "'Manrope', Arial, sans-serif", Montserrat: 'Montserrat, Arial, sans-serif', 'Instrument Serif': "'Instrument Serif', Georgia, serif", Arial: 'Arial, sans-serif' };
   var ENUMS = {
     display: ['block', 'inline-block', 'flex', 'grid', 'none'], 'text-align': ['left', 'center', 'right', 'justify'],
-    'font-weight': ['400', '500', '600', '700'], 'font-style': ['normal', 'italic'],
+    'font-weight': ['300', '400', '500', '600', '700', '800'], 'font-style': ['normal', 'italic'],
     'flex-direction': ['row', 'column', 'row-reverse', 'column-reverse'],
     'justify-content': ['start', 'center', 'end', 'space-between', 'space-around', 'space-evenly'],
     'align-items': ['start', 'center', 'end', 'stretch'], 'object-fit': ['contain', 'cover', 'fill'],

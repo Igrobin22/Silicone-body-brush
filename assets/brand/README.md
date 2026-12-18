@@ -6,8 +6,8 @@ body pad, the hex face scrubber, and the scalp massager drawn as bristles.
 - `rinseform-mark.svg`: the mark alone, drawn in `currentColor`, so it takes the
   text colour of wherever it is placed.
 - Pages inline the mark in the header, footer, mobile menu, checkout and admin,
-  followed by the word `rinseform` in lowercase Manrope 700 (letter-spacing
-  -0.035em). The mark is 1.6x the word's cap height, with a gap of 0.4x the
+  followed by the word `rinseform` in lowercase Nunito, `rinse` in Light 300
+  and `form` in ExtraBold 800 with no space (letter-spacing -0.02em). The mark is 1.6x the word's cap height, with a gap of 0.4x the
   mark's width. Styles: `.rf-logo` in `assets/rinseform-brand.css`.
 - Colours: Coastal blue mark `#426B83` and charcoal word `#202522`; white on dark backgrounds.
 - `rinseform-logo.svg`: a shareable lockup with the word converted to outlines

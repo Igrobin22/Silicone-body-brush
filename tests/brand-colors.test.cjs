@@ -48,7 +48,7 @@ test('recoloring preserves the approved four-tool mark and independently replace
   assert.doesNotMatch(mark, /#[0-9A-Fa-f]{6}/);
   // Approved geometry fingerprints exclude colours and work in a source-only ZIP.
   const approved = {
-    'assets/brand/rinseform-logo.svg': '1f19849bc1a7e412a5e784792592b13e495188576dd0f1051fc4c7043cd39fcd',
+    'assets/brand/rinseform-logo.svg': '820d0767468738d75bfd7ecbe4e1c79b59e735668a84d070b30677ffde8eeda6',
     'assets/brand/rinseform-mark.svg': '3e7f3100eab255f59035e595098586ad7dddbc231a7fcb9d44e54020703736d9'
   };
   for (const [file, expected] of Object.entries(approved)) {
@@ -60,7 +60,7 @@ test('recoloring preserves the approved four-tool mark and independently replace
 test('every page header, footer and menu uses the inline four-tool lockup', () => {
   const lockup = read('index.html').match(/<span class="rf-logo"[\s\S]*?<\/span><\/span>/)[0];
   assert.match(lockup, /role="img" aria-label="RinseForm"/);
-  assert.match(lockup, /<span class="rf-logo-word" aria-hidden="true">rinseform<\/span>/);
+  assert.match(lockup, /<span class="rf-logo-word" aria-hidden="true"><span class="rf-logo-rinse">rinse<\/span><span class="rf-logo-form">form<\/span><\/span>/);
   for (const page of ['index.html', 'products.html', 'pureform-product-detail.html', 'about.html', 'contact.html', 'cart.html', 'checkout.html', 'account.html', 'reviews.html', 'policy.html']) {
     const html = read(page);
     assert.ok(html.includes(lockup), page);

@@ -1,6 +1,6 @@
 /* RinseForm brand layer (Coastal blue palette). Loaded last on every page.
    The logo is an inline lockup: the four-tool mark (assets/brand/rinseform-mark.svg,
-   drawn with currentColor) followed by the word "rinseform" set in Manrope 700. */
+   drawn with currentColor) followed by the word "rinseform" in Nunito: "rinse" Light 300, "form" ExtraBold 800. */
 :root {
   --rf-logo-mark: #426b83;
   --rf-logo-word: #202522;
@@ -16,32 +16,34 @@
   --sage: var(--rf-sage);
   --rose: #edf2ef;
   --gold: #e7ece9;
-  --heading: 'Manrope', Arial, sans-serif;
+  --heading: 'Nunito', Arial, sans-serif;
 }
 
 body { color: var(--rf-charcoal); }
 body:not(.admin-page) { background-color: var(--rf-background); }
 
-/* Logo lockup: mark = 1.6 x the word's cap height (Manrope caps are .72em),
+/* Logo lockup: mark = 1.6 x the word's cap height (Nunito caps are .705em),
    gap = .4 x the mark's width. Colour follows --rf-logo-mark / --rf-logo-word. */
 .rf-logo {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.46em;
+  gap: 0.45em;
   color: var(--rf-logo-word);
-  font: 700 28px/1 'Manrope', Arial, sans-serif;
-  letter-spacing: -0.035em;
+  font: 800 28px/1 'Nunito', Arial, sans-serif;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .rf-logo-mark {
   display: block;
   flex: 0 0 auto;
-  width: 1.15em;
-  height: 1.15em;
+  width: 1.13em;
+  height: 1.13em;
   color: var(--rf-logo-mark);
 }
 .rf-logo-word { display: block; padding-bottom: 0.06em; }
+.rf-logo-rinse { font-weight: 300; }
+.rf-logo-form { font-weight: 800; }
 /* On dark backgrounds the lockup switches to white. */
 .rf-logo.is-on-dark, .is-dark .rf-logo { --rf-logo-mark: #ffffff; --rf-logo-word: #ffffff; }
 
@@ -70,14 +72,14 @@ body > nav.site-header .nav-logo { flex-shrink: 0; }
 .btn-p { border: 0; }
 :is(.btn-p, .nav-cta, .pdp-order-button, .cart-sticky-button, .pf-mobile-sidebar-cta):not(:disabled, [aria-disabled='true']):hover { background: var(--rf-action); box-shadow: inset 0 0 0 100px rgba(0,0,0,.08); }
 
-/* Headings: Manrope 600-700, slightly tight. The :not(#rf) raises specificity above
+/* Headings: Nunito ExtraBold 800 to match the logo (h3 at 700), slightly tight. The :not(#rf) raises specificity above
    the older per-section heading rules without !important. */
 body:not(.admin-page) :is(h1, h2, h3):not(#rf) {
   font-family: var(--heading);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
-body:not(.admin-page) :is(h1, h2):not(#rf) { font-weight: 700; }
-body:not(.admin-page) h3:not(#rf) { font-weight: 600; }
+body:not(.admin-page) :is(h1, h2):not(#rf) { font-weight: 800; }
+body:not(.admin-page) h3:not(#rf) { font-weight: 700; }
 
 .retail-footer { background: var(--rf-accent); }
 .pf-combo-card { background-color: var(--rf-background); }
