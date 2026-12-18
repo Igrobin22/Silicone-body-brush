@@ -26,6 +26,26 @@ const PENDING_STYLE = '<style>html[data-pf-images="pending"] img[data-pf-image]{
 const CATALOG_PENDING_STYLE = '<style>html[data-pf-catalog="pending"] [data-pf-catalog-grid] img{visibility:hidden}</style>' +
   '<noscript><style>html[data-pf-catalog="pending"] [data-pf-catalog-grid] img{visibility:visible!important}</style></noscript>';
 
+// Link previews: chat apps and social networks read the HTML without running scripts,
+// so a shared product link gets its own color's title, text and photo here.
+const SHARE_COLORS = { grey: 'Grey', black: 'Black', pink: 'Pink' };
+
+function sharePreview(pageUrl) {
+  if (!/^\/pureform-product-detail(\.html)?$/.test(pageUrl.pathname)) return null;
+  const id = pageUrl.searchParams.get('product') || pageUrl.searchParams.get('bundle') || '';
+  const slug = Object.hasOwn(LISTING_SLUGS, id) ? LISTING_SLUGS[id] : id;
+  const key = slug.replace(/^pureform-4pc-set-/, '');
+  if (!Object.hasOwn(SHARE_COLORS, key)) return null;
+  const color = SHARE_COLORS[key];
+  return {
+    'og:title': color + ' 4-Piece Silicone Shower Set | RinseForm',
+    'og:description': 'The RinseForm set in ' + color + ': back scrubber, body brush, scalp massager and face brush, with UAE delivery.',
+    'og:image': '/assets/share/' + key + '-set.jpg',
+    'og:image:alt': color + ' four-piece silicone shower set',
+    'og:url': '/pureform-product-detail?product=pureform-4pc-set-' + key
+  };
+}
+
 let configPromise = null;
 
 // Reuse the public browser configuration so the project URL and anon key live in one place.
@@ -106,7 +126,7 @@ function attributeFor(tagName) {
   return 'src';
 }
 
-function rewrite(response, overrides, catalog) {
+function rewrite(response, overrides, catalog, share) {
   const hero = [];
   if (overrides && overrides['hero-background']) hero.push('--studio-background:url(' + JSON.stringify(overrides['hero-background']) + ')');
   if (overrides && overrides['hero-background-mobile']) hero.push('--studio-background-mobile:url(' + JSON.stringify(overrides['hero-background-mobile']) + ')');
@@ -127,6 +147,17 @@ function rewrite(response, overrides, catalog) {
         );
       }
     });
+
+  if (share) {
+    rewriter = rewriter.on('meta[property^="og:"]', {
+      element(element) {
+        const value = share[element.getAttribute('property')];
+        if (!value) return;
+        // Paths keep the site address already written in the page.
+        element.setAttribute('content', value[0] === '/' ? new URL(value, element.getAttribute('content')).href : value);
+      }
+    });
+  }
 
   if (catalog) {
     const photos = listingPhotos(catalog.listings);
@@ -189,7 +220,7 @@ export async function onRequest(context) {
   if (response.status !== 200 || !type.includes('text/html')) return response;
 
   const [overrides, catalog] = await Promise.all([overridesPromise, catalogPromise]);
-  const transformed = rewrite(response, overrides, catalog);
+  const transformed = rewrite(response, overrides, catalog, sharePreview(pageUrl));
   const output = new Response(transformed.body, transformed);
   // The rewritten page depends on database data, so it must not be revalidated by file hash.
   output.headers.delete('ETag');

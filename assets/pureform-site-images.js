@@ -131,9 +131,59 @@ window.PUREFORM_SITE_IMAGES = [
     "src": "assets/reviews/separate-routines.webp"
   },
   {
-    "id": "about-product",
-    "label": "About \u00b7 Product image",
-    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_2000,h_2000/f_auto,q_auto,w_800/02_Reverse_Full_jrxakr"
+    "id": "about-hero",
+    "label": "About \u00b7 Main photo",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Grey_v2"
+  },
+  {
+    "id": "about-tool-back",
+    "label": "About \u00b7 Back scrubber",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Man_Back_Brush_Black_v1"
+  },
+  {
+    "id": "about-tool-body",
+    "label": "About \u00b7 Body brush",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Pad_Stool_Grey_v2"
+  },
+  {
+    "id": "about-tool-scalp",
+    "label": "About \u00b7 Scalp massager",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/brand_Macro_Massager_Black"
+  },
+  {
+    "id": "about-tool-face",
+    "label": "About \u00b7 Face brush",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Face_Hex_Grey_v1"
+  },
+  {
+    "id": "about-why",
+    "label": "About \u00b7 Why it exists photo",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Flat_Lay_Black_Stone_v2"
+  },
+  {
+    "id": "about-material",
+    "label": "About \u00b7 Silicone close-up",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/brand_Macro_Body_Pad_Grey"
+  },
+  {
+    "id": "about-design",
+    "label": "About \u00b7 Back scrubber and body brush",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Bath_Ledge_Grey_v2"
+  },
+  {
+    "id": "about-color-grey",
+    "label": "About \u00b7 Grey set photo",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Grey_v1"
+  },
+  {
+    "id": "about-color-black",
+    "label": "About \u00b7 Black set photo",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Black_v2"
+  },
+  {
+    "id": "about-color-pink",
+    "label": "About \u00b7 Pink set photo",
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Shower_Niche_Pink_Hot"
   },
   {
     "id": "account-product",

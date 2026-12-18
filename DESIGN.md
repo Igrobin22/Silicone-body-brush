@@ -535,7 +535,13 @@ the earlier droplet and traced lettering below.
 - `assets/brand/rinseform-logo.svg` / `.png` are the shareable exports, with the
   word converted to outlines. Favicon: `favicon.svg` (Coastal blue mark on a
   white rounded square); `apple-touch-icon.png` is its 180x180 PNG.
-- The site has no og:image or twitter:image.
+- Link previews: public pages carry Open Graph tags with
+  `assets/share/rinseform-sets.jpg` (1200x630). `functions/_middleware.js` gives
+  Grey, Black and Pink product links their own title and `{color}-set.jpg`.
+- About page (`assets/pureform-about.css`): photo-led layout of split hero, four
+  tool cards, dark "Why it exists" band, material close-ups and three color links.
+  Photos are Cloudinary renders, each an Image editor position (`about-*`). Keep
+  the "Digitally styled scenes" notes, and only the hot pink render for Pink.
 - The Blush Studio palette (plum, rose, petal) was tried on 16 December 2026 and
   reverted the same day at the owner's request; it remains an editor preset.
 - Product cards and the pink shower scene use exact Cloudinary renders

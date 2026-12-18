@@ -6,6 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learn about RinseForm, a soft silicone bath-care brand focused on cleaner daily routines, easy-rinse shower tools, and purpose-built brush shapes.">
   <title>About | RinseForm</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RinseForm">
+  <meta property="og:title" content="About | RinseForm">
+  <meta property="og:description" content="Learn about RinseForm, a soft silicone bath-care brand focused on cleaner daily routines, easy-rinse shower tools, and purpose-built brush shapes.">
+  <meta property="og:url" content="https://silicone-body-brush.pages.dev/about">
+  <meta property="og:image" content="https://silicone-body-brush.pages.dev/assets/share/rinseform-sets.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RinseForm four-piece silicone shower sets in Grey, Black and Pink">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg?v=coastal-2" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,13 +31,14 @@
   <script src="assets/pureform-page-transitions.js" defer blocking="render"></script>
   <script src="assets/pureform-mobile-menu.js?v=nunito-2" defer blocking="render"></script>
   <link rel="stylesheet" href="assets/pureform-retail.css?v=rich-cards-1">
+  <link rel="stylesheet" href="assets/pureform-about.css?v=about-1">
   <link rel="stylesheet" href="assets/rinseform-brand.css?v=nunito-2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=coastal-2">
   <meta name="theme-color" content="#202522">
   <meta name="application-name" content="RinseForm">
 </head>
 
-<body class="retail-page">
+<body class="retail-page about-page">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="site-header" aria-label="Primary navigation">
     <div class="promo-bar">
@@ -59,47 +70,87 @@
 
   <main id="main-content">
     <nav class="retail-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">About RinseForm</li></ol></nav>
-    <header class="retail-heading retail-wrap"><h1>About RinseForm</h1><p>Simple shower tools, designed for cleaner daily care.</p></header>
-    <section class="sec about-intro" aria-label="The RinseForm approach">
-      <p>RinseForm focuses on simple shower tools that feel calm, perform consistently, and stay easy to maintain. The collection replaces sponge clutter with rinse-clean silicone pieces made for specific tasks.</p>
-      <img src="https://res.cloudinary.com/dqjilscgl/image/upload/c_crop,g_center,w_2000,h_2000/f_auto,q_auto,w_800/02_Reverse_Full_jrxakr" data-pf-fallback="assets/pureform-body-brush.webp" alt="RinseForm long-handled silicone back scrubber" width="220" height="220" loading="lazy" decoding="async" data-pf-image="about-product">
-    </section>
-
-    <section class="sec about-values">
-      <p class="eyebrow">Our Standard</p>
-      <h2 class="section-title">Soft, hygienic, and practical.</h2>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-kicker">Material</div>
-          <h3 class="card-title">Pure silicone feel</h3>
-          <p class="card-text">Flexible bristles are chosen for comfortable daily contact and easy rinsing after use.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">Design</div>
-          <h3 class="card-title">Purpose-built shapes</h3>
-          <p class="card-text">Each brush has a dedicated role, from extended back reach to gentle face cleansing.</p>
-        </div>
-        <div class="card">
-          <div class="card-kicker">Routine</div>
-          <h3 class="card-title">Less bathroom clutter</h3>
-          <p class="card-text">A complete set keeps body, scalp, and face tools organized in one visual system.</p>
-        </div>
+    <section class="about-hero" aria-labelledby="aboutTitle">
+      <div class="about-hero-copy">
+        <p class="eyebrow">About RinseForm</p>
+        <h1 id="aboutTitle">Simple shower tools, designed for cleaner daily care.</h1>
+        <p>RinseForm focuses on simple shower tools that feel calm, perform consistently, and stay easy to maintain. The collection replaces sponge clutter with rinse-clean silicone pieces made for specific tasks.</p>
+        <a class="btn-p" href="products.html">Shop the sets</a>
       </div>
+      <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Grey_v2" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/lifestyle_Counter_Grey_v2 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/lifestyle_Counter_Grey_v2 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Grey_v2 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="Grey four-piece silicone shower set on a sunlit stone counter" width="1817" height="2272" fetchpriority="high" decoding="async" data-pf-image="about-hero">
     </section>
 
-    <section class="sec alt">
-      <div class="grid-2">
-        <div>
-          <p class="eyebrow">Why It Exists</p>
-          <h2 class="section-title">The shower should feel simple.</h2>
-        </div>
-        <ul class="detail-list">
-          <li><strong>Better reach</strong>The long handle brush helps clean the back, shoulders, and legs without strain.</li>
+    <section class="about-section" aria-labelledby="aboutToolsTitle">
+      <div class="about-head">
+        <p class="eyebrow">Four tools, one set</p>
+        <h2 id="aboutToolsTitle">A shape for every part of your shower.</h2>
+      </div>
+      <ul class="about-tools">
+        <li>
+          <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Man_Back_Brush_Black_v1" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/in_use_Man_Back_Brush_Black_v1 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/in_use_Man_Back_Brush_Black_v1 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Man_Back_Brush_Black_v1 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Man washing their back with the Black long-handled scrubber" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-tool-back">
+          <h3>Back scrubber</h3>
+          <p>The long handle helps clean the back, shoulders and legs without strain.</p>
+        </li>
+        <li>
+          <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Pad_Stool_Grey_v2" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/lifestyle_Pad_Stool_Grey_v2 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/lifestyle_Pad_Stool_Grey_v2 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Pad_Stool_Grey_v2 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Grey silicone body brush resting on the edge of a bathtub" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-tool-body">
+          <h3>Body brush</h3>
+          <p>Flexible bristles for everyday washing, with a grip knob that sits between your fingers.</p>
+        </li>
+        <li>
+          <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/brand_Macro_Massager_Black" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/brand_Macro_Massager_Black 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/brand_Macro_Massager_Black 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/brand_Macro_Massager_Black 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Close-up of the Black scalp massager bristles" width="2400" height="3000" loading="lazy" decoding="async" data-pf-image="about-tool-scalp">
+          <h3>Scalp massager</h3>
+          <p>A comfortable massage as you work in your shampoo.</p>
+        </li>
+        <li>
+          <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Face_Hex_Grey_v1" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/in_use_Face_Hex_Grey_v1 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/in_use_Face_Hex_Grey_v1 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Face_Hex_Grey_v1 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Woman cleansing their face with the Grey hexagonal face brush" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-tool-face">
+          <h3>Face brush</h3>
+          <p>A small, dedicated piece that keeps face care separate from your body routine.</p>
+        </li>
+      </ul>
+      <p class="about-note">Digitally styled scenes.</p>
+    </section>
+
+    <section class="about-band" aria-labelledby="aboutWhyTitle">
+      <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Flat_Lay_Black_Stone_v2" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/lifestyle_Flat_Lay_Black_Stone_v2 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/lifestyle_Flat_Lay_Black_Stone_v2 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Flat_Lay_Black_Stone_v2 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="Black four-piece silicone shower set laid out on a dark towel with eucalyptus and stones" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-why">
+      <div class="about-band-copy">
+        <p class="eyebrow">Why it exists</p>
+        <h2 id="aboutWhyTitle">The shower should feel simple.</h2>
+        <ul>
           <li><strong>Separate zones</strong>Different tools for body, scalp, and face support a cleaner routine.</li>
           <li><strong>Easy aftercare</strong>Silicone rinses quickly and dries faster than absorbent sponge tools.</li>
           <li><strong>Giftable set</strong>The full collection feels polished enough for personal use or gifting.</li>
         </ul>
       </div>
+    </section>
+
+    <section class="about-section about-standard" aria-labelledby="aboutStandardTitle">
+      <div class="about-standard-photos">
+        <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/brand_Macro_Body_Pad_Grey" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/brand_Macro_Body_Pad_Grey 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/brand_Macro_Body_Pad_Grey 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/brand_Macro_Body_Pad_Grey 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Close-up of the soft bristles on the Grey body brush" width="2400" height="3000" loading="lazy" decoding="async" data-pf-image="about-material">
+        <img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Bath_Ledge_Grey_v2" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/lifestyle_Bath_Ledge_Grey_v2 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/lifestyle_Bath_Ledge_Grey_v2 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Bath_Ledge_Grey_v2 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Grey back scrubber and body brush standing on a stone bath ledge" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-design">
+      </div>
+      <div>
+        <p class="eyebrow">Our standard</p>
+        <h2 id="aboutStandardTitle">Soft, hygienic, and practical.</h2>
+        <h3>Pure silicone feel</h3>
+        <p>Flexible bristles are chosen for comfortable daily contact and easy rinsing after use.</p>
+        <h3>Purpose-built shapes</h3>
+        <p>Each brush has a dedicated role, from extended back reach to gentle face cleansing.</p>
+        <h3>Less bathroom clutter</h3>
+        <p>A complete set keeps body, scalp, and face tools organized in one visual system.</p>
+      </div>
+    </section>
+
+    <section class="about-section about-colors-section" aria-labelledby="aboutColorsTitle">
+      <div class="about-head">
+        <p class="eyebrow">Three colors</p>
+        <h2 id="aboutColorsTitle">Find the set that suits your shower.</h2>
+      </div>
+      <ul class="about-colors">
+        <li><a href="pureform-product-detail.html?product=pureform-4pc-set-grey"><img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Grey_v1" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/lifestyle_Counter_Grey_v1 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/lifestyle_Counter_Grey_v1 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Grey_v1 1200w" sizes="(max-width: 600px) 100vw, 33vw" alt="Grey four-piece silicone shower set against pale green tiles" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-color-grey"><span>Shop Grey</span></a></li>
+        <li><a href="pureform-product-detail.html?product=pureform-4pc-set-black"><img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Black_v2" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/lifestyle_Counter_Black_v2 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/lifestyle_Counter_Black_v2 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Black_v2 1200w" sizes="(max-width: 600px) 100vw, 33vw" alt="Black four-piece silicone shower set on a dark wood vanity" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-color-black"><span>Shop Black</span></a></li>
+        <li><a href="pureform-product-detail.html?product=pureform-4pc-set-pink"><img class="about-photo" src="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Shower_Niche_Pink_Hot" srcset="https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_480/lifestyle_Shower_Niche_Pink_Hot 480w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_800/lifestyle_Shower_Niche_Pink_Hot 800w, https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Shower_Niche_Pink_Hot 1200w" sizes="(max-width: 600px) 100vw, 33vw" alt="Bright pink scalp massager and face brush in a tiled shower niche" width="1817" height="2272" loading="lazy" decoding="async" data-pf-image="about-color-pink"><span>Shop Pink</span></a></li>
+      </ul>
+      <p class="about-note">Digitally styled scenes.</p>
     </section>
   </main>
 
@@ -115,7 +166,7 @@
     </div>
   </footer>
   <script src="assets/pureform-supabase-config.js"></script>
-  <script src="assets/pureform-site-images.js?v=coastal-2"></script>
+  <script src="assets/pureform-site-images.js?v=about-1"></script>
   <script src="assets/pureform-image-url.js?v=first-paint-2"></script>
   <script src="assets/pureform-image-overrides.js?v=first-paint-1" defer></script>
   <script src="assets/pureform-public-catalog.js?v=rich-cards-1"></script>
