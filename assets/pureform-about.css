@@ -1,9 +1,9 @@
 /* About page: photo-led story built from the RinseForm render set. */
-.about-page .about-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; max-width: 1360px; margin-inline: auto; padding: 12px 40px 72px; }
-.about-page .about-hero h1 { margin: 0 0 20px; color: #202522; font: 800 clamp(2.25rem, 4.4vw, 3.75rem)/1.08 var(--heading); letter-spacing: -.015em; text-wrap: balance; }
+.about-page .about-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 48px; align-items: center; max-width: 1360px; margin-inline: auto; padding: 12px 40px 72px; }
+.about-page .about-hero h1 { margin: 0 0 20px; color: #202522; font: 800 clamp(2.25rem, 3.6vw, 3.25rem)/1.08 var(--heading); letter-spacing: -.015em; text-wrap: balance; }
 .about-page .about-hero-copy > p:not(.eyebrow) { max-width: 48ch; margin: 0 0 28px; color: #50504b; font: 400 16px/1.8 var(--sans); }
 .about-page .about-photo { display: block; width: 100%; height: auto; border-radius: 12px; background: #eceeed; object-fit: cover; }
-.about-page .about-hero .about-photo { aspect-ratio: 1; object-position: 50% 78%; }
+.about-page .about-hero .about-photo { aspect-ratio: 3 / 2; }
 .about-page .about-section { max-width: 1360px; margin-inline: auto; padding: 72px 40px; }
 .about-page .about-head { max-width: 640px; margin-bottom: 32px; }
 .about-page .about-section h2, .about-page .about-band h2 { margin: 0; font: 800 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--heading); letter-spacing: -.01em; text-wrap: balance; }

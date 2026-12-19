@@ -541,7 +541,9 @@ the earlier droplet and traced lettering below.
 - About page (`assets/pureform-about.css`): photo-led layout of split hero, four
   tool cards, dark "Why it exists" band, material close-ups and three color links.
   Photos are Cloudinary renders, each an Image editor position (`about-*`). Keep
-  the "Digitally styled scenes" notes, and only the hot pink render for Pink.
+  the "Digitally styled scenes" notes, and only the hot pink render for Pink,
+  except the three-color hero photo (`about-product`), which the owner chose.
+  Do not use photos of women on any page (owner decision, 18 December 2026).
 - The Blush Studio palette (plum, rose, petal) was tried on 16 December 2026 and
   reverted the same day at the owner's request; it remains an editor preset.
 - Product cards and the pink shower scene use exact Cloudinary renders

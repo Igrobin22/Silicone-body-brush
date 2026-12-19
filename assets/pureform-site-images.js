@@ -131,9 +131,9 @@ window.PUREFORM_SITE_IMAGES = [
     "src": "assets/reviews/separate-routines.webp"
   },
   {
-    "id": "about-hero",
+    "id": "about-product",
     "label": "About \u00b7 Main photo",
-    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/lifestyle_Counter_Grey_v2"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/silicone_set_black_grey_pink"
   },
   {
     "id": "about-tool-back",
@@ -153,7 +153,7 @@ window.PUREFORM_SITE_IMAGES = [
   {
     "id": "about-tool-face",
     "label": "About \u00b7 Face brush",
-    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Face_Hex_Grey_v1"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1200/in_use_Man_Face_Hex_Grey_v1"
   },
   {
     "id": "about-why",
