@@ -115,7 +115,7 @@ Use secondary grey (#666660) for small storefront captions, crossed-out prices, 
 
 ## Typography
 
-The logo lockup sets the word `rinseform` in Nunito, with no space: `rinse` in Light (300) and `form` in ExtraBold (800), letter-spacing -0.02em. Headings use Nunito ExtraBold to match (h1 and h2 at 800, h3 at 700), and other `--heading` text uses Nunito, with slightly tight letter spacing (-0.01em) and enough line height for multi-line headings.
+The logo word `Rinseform` is an outlined drawing (Fredoka Medium shapes with bubbles over the i), not live text. Headings use Nunito ExtraBold (h1 and h2 at 800, h3 at 700), and other `--heading` text uses Nunito, with slightly tight letter spacing (-0.01em) and enough line height for multi-line headings.
 
 Use Open Sans for navigation, body copy, product facts, forms, buttons, and utility labels. Body copy uses regular weight (400), usually 13px to 15px with comfortable line height; controls and important details can use 500 to 600. Larger price totals may use Nunito to match nearby headings.
 
@@ -524,11 +524,12 @@ pad, the hex face scrubber and the scalp massager drawn as bristles. It replaces
 the earlier droplet and traced lettering below.
 
 - Mark: `assets/brand/rinseform-mark.svg`, drawn in `currentColor`.
-- Lockup: the mark inlined in the HTML, then the word `rinseform` in lowercase
-  Nunito (`rinse` Light 300, `form` ExtraBold 800, no space; changed from
-  Manrope 700 on 18 December 2026), letter-spacing -0.02em. Mark height = 1.6x the word's cap height;
-  gap = 0.4x the mark's width (`.rf-logo` in `rinseform-brand.css`). Coastal blue
-  mark and word (both #426B83, word changed from charcoal on 18 December 2026); white on dark backgrounds
+- Lockup: the mark inlined in the HTML, then the word `Rinseform`
+  with a capital R as outlined Fredoka Medium letters. Three rising bubbles replace
+  the dot on the i (chosen by the owner on 19 December 2026, replacing lowercase
+  Nunito). The R is exactly as tall as the mark: both run from y 4 to 60 on a
+  shared 64-unit grid. The bubbles rise 18 units above, so leave room over the logo
+  (`.rf-logo` in `rinseform-brand.css`). Coastal blue mark and word (both #426B83); white on dark backgrounds
   (`.rf-logo.is-on-dark`).
 - The lockup is inlined in every header, footer, mobile menu, checkout and admin
   placement; its link keeps an accessible "RinseForm" name.

@@ -48,7 +48,7 @@ test('recoloring preserves the approved four-tool mark and independently replace
   assert.doesNotMatch(mark, /#[0-9A-Fa-f]{6}/);
   // Approved geometry fingerprints exclude colours and work in a source-only ZIP.
   const approved = {
-    'assets/brand/rinseform-logo.svg': '820d0767468738d75bfd7ecbe4e1c79b59e735668a84d070b30677ffde8eeda6',
+    'assets/brand/rinseform-logo.svg': 'd4275f37eabd380415cc4d5ddb6ac05bdaa8a47d3dbafb479328e1373a53083a',
     'assets/brand/rinseform-mark.svg': '3e7f3100eab255f59035e595098586ad7dddbc231a7fcb9d44e54020703736d9'
   };
   for (const [file, expected] of Object.entries(approved)) {
@@ -58,9 +58,11 @@ test('recoloring preserves the approved four-tool mark and independently replace
 });
 
 test('every page header, footer and menu uses the inline four-tool lockup', () => {
-  const lockup = read('index.html').match(/<span class="rf-logo"[\s\S]*?<\/span><\/span>/)[0];
+  const lockup = read('index.html').match(/<span class="rf-logo"[\s\S]*?<\/svg><\/span>/)[0];
   assert.match(lockup, /role="img" aria-label="RinseForm"/);
-  assert.match(lockup, /<span class="rf-logo-word" aria-hidden="true"><span class="rf-logo-rinse">rinse<\/span><span class="rf-logo-form">form<\/span><\/span>/);
+  assert.match(lockup, /<svg class="rf-logo-word" viewBox="0 0 354 64" aria-hidden="true" focusable="false">/);
+  // The inlined word is the same drawing as the shareable master.
+  assert.ok(read('assets/brand/rinseform-logo.svg').includes(lockup.match(/<svg class="rf-logo-word"[^>]*>([\s\S]*?)<\/svg>/)[1]));
   for (const page of ['index.html', 'products.html', 'pureform-product-detail.html', 'about.html', 'contact.html', 'cart.html', 'checkout.html', 'account.html', 'reviews.html', 'policy.html']) {
     const html = read(page);
     assert.ok(html.includes(lockup), page);

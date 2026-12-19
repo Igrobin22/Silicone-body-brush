@@ -6,9 +6,9 @@ body pad, the hex face scrubber, and the scalp massager drawn as bristles.
 - `rinseform-mark.svg`: the mark alone, drawn in `currentColor`, so it takes the
   text colour of wherever it is placed.
 - Pages inline the mark in the header, footer, mobile menu, checkout and admin,
-  followed by the word `rinseform` in lowercase Nunito, `rinse` in Light 300
-  and `form` in ExtraBold 800 with no space (letter-spacing -0.02em). The mark is 1.6x the word's cap height, with a gap of 0.4x the
-  mark's width. Styles: `.rf-logo` in `assets/rinseform-brand.css`.
+  followed by the word `Rinseform` as an inline SVG of outlined Fredoka Medium
+  letters, with three bubbles for the dot on the i (19 December 2026). The capital R
+  is exactly as tall as the mark; both use the same 64-unit grid. Styles: `.rf-logo` in `assets/rinseform-brand.css`.
 - Colours: Coastal blue mark and word, both `#426B83`; white on dark backgrounds.
 - `rinseform-logo.svg`: a shareable lockup with the word converted to outlines
   (no font needed). Its mark and word colours are `color` attributes on the

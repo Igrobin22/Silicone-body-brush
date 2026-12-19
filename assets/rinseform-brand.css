@@ -1,6 +1,6 @@
 /* RinseForm brand layer (Coastal blue palette). Loaded last on every page.
    The logo is an inline lockup: the four-tool mark (assets/brand/rinseform-mark.svg,
-   drawn with currentColor) followed by the word "rinseform" in Nunito: "rinse" Light 300, "form" ExtraBold 800. */
+   drawn with currentColor) followed by the word "Rinseform" as outlined Fredoka letters, with bubbles for the dot on the i. */
 :root {
   --rf-logo-mark: #426b83;
   --rf-logo-word: #426b83;
@@ -22,28 +22,27 @@
 body { color: var(--rf-charcoal); }
 body:not(.admin-page) { background-color: var(--rf-background); }
 
-/* Logo lockup: mark = 1.6 x the word's cap height (Nunito caps are .705em),
-   gap = .4 x the mark's width. Colour follows --rf-logo-mark / --rf-logo-word. */
+/* Logo lockup: mark and word share one 64-unit grid, so the capital R is exactly as
+   tall as the mark (y 4 to 60). The bubbles rise above the word's box.
+   Colour follows --rf-logo-mark / --rf-logo-word. */
 .rf-logo {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.25em;
   color: var(--rf-logo-word);
-  font: 800 28px/1 'Nunito', Arial, sans-serif;
-  letter-spacing: -0.02em;
+  font-size: 28px;
+  line-height: 1;
   white-space: nowrap;
 }
-.rf-logo-mark {
+.rf-logo-mark, .rf-logo-word {
   display: block;
   flex: 0 0 auto;
-  width: 1.13em;
   height: 1.13em;
-  color: var(--rf-logo-mark);
+  overflow: visible;
 }
-.rf-logo-word { display: block; padding-bottom: 0.06em; }
-.rf-logo-rinse { font-weight: 300; }
-.rf-logo-form { font-weight: 800; }
+.rf-logo-mark { width: 1.13em; color: var(--rf-logo-mark); }
+.rf-logo-word { width: 6.25em; }
 /* On dark backgrounds the lockup switches to white. */
 .rf-logo.is-on-dark, .is-dark .rf-logo { --rf-logo-mark: #ffffff; --rf-logo-word: #ffffff; }
 
@@ -93,4 +92,8 @@ body:not(.admin-page) h3:not(#rf) { font-weight: 700; }
   body > nav.site-header .nav-logo { left: calc(50% - 20px); }
   .nav-logo .rf-logo { font-size: 19px; }
   .checkout-brand .rf-logo { font-size: 21px; }
+}
+
+@media (max-width: 340px) {
+  .nav-logo .rf-logo { font-size: 17.5px; }
 }
