@@ -342,7 +342,8 @@
     parent.appendChild(price);
   }
 
-  var LOW_STOCK_UNDER = 5;
+  // Real stock from the admin listing. It falls only when a set is ordered or the admin changes it.
+  var LOW_STOCK_FROM = 15;
 
   // Cards show round prices without decimals ("AED 80"); other amounts keep them.
   function cardPriceText(amount) {
@@ -356,7 +357,7 @@
 
   function lowStockText(item) {
     if (state.source !== 'supabase' || item.inventory_status === 'out_of_stock') return '';
-    return item.inventory_quantity > 0 && item.inventory_quantity < LOW_STOCK_UNDER ? 'Only ' + item.inventory_quantity + ' left' : '';
+    return item.inventory_quantity > 0 && item.inventory_quantity <= LOW_STOCK_FROM ? 'Only ' + item.inventory_quantity + ' left' : '';
   }
 
   // Normal stock needs no label: the photo badge only appears when it changes the decision.
@@ -368,9 +369,6 @@
   function liveStatusText(item) {
     if (state.source !== 'supabase') return '';
     var parts = [];
-    if (item.inventory_quantity > 0 && item.inventory_quantity <= 4 && item.inventory_status !== 'out_of_stock') {
-      parts.push('Only ' + item.inventory_quantity + ' left');
-    }
     var sales = state.sales && state.sales[item.id];
     if (sales && sales.total_sold > 0) parts.push(sales.total_sold + ' sold');
     if (sales && sales.sold_this_week > 0) parts.push(sales.sold_this_week + ' this week');
@@ -767,6 +765,10 @@
     renderPage: renderPage,
     refresh: refreshCatalog,
     updateLiveStatus: updateLiveStatus,
+    getLowStockText: function (id) {
+      var item = state.listings.find(function (listing) { return listing.id === id; });
+      return item ? lowStockText(item) : '';
+    },
     isFresh: function () { return state.source === 'supabase'; }
   };
 

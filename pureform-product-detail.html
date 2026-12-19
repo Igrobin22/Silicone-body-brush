@@ -31,7 +31,7 @@
   <script src="assets/pureform-mobile-menu.js?v=bubble-1" defer blocking="render"></script>
   <link rel="stylesheet" href="assets/pureform-product.css?v=nunito-2">
   <script type="application/ld+json" id="productJsonLd"></script>
-  <link rel="stylesheet" href="assets/pureform-retail.css?v=clean-cards-1">
+  <link rel="stylesheet" href="assets/pureform-retail.css?v=live-counts-1">
   <link rel="stylesheet" href="assets/rinseform-brand.css?v=bubble-1">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=coastal-2">
   <meta name="theme-color" content="#202522">
@@ -84,6 +84,7 @@
         <h1 id="productName">Grey 4-Piece Silicone Brush Set</h1>
         <div class="pdp-item-meta"><span id="productItem">4-piece set &middot; Grey</span><a href="reviews.html">Read customer reviews</a><span class="pdp-status" role="status">In stock</span></div>
         <p class="pf-live-product-status" id="productSalesStatus" hidden></p>
+        <p class="rf-visitors" data-rf-visitors hidden></p>
       </div>
       <div class="pdp-buy">
         <div class="pdp-pricing">
@@ -227,7 +228,8 @@
   <script src="assets/pureform-site-images.js?v=about-2"></script>
   <script src="assets/pureform-image-url.js?v=first-paint-2"></script>
   <script src="assets/pureform-image-overrides.js?v=first-paint-1" defer></script>
-  <script src="assets/pureform-public-catalog.js?v=clean-cards-1"></script>
+  <script src="assets/pureform-public-catalog.js?v=live-counts-1"></script>
+  <script src="assets/rinseform-visitors.js?v=1" defer></script>
   <script src="assets/pureform-cart.js?v=website-editor-1"></script>
   <script src="assets/pureform-combo.js" defer></script>
   <script src="assets/pureform-store-flow.js?v=smooth-1"></script>
@@ -502,6 +504,10 @@
         return product && product.visible !== false && product.inventory_status !== 'out_of_stock' && (product.inventory_quantity === undefined || Number(product.inventory_quantity) > 0);
       }
 
+      function getStockText(id) {
+        return (publicCatalog && publicCatalog.getLowStockText && publicCatalog.getLowStockText(id)) || 'In stock';
+      }
+
       function getAvailabilityText(product) {
         if (!isProductAvailable(product)) {
           return 'Out of stock \u00b7 Contact support for restock timing';
@@ -718,7 +724,7 @@
         productName.textContent = product.name;
         document.getElementById('productSalesStatus').setAttribute('data-pf-live-status', activeProductId);
         var status = document.querySelector('.pdp-status');
-        status.textContent = isProductAvailable(product) ? 'In stock' : 'Out of stock';
+        status.textContent = isProductAvailable(product) ? getStockText(activeProductId) : 'Out of stock';
         status.classList.toggle('is-unavailable', !isProductAvailable(product));
         document.getElementById('productBreadcrumb').textContent = product.color + ' set';
         document.getElementById('productItem').textContent = '4-piece set \u00b7 ' + product.color;
@@ -825,7 +831,7 @@
         updatePricing(products[activeProductId]);
         availabilityLine.textContent = getAvailabilityText(products[activeProductId]);
         var status = document.querySelector('.pdp-status');
-        status.textContent = isProductAvailable(products[activeProductId]) ? 'In stock' : 'Out of stock';
+        status.textContent = isProductAvailable(products[activeProductId]) ? getStockText(activeProductId) : 'Out of stock';
         status.classList.toggle('is-unavailable', !isProductAvailable(products[activeProductId]));
         setQuantity(selectedQuantity);
         updateStructuredData(activeProductId, products[activeProductId]);

@@ -41,7 +41,7 @@ function fixture() {
     renderFitList() {}, renderToolPhotos() {}, renderRelatedProducts() {}, renderSetLinks() {},
     setQuantity() {}, updateStructuredData() {},
   });
-  new vm.Script(['getProductImages', 'updatePricing', 'renderProduct'].map(productFunction).join('\n')).runInContext(context);
+  new vm.Script(['getProductImages', 'updatePricing', 'getStockText', 'renderProduct'].map(productFunction).join('\n')).runInContext(context);
   return { context, product, element, gallery, render: () => context.renderProduct('pink') };
 }
 

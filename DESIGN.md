@@ -155,7 +155,7 @@ Desktop product grids use three columns for the three listings. Mobile product g
 
 On phones through 600px, product cards sit two per row across the full content width with a 12px column gap. Let longer names wrap naturally without clipping, keep at least a 44px touch target, and retain the square, contained product photos.
 
-Product cards (home and Shop) show only four things: the square photo, the name, the price ("AED 80", no decimals on round prices) and one Add to cart button. Nothing else in normal stock. A photo badge appears only when it changes the decision: "Only X left" when live stock is under 5, "Sold out", or a red -X% with the struck-through old price while an admin discount is active. Add stars with a review count only once real per-product reviews exist; never invent ratings. Feature lists, delivery terms and sold counts belong on the product page, not on cards. The owner asked for this on 19 December 2026 after comparing Allbirds, Glossier, Tangle Teezer, Brooklinen and Gymshark.
+Product cards (home and Shop) show only four things: the square photo, the name, the price ("AED 80", no decimals on round prices) and one Add to cart button. Nothing else in normal stock. A photo badge appears only when it changes the decision: "Only X left" when live stock is 15 or fewer (always the real admin quantity, never a timed or invented countdown), "Sold out", or a red -X% with the struck-through old price while an admin discount is active. Add stars with a review count only once real per-product reviews exist; never invent ratings. Feature lists, delivery terms and sold counts belong on the product page, not on cards. The owner asked for this on 19 December 2026 after comparing Allbirds, Glossier, Tangle Teezer, Brooklinen and Gymshark.
 
 Product pages follow a retail product-detail structure: breadcrumbs, an inspectable gallery on the left and a compact purchase area on the right. Keep the product title, link to customer reviews, catalog-backed selling price, color links, delivery, quantity and Add to cart together. Wrap the section links on mobile. Use flat dividers rather than nested purchase cards. The gallery has photo thumbnails and a native modal for enlargement, with contained images and horizontal swipe at every width. Below the purchase area, use a restrained service strip and anchor links to product details, specifications, delivery/payment and existing photo reviews; related colors follow those sections. Details use native disclosures and a compact key/value specification list. Mobile stacks the gallery before the purchase information, with 16px quantity text and touch-sized controls. A mobile purchase bar appears after the main buying action scrolls out of view and uses the same cart behavior and stock checks. Preserve RinseForm's fonts, palette and actual policies rather than borrowing another retailer's brand or promises.
 
@@ -370,6 +370,10 @@ The standard card size is a third of the 960px content column (304px photos,
 equal columns on phones (about 161px at 375px wide). Use 16px names and prices,
 14px on phones. The third color wraps onto a second row on phones, with no
 sideways card scrolling. Cart suggestions show only photo, name and price.
+A small green dot with "6 people on the website now" sits above the Home and
+Shop cards and under the product title. It is the real live count
+(`assets/rinseform-visitors.js`) and stays hidden below three people. Never
+replace it with an estimated or random number.
 Keep the next card partially visible in the cart recommendations.
 
 Use the visible product title to name linked cards. An image inside the same

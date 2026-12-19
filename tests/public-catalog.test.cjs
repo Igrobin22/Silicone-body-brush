@@ -194,12 +194,12 @@ test('public stock only calls out genuine low inventory and omits zero sales', a
   const slug = 'pureform-4pc-set-grey';
   const row = { slug, price: 50, visible: true };
   live.setSales([{ slug, total_sold: 0, sold_this_week: 0 }]);
-  live.setRows([{ ...row, inventory_quantity: 4 }]);
-  await live.catalog.refresh();
-  live.catalog.updateLiveStatus();
-  assert.equal(live.status.textContent, 'Only 4 left');
-  live.setRows([{ ...row, inventory_quantity: 5 }]);
-  await live.catalog.refresh();
+  for (const [quantity, text] of [[15, 'Only 15 left'], [4, 'Only 4 left'], [16, ''], [0, '']]) {
+    live.setRows([{ ...row, inventory_quantity: quantity }]);
+    await live.catalog.refresh();
+    live.catalog.updateLiveStatus();
+    assert.equal(live.catalog.getLowStockText(slug), text);
+  }
   assert.equal(live.status.hidden, true);
   live.setSales([{ slug, total_sold: 8, sold_this_week: 0 }]);
   await live.catalog.refresh();

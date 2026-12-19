@@ -112,6 +112,11 @@
 .pf-listing-badge { left: 12px; background: #fff; color: #202522; box-shadow: 0 0 0 1px #dbe3e7; }
 .pf-listing-badge[hidden] { display: none; }
 .pf-listing-discount { right: 12px; background: #b42318; color: #fff; }
+/* Real visitor count: filled by rinseform-visitors.js, hidden for small counts. */
+.rf-visitors { display: flex; align-items: center; gap: 8px; max-width: 960px; margin: 0 auto 16px; color: #202522; font: 600 13px/1.5 var(--sans); }
+.rf-visitors[hidden] { display: none; }
+.rf-visitors::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px rgba(31, 157, 85, .16); margin-inline: 4px 2px; }
+.pdp-copy .rf-visitors { margin: 12px 0 0; }
 .pf-listing-info { display: grid; align-content: start; gap: 4px; flex: 1; }
 .pf-listing-name { margin: 0; color: #202522; font: 600 16px/1.4 var(--sans); }
 .pf-listing-link { color: inherit; text-decoration: none; }
