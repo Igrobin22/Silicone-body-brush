@@ -86,7 +86,7 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.primary}"
     rounded: "{rounded.md}"
-    padding: 24px
+    padding: 0px
   section-copy:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.secondary}"
@@ -143,7 +143,7 @@ Continue the studio backdrop below the hero through the service links and the th
 
 Public storefront copy omits return and refund terms at the owner's request. Remove those references from product buying areas, FAQs, policy sections, footer links, support topics and metadata. Use general order support and product-care links instead; do not replace removed wording with an all-sales-final or no-returns claim. Keep internal gateway payment and refund accounting intact. Show the current selling price on cards and product pages. Leave crossed-out prices, percentage badges and sale announcements off the storefront until the former prices and applicable promotion licence are confirmed. Keep admin pricing, expiry and checkout calculation authoritative. The header highlights free UAE delivery with two or more sets. Keep payment methods in checkout and the payment FAQ; omit repeated payment restrictions and security slogans from shopping areas and the shared footer. Keep the existing header dimensions, typography, mobile visibility and quiet motion unchanged.
 
-The lifestyle row uses three reference-based AI-styled scenes: the Grey set beside a basin, the Grey body brush being rinsed and the Pink set on a shower shelf. Keep it separate from customer reviews and admin-managed catalog photography; do not imply a verified purchase or use these images as product evidence. A brief caption reads “Digitally styled scenes for inspiration.” Omit the hero studio disclaimer; describe the four included tools and selected color in product information rather than repeated exclusion warnings. Use complete square photos without cropping, three columns on desktop and a native keyboard-scrollable strip on mobile with a hint of the next photo. Caption links open the matching color. Deliver local 600px and 1200px WebP sources with explicit dimensions, lazy loading and asynchronous decoding; do not change the original hero or load new image libraries.
+The lifestyle row uses three reference-based AI-styled scenes: the Grey set beside a basin, the Grey body brush being rinsed and the Pink set on a shower shelf. Keep it separate from customer reviews and admin-managed catalog photography; do not imply a verified purchase or use these images as product evidence. Do not print "digitally styled", "AI" or similar notes on storefront pages (owner decision, 19 December 2026); never claim these are customer photos. Omit the hero studio disclaimer; describe the four included tools and selected color in product information rather than repeated exclusion warnings. Use complete square photos without cropping, three columns on desktop and a native keyboard-scrollable strip on mobile with a hint of the next photo. Caption links open the matching color. Deliver local 600px and 1200px WebP sources with explicit dimensions, lazy loading and asynchronous decoding; do not change the original hero or load new image libraries.
 
 The rest of the storefront uses a consistent retail structure, inspired by the reference retailer's information hierarchy rather than its branding. Preserve the homepage hero markup and appearance. Use a shared 1360px outer width with 40px desktop and 20px mobile gutters, compact breadcrumbs, literal page titles and white, divided content areas. Collection cards keep contained square photos, catalog prices and functional filters. Cart and checkout show visible titles, a Cart / Delivery / Card payment progress indicator, and readable summaries without nested cards. FAQ groups use native disclosures with topic links; policies use a table of contents and flat reading sections. Support offers email, optional Telegram contact on the support page, practical help links and the existing email-draft form. The shared footer prioritizes the business email and onsite customer-care links without a direct Telegram link. Do not show fixed bundle prices in support forms. Use the shared four-column footer outside checkout, with two columns on mobile. At checkout, show the wordmark and a cart link in the header and keep only support, delivery, privacy and terms links in the footer. Do not introduce memberships, extra product categories, invented guarantees or unconfigured offers.
 
@@ -153,9 +153,9 @@ Desktop navigation follows the supplied tabs reference: one 6px-radius transluce
 
 Desktop product grids use three columns for the three listings. Mobile product grids use two columns, with readable names, prices, stock/offer labels, and square inspectable imagery. Color, in-stock and price-sort controls must update the displayed catalog and product count.
 
-On phones through 600px, product cards follow their content height. Do not reserve empty title lines or stretch the information area to fill the card. Keep a 6px name-to-price gap and an 8px gap before the action, with at least a 44px touch target. Let longer names wrap naturally without clipping, and retain the square, contained product photos.
+On phones through 600px, product cards sit two per row across the full content width with a 12px column gap. Let longer names wrap naturally without clipping, keep at least a 44px touch target, and retain the square, contained product photos.
 
-Product cards (home and Shop) show only real store data, in this order: name; a "New arrival" label (replace with stars and a review count once per-product reviews exist; never invent ratings); the feature line "4 pieces · Silicone · Back, body, face & scalp"; the price as small AED, large whole number and small decimals; the struck-through regular price and a red -X% image badge only while an admin discount is active; "Free UAE delivery on 2+ sets · 2–3 working days"; and a red "Only X left" line when live stock is under 5. Sold counts stay hidden while they are zero.
+Product cards (home and Shop) show only four things: the square photo, the name, the price ("AED 80", no decimals on round prices) and one Add to cart button. Nothing else in normal stock. A photo badge appears only when it changes the decision: "Only X left" when live stock is under 5, "Sold out", or a red -X% with the struck-through old price while an admin discount is active. Add stars with a review count only once real per-product reviews exist; never invent ratings. Feature lists, delivery terms and sold counts belong on the product page, not on cards. The owner asked for this on 19 December 2026 after comparing Allbirds, Glossier, Tangle Teezer, Brooklinen and Gymshark.
 
 Product pages follow a retail product-detail structure: breadcrumbs, an inspectable gallery on the left and a compact purchase area on the right. Keep the product title, link to customer reviews, catalog-backed selling price, color links, delivery, quantity and Add to cart together. Wrap the section links on mobile. Use flat dividers rather than nested purchase cards. The gallery has photo thumbnails and a native modal for enlargement, with contained images and horizontal swipe at every width. Below the purchase area, use a restrained service strip and anchor links to product details, specifications, delivery/payment and existing photo reviews; related colors follow those sections. Details use native disclosures and a compact key/value specification list. Mobile stacks the gallery before the purchase information, with 16px quantity text and touch-sized controls. A mobile purchase bar appears after the main buying action scrolls out of view and uses the same cart behavior and stock checks. Preserve RinseForm's fonts, palette and actual policies rather than borrowing another retailer's brand or promises.
 
@@ -204,7 +204,7 @@ never its yellow, packaging, humour, lettering or claims.
   three care points with the `#features` anchor.
 - Bands run edge to edge, with copy aligned to the shared gutters. Below 821px
   the photo stacks above the copy. Limit the homepage to these two bands.
-- Both photos are AI-styled scenes: keep the "Digitally styled scene." note and
+- Both photos are styled scenes: no on-page note, and
   keep them out of reviews. Admin > Image editor can replace them through the
   `campaign-set` and `campaign-care` slots.
 - The four tool photos fill matching rounded square tiles and show the whole
@@ -358,23 +358,18 @@ Navigation is fixed, white or glass-white, and restrained. The RinseForm wordmar
 
 Product cards should emphasize image, product name, shade/material details, and a clear CTA. Keep them more editorial than marketplace-like: fewer badges, cleaner spacing, and no loud sale treatments.
 
-Homepage and Shop cards adapt [ShadcnStore's Product Listing Card](https://dev.21st.dev/@shadcnstore/components/product-card-1)
-using the existing storefront stack. Use a white, thin-bordered card with 12px
-corners, an inset square contained photo with 8px corners, a quiet stock badge,
-a compact product title and AED price, and an always-visible outlined Add to
-cart button. Image and title clicks open the product; the independent button
-adds one set with the existing stock checks and opens the cart. Keep card sizes
-stable, with subtle sage button hover and no hidden panel or image zoom. Use a
-single title link stretched over each article and keep the button above it.
-Without JavaScript, a visible View set link opens the product instead. Prices,
-photos and availability remain catalog-backed. Honor reduced motion.
-Keep the Home and Shop section headings within the existing 960px content
-column, but cap their centered product grids at 696px, with 18px gaps and
-220px-wide desktop cards. Use 12px card padding, 15px titles and 16px prices.
-On mobile, use a centered two-column grid capped at 300px including 4px edge
-padding and a 12px column gap. Keep cards at most 140px wide, with 8px padding
-and gaps inside each card. Wrap the third color onto a second row, with no
-sideways card scrolling. Retain 44px shopping buttons and full, contained photos.
+Homepage and Shop cards have no outer box: a square photo tile with 12px corners
+and a thin #E4EAED edge, then the name, price and an always-visible outlined Add
+to cart button. Image and title clicks open the product; the independent button
+adds one set with the existing stock checks and opens the cart. Use a single
+title link stretched over each article and keep the button above it. Without
+JavaScript, a visible View set link opens the product instead. Prices, photos
+and availability remain catalog-backed. Honor reduced motion.
+The standard card size is a third of the 960px content column (304px photos,
+24px gaps) on desktop, three equal columns with 16px gaps on tablets, and two
+equal columns on phones (about 161px at 375px wide). Use 16px names and prices,
+14px on phones. The third color wraps onto a second row on phones, with no
+sideways card scrolling. Cart suggestions show only photo, name and price.
 Keep the next card partially visible in the cart recommendations.
 
 Use the visible product title to name linked cards. An image inside the same
@@ -541,8 +536,8 @@ the earlier droplet and traced lettering below.
   Grey, Black and Pink product links their own title and `{color}-set.jpg`.
 - About page (`assets/pureform-about.css`): photo-led layout of split hero, four
   tool cards, dark "Why it exists" band, material close-ups and three color links.
-  Photos are Cloudinary renders, each an Image editor position (`about-*`). Keep
-  the "Digitally styled scenes" notes, and only the hot pink render for Pink,
+  Photos are Cloudinary renders, each an Image editor position (`about-*`). Use no
+  "digitally styled" notes, and only the hot pink render for Pink,
   except the three-color hero photo (`about-product`), which the owner chose.
   Do not use photos of women on any page (owner decision, 18 December 2026).
 - The Blush Studio palette (plum, rose, petal) was tried on 16 December 2026 and

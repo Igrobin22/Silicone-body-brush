@@ -114,6 +114,7 @@
             <label class="workspace-select"><span>Payment</span><select id="orderPaymentFilter"><option value="all">All payments</option><option value="paid">Paid</option><option value="unpaid">Awaiting payment</option><option value="refund">Refund activity</option><option value="failed">Failed</option></select></label>
             <label class="workspace-select"><span>Source</span><select id="orderSourceFilter"><option value="all">All orders</option><option value="customer">Customer orders</option><option value="sandbox">Sandbox tests</option></select></label>
             <button type="button" class="workspace-clear" data-clear-filters="orders" title="Clear order filters" aria-label="Clear order filters">&#215;</button>
+            <button type="button" id="downloadOrdersButton" class="btn btn-secondary">Download order sheet</button>
             <p id="orderResults" class="workspace-results" role="status"></p>
           </div>
 
@@ -152,6 +153,7 @@
                   <p class="empty-state">Choose an order to view customer, delivery, and line item details.</p>
                 </div>
                 <div id="orderItemsList" class="order-items-list"></div>
+                <button type="button" id="copyShippingButton" class="btn btn-secondary full-width" disabled>Copy details for Shiplifier</button>
                 <div class="order-state-fields">
                   <label>
                     <span>Order status</span>
@@ -472,11 +474,12 @@
   </dialog>
 
   <script src="../assets/pureform-supabase-config.js" defer></script>
-  <script src="../assets/pureform-photo-archive.js?v=coastal-2" defer></script>
+  <script src="../assets/pureform-photo-archive.js?v=coastal-3" defer></script>
   <script src="../assets/pureform-site-images.js?v=about-2" defer></script>
   <script src="../assets/rinseform-design-model.js?v=nunito-2" defer></script>
   <script src="../assets/rinseform-design-store.js?v=1" defer></script>
   <script src="../assets/rinseform-admin-editor.js?v=coastal-blue-1" defer></script>
-  <script src="../assets/pureform-admin.js?v=all-images-1" defer></script>
+  <script src="../assets/rinseform-order-sheet.js?v=1" defer></script>
+  <script src="../assets/pureform-admin.js?v=order-sheet-1" defer></script>
 </body>
 </html>

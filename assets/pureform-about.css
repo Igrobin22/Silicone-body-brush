@@ -12,7 +12,6 @@
 .about-page .about-tools .about-photo, .about-page .about-colors .about-photo { aspect-ratio: 4 / 5; }
 .about-page .about-section h3 { margin: 18px 0 6px; color: #202522; font: 800 18px/1.35 var(--heading); }
 .about-page .about-section li p, .about-page .about-standard p:not(.eyebrow) { margin: 0; color: #50504b; font: 400 14px/1.75 var(--sans); }
-.about-page .about-note { margin: 24px 0 0; color: #666660; font: 400 12px/1.5 var(--sans); }
 
 .about-page .about-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #1d1e1f; color: #fff; }
 .about-page .about-band .about-photo { aspect-ratio: 6 / 5; object-position: 50% 45%; border-radius: 0; }

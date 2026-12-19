@@ -12,7 +12,7 @@ const section = html.slice(html.indexOf('<section class="home-section home-lifes
 test('lifestyle scenes are a distinct homepage section, not hero or customer review replacements', () => {
   assert.match(section, /id="daily-ritual" aria-labelledby="lifestyleTitle"/);
   assert.equal((section.match(/<figure class="home-lifestyle-shot">/g) || []).length, 3);
-  assert.match(section, /Digitally styled scenes for inspiration\./);
+  for (const page of [html, read('about.html')]) assert.doesNotMatch(page, /digitally|AI[- ](styled|generated)|computer[- ]generated/i);
   assert.doesNotMatch(section, /blockquote|rating|Verified|sold this week/);
   assert.doesNotMatch(html.slice(html.indexOf('id="hero"'), html.indexOf('class="home-promises"')), /assets\/lifestyle\//);
   assert.doesNotMatch(html.slice(html.indexOf('<section class="home-section home-reviews"')), /assets\/lifestyle\//);
@@ -66,13 +66,12 @@ test('image provenance and final prompts are documented without modifying catalo
   assert.doesNotMatch(read('assets/pureform-public-catalog.js'), /assets\/lifestyle\//);
 });
 
-test('campaign bands disclose styled photos, stay replaceable in admin and keep the care anchor', () => {
+test('campaign bands stay replaceable in admin and keep the care anchor', () => {
   const bands = [...html.matchAll(/<section class="home-campaign[\s\S]*?<\/section>/g)].map(match => match[0]);
   const slots = read('assets/pureform-site-images.js');
   assert.equal(bands.length, 2);
   assert.match(bands[1], /id="features"/);
   for (const band of bands) {
-    assert.match(band, /Digitally styled scene\./);
     assert.match(band, /loading="lazy" decoding="async"/);
     assert.ok(slots.includes('"id": "' + band.match(/data-pf-image="([^"]+)"/)[1] + '"'));
     for (const [file] of band.matchAll(/assets\/lifestyle\/[\w-]+\.webp/g)) assert.ok(statSync(path.join(root, file)).size < 190000, file);

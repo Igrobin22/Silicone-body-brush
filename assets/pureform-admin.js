@@ -207,6 +207,8 @@
       });
     });
 
+    bind(document.getElementById('downloadOrdersButton'), 'click', onDownloadOrders);
+    bind(document.getElementById('copyShippingButton'), 'click', onCopyShipping);
     bind(els.ordersTableBody, 'click', onOrdersTableClick);
     bind(els.ordersTableBody, 'change', onOrdersTableChange);
     bind(els.orderForm, 'submit', onOrderSubmit);
@@ -1288,6 +1290,30 @@
     return select;
   }
 
+  // Downloads exactly the orders shown by the current tabs, search and filters.
+  function onDownloadOrders() {
+    if (!state.profile || !window.RinseFormOrderSheet) return;
+    var orders = filteredOrders();
+    if (!orders.length) { setDashboardStatus('There are no orders in this view to download.', 'error'); return; }
+    try {
+      window.RinseFormOrderSheet.download(orders, state.shippingJobs);
+      setDashboardStatus(orders.length + (orders.length === 1 ? ' order' : ' orders') + ' saved to your Downloads folder. Keep this file private.', 'success');
+    } catch (error) {
+      setDashboardStatus('The order sheet could not be created: ' + getErrorMessage(error), 'error');
+    }
+  }
+
+  async function onCopyShipping() {
+    var order = findOrder(document.getElementById('orderId').value);
+    if (!state.profile || !order || !window.RinseFormOrderSheet) return;
+    try {
+      await window.navigator.clipboard.writeText(window.RinseFormOrderSheet.shippingText(order));
+      setDashboardStatus(orderNumber(order) + ' details copied. Paste them where you need them.' + (order.payment_status === 'paid' ? '' : ' This order is not paid yet.'), order.payment_status === 'paid' ? 'success' : 'error');
+    } catch (error) {
+      setDashboardStatus('Your browser blocked copying. Select the details on screen instead.', 'error');
+    }
+  }
+
   async function onOrdersTableClick(event) {
     var button = event.target.closest('button[data-action]');
     if (!button) {
@@ -1380,6 +1406,8 @@
   function fillOrderForm(order, preserveShippingEntries) {
     renderShippingForm(order, preserveShippingEntries);
     document.getElementById('orderPaymentStatus').disabled = true;
+    var copyButton = document.getElementById('copyShippingButton');
+    if (copyButton) copyButton.disabled = !order;
     var controls = [
       document.getElementById('orderStatus'),
       document.getElementById('orderFulfillmentStatus'),

@@ -225,7 +225,7 @@ window.PUREFORM_PHOTO_ARCHIVE = [
     ]
   },
   {
-    name: 'Bathroom scenes (digitally styled)',
+    name: 'Bathroom scenes',
     photos: [
       'https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1600/lifestyle_Shower_Niche_Pink_Hot',
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416606/lifestyle_Bath_Ledge_Grey_v2.png',
@@ -249,7 +249,7 @@ window.PUREFORM_PHOTO_ARCHIVE = [
     ]
   },
   {
-    name: 'In use, woman (digitally styled)',
+    name: 'In use, woman',
     photos: [
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416667/in_use_Back_Brush_Black_v1.png',
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416670/in_use_Body_Pad_Pink_v1.png',
@@ -258,7 +258,7 @@ window.PUREFORM_PHOTO_ARCHIVE = [
     ]
   },
   {
-    name: 'In use, man (digitally styled)',
+    name: 'In use, man',
     photos: [
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416679/in_use_Man_Back_Brush_Black_v1.png',
       'https://res.cloudinary.com/dqjilscgl/image/upload/v1797416684/in_use_Man_Body_Pad_Pink_v1.png',

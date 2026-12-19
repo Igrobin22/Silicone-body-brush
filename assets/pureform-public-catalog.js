@@ -342,28 +342,11 @@
     parent.appendChild(price);
   }
 
-  // Card facts shared by every set: real specifications and the store's delivery rule
-  // (AED 10 for one set, free for two or more; 2-3 working days within the UAE).
-  var CARD_FEATURES = '4 pieces \u00b7 Silicone \u00b7 Back, body, face & scalp';
-  var CARD_DELIVERY_LEAD = 'Free UAE delivery';
-  var CARD_DELIVERY_REST = ' on 2+ sets \u00b7 2\u20133 working days';
   var LOW_STOCK_UNDER = 5;
 
-  // Amazon-style price: small currency, large whole number, small decimals.
-  // Screen readers hear the plain price once.
-  function appendCardPrice(parent, amount, className) {
-    var text = formatAED(amount);
-    var parts = toNumber(amount, 0).toFixed(2).split('.');
-    var price = createElement('span', className || 'pf-card-price');
-    var spoken = createElement('span', 'sr-only', text);
-    var visual = createElement('span', 'pf-card-price-visual');
-    visual.setAttribute('aria-hidden', 'true');
-    visual.appendChild(createElement('span', 'pf-card-price-currency', 'AED'));
-    visual.appendChild(createElement('span', 'pf-card-price-whole', parts[0]));
-    visual.appendChild(createElement('span', 'pf-card-price-fraction', '.' + parts[1]));
-    price.appendChild(spoken);
-    price.appendChild(visual);
-    parent.appendChild(price);
+  // Cards show round prices without decimals ("AED 80"); other amounts keep them.
+  function cardPriceText(amount) {
+    return formatAED(amount).replace(/\.00$/, '');
   }
 
   function cardDiscountPercent(item) {
@@ -376,15 +359,16 @@
     return item.inventory_quantity > 0 && item.inventory_quantity < LOW_STOCK_UNDER ? 'Only ' + item.inventory_quantity + ' left' : '';
   }
 
-  function inventoryBadgeText(item) {
-    if (item.inventory_quantity <= 0 || item.inventory_status === 'out_of_stock') return 'Out of stock';
-    return 'In stock';
+  // Normal stock needs no label: the photo badge only appears when it changes the decision.
+  function stockBadgeText(item) {
+    if (item.inventory_quantity <= 0 || item.inventory_status === 'out_of_stock') return 'Sold out';
+    return lowStockText(item);
   }
 
-  function liveStatusText(item, withoutStock) {
+  function liveStatusText(item) {
     if (state.source !== 'supabase') return '';
     var parts = [];
-    if (!withoutStock && item.inventory_quantity > 0 && item.inventory_quantity <= 4 && item.inventory_status !== 'out_of_stock') {
+    if (item.inventory_quantity > 0 && item.inventory_quantity <= 4 && item.inventory_status !== 'out_of_stock') {
       parts.push('Only ' + item.inventory_quantity + ' left');
     }
     var sales = state.sales && state.sales[item.id];
@@ -393,30 +377,20 @@
     return parts.join(' / ');
   }
 
-  function appendLiveStatus(parent, item, withoutStock) {
-    var status = createElement('p', 'pf-live-product-status', liveStatusText(item, withoutStock));
-    status.setAttribute('data-pf-live-status', item.id);
-    if (withoutStock) status.setAttribute('data-pf-live-without-stock', 'true');
-    status.hidden = !status.textContent;
-    parent.appendChild(status);
-  }
-
   function updateLiveStatus() {
     document.querySelectorAll('[data-pf-live-status]').forEach(function (node) {
       var item = state.listings.find(function (listing) { return listing.id === node.getAttribute('data-pf-live-status'); });
-      node.textContent = item ? liveStatusText(item, node.getAttribute('data-pf-live-without-stock') === 'true') : '';
-      node.hidden = !node.textContent;
-    });
-    document.querySelectorAll('[data-pf-stock-warning]').forEach(function (node) {
-      var item = state.listings.find(function (listing) { return listing.id === node.getAttribute('data-pf-stock-warning'); });
-      node.textContent = item ? lowStockText(item) : '';
+      node.textContent = item ? liveStatusText(item) : '';
       node.hidden = !node.textContent;
     });
     document.querySelectorAll('[data-pf-product]').forEach(function (node) {
       var item = state.listings.find(function (listing) { return listing.id === node.getAttribute('data-pf-product'); });
       var badge = node.querySelector('.pf-listing-badge');
       var button = node.querySelector('.pf-listing-add');
-      if (item && badge) badge.textContent = inventoryBadgeText(item);
+      if (item && badge) {
+        badge.textContent = stockBadgeText(item);
+        badge.hidden = !badge.textContent;
+      }
       if (item && button) {
         button.disabled = item.inventory_quantity <= 0 || item.inventory_status === 'out_of_stock';
         button.textContent = button.disabled ? 'Out of stock' : 'Add to cart';
@@ -433,7 +407,7 @@
     listings.forEach(function (item, index) {
       var card = createElement('article', 'pf-product-card ' + (home ? 'pcard reveal in-view visible is-visible' : 'collection-card is-visible'));
       var media = createElement('div', 'pf-listing-media');
-      var badge = createElement('span', 'pf-listing-badge', inventoryBadgeText(item));
+      var badge = createElement('span', 'pf-listing-badge', stockBadgeText(item));
       var img = document.createElement('img');
       var info = createElement('div', 'pf-listing-info');
       var title = createElement(home ? 'h3' : 'h2', 'pf-listing-name');
@@ -456,6 +430,7 @@
       if (home || index) img.loading = 'lazy';
 
       media.appendChild(img);
+      badge.hidden = !badge.textContent;
       media.appendChild(badge);
       var discountPercent = cardDiscountPercent(item);
       if (discountPercent > 0) {
@@ -465,28 +440,14 @@
       }
       title.appendChild(link);
       info.appendChild(title);
-      // No per-product reviews are stored yet, so every set shows the honest "New arrival" label.
-      var rating = createElement('p', 'pf-listing-rating');
-      rating.appendChild(createElement('span', 'pf-listing-new', 'New arrival'));
-      info.appendChild(rating);
-      info.appendChild(createElement('p', 'pf-listing-features', CARD_FEATURES));
-      appendCardPrice(price, item.price);
+      price.appendChild(createElement('span', 'pf-card-price', cardPriceText(item.price)));
       if (discountPercent > 0) {
         var was = createElement('s', 'pf-listing-was');
         was.appendChild(createElement('span', 'sr-only', 'Was '));
-        was.appendChild(document.createTextNode(formatAED(item.regularPrice)));
+        was.appendChild(document.createTextNode(cardPriceText(item.regularPrice)));
         price.appendChild(was);
       }
       info.appendChild(price);
-      var delivery = createElement('p', 'pf-listing-delivery');
-      delivery.appendChild(createElement('strong', '', CARD_DELIVERY_LEAD));
-      delivery.appendChild(document.createTextNode(CARD_DELIVERY_REST));
-      info.appendChild(delivery);
-      var stockWarning = createElement('p', 'pf-listing-stock-warning', lowStockText(item));
-      stockWarning.setAttribute('data-pf-stock-warning', item.id);
-      stockWarning.hidden = !stockWarning.textContent;
-      info.appendChild(stockWarning);
-      appendLiveStatus(info, item, true);
       button.type = 'button';
       button.disabled = item.inventory_quantity <= 0 || item.inventory_status === 'out_of_stock';
       if (button.disabled) button.textContent = 'Out of stock';
@@ -528,12 +489,8 @@
     recommendations.forEach(function (item) {
       var card = createElement('a', 'product-card cart-product-card product-card-' + item.color.toLowerCase() + ' is-visible');
       var img = document.createElement('img');
-      var colorRow = createElement('div', 'color-row');
-      var dot = createElement('span', 'color-dot color-dot-' + item.color.toLowerCase());
-      var set = createElement('span', '', item.tag);
       var title = createElement('h3', 'card-title', item.name);
-      var copy = createElement('p', 'card-text', item.description);
-      var price = createElement('p', 'card-text pf-catalog-card-price', item.priceText);
+      var price = createElement('p', 'card-text pf-catalog-card-price', cardPriceText(item.price));
 
       card.href = 'pureform-product-detail.html?product=' + encodeURIComponent(item.id);
       img.dataset.pfFallback = item.imageFallback;
@@ -541,15 +498,9 @@
       img.alt = item.name;
       img.loading = 'lazy';
       img.decoding = 'async';
-      dot.setAttribute('aria-hidden', 'true');
-      colorRow.appendChild(dot);
-      colorRow.appendChild(set);
       card.appendChild(img);
-      card.appendChild(colorRow);
       card.appendChild(title);
-      card.appendChild(copy);
       card.appendChild(price);
-      appendLiveStatus(card, item);
       root.appendChild(card);
     });
   }
