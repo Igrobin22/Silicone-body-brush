@@ -56,9 +56,9 @@ window.PUREFORM_SITE_IMAGES = [
     "src": "assets/lifestyle/grey-stone.webp"
   },
   {
-    "id": "campaign-care",
+    "id": "campaign-care-photo",
     "label": "Homepage campaign \u00b7 Rinse and care",
-    "src": "assets/lifestyle/grey-lather.webp"
+    "src": "https://res.cloudinary.com/dqjilscgl/image/upload/f_auto,q_auto,w_1400/hex_scrubber_black_underwater_square"
   },
   {
     "id": "lifestyle-vanity",

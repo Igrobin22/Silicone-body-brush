@@ -200,13 +200,14 @@ structure (one short message, one large product photo, one action per band),
 never its yellow, packaging, humour, lettering or claims.
 
 - The full-set band uses `--rf-action` with white text and the grey stone-shelf
-  photo. The care band uses `--rf-accent` and the rinsing photo, and holds the
+  photo. The care band uses `--rf-accent` and the black
+  face brush among water drops (`hex_scrubber_black_underwater_square`), and holds the
   three care points with the `#features` anchor.
 - Bands run edge to edge, with copy aligned to the shared gutters. Below 821px
   the photo stacks above the copy. Limit the homepage to these two bands.
 - Both photos are styled scenes: no on-page note, and
   keep them out of reviews. Admin > Image editor can replace them through the
-  `campaign-set` and `campaign-care` slots.
+  `campaign-set` and `campaign-care-photo` slots.
 - The four tool photos fill matching rounded square tiles and show the whole
   photo, so they do not use scroll depth.
 
