@@ -15,7 +15,21 @@
     "/products",
     "/products.html",
     "/cart",
-    "/cart.html"
+    "/cart.html",
+    "/tests/*",
+    "/supabase/*",
+    "/tools/*",
+    "/.vscode/*",
+    "/.gitignore",
+    "/AGENTS.md",
+    "/CLAUDE.md",
+    "/DESIGN.md",
+    "/design-qa.md",
+    "/install-website-autostart.bat",
+    "/remove-website-autostart.bat",
+    "/start-website.bat",
+    "/stop-website.bat",
+    "/start-website-hidden.vbs"
   ],
   "exclude": []
 }

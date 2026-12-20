@@ -589,3 +589,10 @@ four-part symbol.
 - Existing `pureform-*` filenames, product IDs, storage keys, routes, JS globals
   and integration names are compatibility identifiers, not visible branding.
   Preserve them so saved carts, account sessions and existing links keep working.
+
+## Missing pages and social links
+
+`404.html` uses the shared header and footer, one primary button to the sets and
+two text links. Its addresses start with `/` because it can appear at any path.
+The shared footer's "Get in touch" list links to Instagram and Facebook as text,
+without icons.

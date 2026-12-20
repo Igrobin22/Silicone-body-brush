@@ -46,6 +46,10 @@ function sharePreview(pageUrl) {
   };
 }
 
+// Project notes, tests and scripts are in the repository but are not website pages.
+// _routes.json sends these addresses here; everything else there is a real page.
+const PRIVATE_PATHS = /^\/(?:(?:tests|supabase|tools|functions|\.vscode)(?:\/|$)|\.gitignore$|_routes\.json$|[^/]+\.(?:md|bat|vbs)$)/i;
+
 let configPromise = null;
 
 // Reuse the public browser configuration so the project URL and anon key live in one place.
@@ -149,6 +153,11 @@ function rewrite(response, overrides, catalog, share) {
     });
 
   if (share) {
+    rewriter = rewriter.on('link[rel="canonical"]', {
+      element(element) {
+        element.setAttribute('href', new URL(share['og:url'], element.getAttribute('href')).href);
+      }
+    });
     rewriter = rewriter.on('meta[property^="og:"]', {
       element(element) {
         const value = share[element.getAttribute('property')];
@@ -203,9 +212,13 @@ function rewrite(response, overrides, catalog, share) {
 
 export async function onRequest(context) {
   const { request, env } = context;
+  const pageUrl = new URL(request.url);
+  if (PRIVATE_PATHS.test(pageUrl.pathname)) {
+    const missing = await env.ASSETS.fetch(new URL('/404', pageUrl.origin));
+    return new Response(missing.body, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } });
+  }
   if (request.method !== 'GET') return context.next();
 
-  const pageUrl = new URL(request.url);
   // Start the database reads while the static page is being fetched.
   const overridesPromise = loadOverrides(env, pageUrl).catch(() => null);
   const catalogPromise = loadCatalog(env, pageUrl).catch(() => null);
