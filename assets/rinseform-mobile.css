@@ -1,0 +1,146 @@
+/* Phone polish: shorter pages, no repeated blocks, no empty gaps.
+   Loaded last on the shop pages. Desktop layout is not changed here,
+   except the cart badge and the shared question markers. */
+
+/* Cart badge: sits on the bag, and disappears when the cart is empty. */
+.nav-cart-count:is(:not([data-count]), [data-count="0"]) { display: none; }
+.nav-cart .nav-cart-count {
+  top: 1px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--rf-action, #426b83);
+  color: #fff;
+  font-size: 11px;
+}
+
+/* Home questions use the same plus sign as the FAQ page. */
+.home-page .home-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-right: 0; list-style: none; }
+.home-faq summary::-webkit-details-marker { display: none; }
+.home-faq summary::after { content: '+'; flex: none; font-size: 20px; font-weight: 400; line-height: 1; }
+.home-faq details[open] > summary::after { content: '\2212'; }
+
+@media (max-width: 820px) {
+  .pf-mobile-menu-button {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .pf-mobile-menu-button span,
+  .pf-mobile-menu-button::before,
+  .pf-mobile-menu-button::after { width: 20px; height: 1.5px; }
+
+  /* A thin line under the header, not a grey shadow over the page. */
+  body > nav.site-header { border-bottom: 1px solid #e4eaed !important; box-shadow: none !important; }
+  .retail-page :is(.collection-listing, .collection-toolbar) { background: transparent; }
+
+  /* An empty cart needs no AED 0 summary or order steps. */
+  .retail-page .cart-layout:has(#cartEmptyState:not([hidden])) :is(.cart-summary, .retail-steps, .retail-heading p, #cartItemKicker) { display: none; }
+}
+
+@media (max-width: 760px) {
+  /* Footer: brand line, two link columns, then contact links side by side. */
+  .retail-footer { padding: 28px 0 16px; }
+  .retail-footer-grid { gap: 20px; }
+  .retail-footer-grid > div:is(:first-child, :last-child) { grid-column: 1 / -1; }
+  .retail-footer-grid > div:first-child p { max-width: none; margin-top: 4px; }
+  .retail-footer-grid > div:first-child p + p { display: none; }
+  .retail-footer-grid > div:last-child ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .retail-footer-grid > div:last-child li:first-child { grid-column: 1 / -1; }
+  .retail-footer h2 { margin-bottom: 4px; }
+  .retail-footer li a { min-height: 40px; }
+  .retail-footer-bottom { margin-top: 12px; padding-top: 14px; }
+  .retail-footer-bottom span + span { display: none; }
+
+  /* Home */
+  .home-promises { display: block; }
+  .home-promises a { justify-content: center; min-height: 48px; border: 0; font-size: 13px; }
+  .home-promises a + a { display: none; }
+  .home-campaign:not(.home-campaign-care) { display: none; }
+  .home-campaign-care .home-campaign-photo { aspect-ratio: 5 / 4; }
+  .home-campaign-care .home-campaign-copy { padding-block: 28px 32px; }
+  .home-section { padding-block: 32px; }
+  .home-section-head { margin-bottom: 20px; }
+  .home-lifestyle .home-section-head { margin-bottom: 0; }
+  .home-lifestyle .home-section-head .home-text-link { display: none; }
+  .home-page .home-lifestyle { padding-bottom: 12px; }
+  .home-lifestyle-grid { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .home-lifestyle-grid::-webkit-scrollbar { display: none; }
+  .home-review-photo { width: 100%; height: 150px; object-fit: cover; }
+
+  /* About */
+  .about-page .about-hero { padding-bottom: 12px; }
+  .about-page .about-section { padding-block: 32px; }
+  .about-page .about-band .about-photo { aspect-ratio: 5 / 4; }
+  .about-page .about-band-copy { padding-block: 28px; }
+  .about-page .about-band ul { margin-top: 20px; }
+  .about-page .about-standard { display: none; }
+  .about-page .about-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .about-page .about-colors li:nth-child(3) { grid-column: 1 / -1; }
+  .about-page .about-colors li:nth-child(3) .about-photo { aspect-ratio: 3 / 2; object-position: 50% 55%; }
+  .about-page .about-colors span { margin-top: 2px; font-size: 16px; }
+
+  /* Reviews: photo beside the words. */
+  .retail-page .reviews-grid { gap: 12px; }
+  .retail-page .review-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-content: start; gap: 0 14px; padding: 12px; }
+  .retail-page .review-card > * { grid-column: 2; }
+  .retail-page .review-card .review-card-photo { grid-column: 1; grid-row: 1 / span 9; width: 100%; height: 139px; margin: 0; }
+  .retail-page .review-card .review-card-photo img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .retail-page .review-card .review-card-rating { margin: 0 0 4px; }
+  .retail-page .review-card .review-card-rating small { display: none; }
+  .retail-page .review-card .card-title { margin: 0 0 4px; font-size: 15px; }
+  .retail-page .review-card p { margin: 0; line-height: 1.65; }
+  .retail-page .review-card .review-location { margin-bottom: 6px; font-size: 12px; }
+  .retail-page .review-card .review-date { margin-top: 6px; }
+
+  /* Policies: one set of jump links is enough. */
+  .combined-faq-links { display: none; }
+  .retail-page .policy-card p + p { margin-top: 12px; }
+  .retail-page main nav.retail-side-nav { gap: 0 16px; padding-bottom: 8px; }
+  .retail-side-nav a { min-height: 40px; }
+
+  /* Cart */
+  .retail-page .cart-content > .cart-items-card { margin-top: 4px; }
+  .retail-page.has-cart-sticky .cart-summary-actions { display: none; }
+  .retail-page .cart-delivery-offer { margin-top: 0; border-top: 0; }
+  /* The fixed checkout bar needs room, inside the footer instead of below it. */
+  body.retail-page.has-cart-sticky { padding-bottom: 0; }
+  body.has-cart-sticky .retail-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .retail-page .cart-recommendations { padding-top: 4px; }
+
+  /* Product page */
+  .pdp-gallery-frame img { width: 100%; height: 100%; }
+  .pdp-quantity-note, .pdp-benefits, .pdp-section-nav { display: none; }
+  .pdp-container > .pf-combo-card { margin-top: 0; margin-bottom: 12px; }
+  .pdp-information summary h2 { font-size: 18px; }
+  .pdp-tool-grid img { height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+  .pdp-followup-section .pdp-section-kicker { display: none; }
+  .pdp-related-badge, .pdp-related-meta { display: none; }
+  .pdp-related-media img { width: 100%; height: 100%; }
+}
+
+@media (max-width: 600px) {
+  /* Two cards in a row, and the third fills its own row: photo left, details right. */
+  .home-page .pgrid > .pf-product-card:last-child:nth-child(odd),
+  .retail-page .collection-grid > .pf-product-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto 1fr;
+    gap: 0 14px;
+  }
+  .pf-product-card:last-child:nth-child(odd) > .pf-listing-media { grid-column: 1; grid-row: 1 / -1; }
+  .pf-product-card:last-child:nth-child(odd) > .pf-listing-info { grid-column: 2; grid-row: 2; }
+  .pf-product-card:last-child:nth-child(odd) > .pf-listing-footer { grid-column: 2; grid-row: 3; margin-top: 12px; }
+
+  /* Three sets do not need a stock filter, sorting or a count. */
+  .retail-page .collection-controls { display: none; }
+  .retail-page .collection-toolbar { padding-block: 8px; margin-bottom: 16px; }
+  .retail-page .collection-heading { margin-bottom: 16px; }
+  .retail-page .collection-essentials > div:not(:nth-child(2)) { display: none; }
+  .retail-page .collection-essentials { padding-block: 24px; }
+}

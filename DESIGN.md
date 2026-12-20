@@ -596,3 +596,18 @@ four-part symbol.
 two text links. Its addresses start with `/` because it can appear at any path.
 The shared footer's "Get in touch" list links to Instagram and Facebook as text,
 without icons.
+
+## Phone layout
+
+`assets/rinseform-mobile.css` loads last on every shop page. Keep phone pages short:
+
+- Two product cards per row; a lone last card fills its row with the photo left
+  and the name, price and button right.
+- Blocks that repeat nearby information are hidden on phones only: the homepage
+  "Four tools" banner, About "Our standard", stock filter and sorting, the product
+  page's section links and benefit rows, and the second FAQ link row.
+- Reviews put the photo beside the words. Photos fill their frame, with no grey bars.
+- An empty cart shows no order steps or AED 0 summary. The cart badge appears only
+  when there is something in the cart.
+- The menu button is three plain lines without a box. The footer is the logo, two
+  link columns and a contact group.

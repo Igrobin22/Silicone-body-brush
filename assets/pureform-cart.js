@@ -347,6 +347,7 @@
 
     document.querySelectorAll('.nav-cart-count').forEach(function (countNode) {
       countNode.textContent = String(count);
+      countNode.setAttribute('data-count', String(count));
       countNode.setAttribute('aria-label', label);
     });
 
