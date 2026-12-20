@@ -255,7 +255,9 @@ Keep text and buying controls on their normal page plane. Use 36–64px of depth
 on desktop lifestyle photos; included-tool tiles stay still. Preserve
 every image's proportions and complete crop. Phones use 48px / -48px / -120px
 for background / tools / leaves, and retain the normal
-horizontal lifestyle strip. The hero motion control pauses the scroll effects
+horizontal lifestyle strip. On phones the strip moves to the next photo every 3.5 seconds and
+loops without a visible jump (`assets/rinseform-photo-loop.js`). It waits while touched,
+has a Pause/Play control and stays still for reduced motion. The hero motion control pauses the scroll effects
 too. Disable parallax during the intro and for reduced motion; browsers without
 both scroll timelines and animation ranges retain the normal layout. Do not
 add scroll listeners, fixed backgrounds, image zoom, extra dependencies, or

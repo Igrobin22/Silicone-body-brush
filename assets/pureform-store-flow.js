@@ -157,7 +157,7 @@
       ['#products .home-section-head, .cart-recommendations > .section-title', 'left'],
       ['.pgrid > .pcard, .collection-grid > .collection-card', 'rise'],
       ['.home-included .home-section-head', 'right'],
-      ['.home-tools > div, .pdp-tool-grid > figure, .home-lifestyle-shot', 'zoom'],
+      ['.home-tools > div, .pdp-tool-grid > figure, .home-lifestyle-shot:not(.is-loop-copy)', 'zoom'],
       ['.home-benefits > li', 'rise'],
       ['.home-campaign-copy > h2', 'left'],
       ['.home-reviews .home-section-head, .home-lifestyle .home-section-head, .pdp-section-head', 'drop'],

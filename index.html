@@ -45,10 +45,10 @@
   <link rel="expect" href="#main-content" blocking="render">
   <script src="assets/pureform-page-transitions.js" defer blocking="render"></script>
   <script src="assets/pureform-mobile-menu.js?v=bubble-1" defer blocking="render"></script>
-  <link rel="stylesheet" href="assets/pureform-home.css?v=n1-coastal-2">
+  <link rel="stylesheet" href="assets/pureform-home.css?v=photo-loop-1">
   <link rel="stylesheet" href="assets/pureform-floating-scene.css?v=coastal-2">
-  <link rel="stylesheet" href="assets/pureform-retail.css?v=live-counts-1">
-  <link rel="stylesheet" href="assets/pureform-parallax.css?v=campaign-1">
+  <link rel="stylesheet" href="assets/pureform-retail.css?v=photo-loop-1">
+  <link rel="stylesheet" href="assets/pureform-parallax.css?v=photo-loop-1">
   <link rel="stylesheet" href="assets/rinseform-brand.css?v=bubble-1">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=coastal-2">
   <meta name="theme-color" content="#202522">
@@ -217,7 +217,7 @@
     </section>
     <section class="home-section home-lifestyle" id="daily-ritual" aria-labelledby="lifestyleTitle">
       <div class="home-section-head"><div><p class="eyebrow">The daily ritual</p><h2 id="lifestyleTitle">At home in your routine.</h2></div><a class="home-text-link" href="products.html">Shop the sets</a></div>
-      <p class="home-lifestyle-scroll-hint">Swipe to see more photos</p>
+      <div class="home-lifestyle-scroll-hint"><span>Swipe to see more photos</span><button type="button" data-photo-loop-toggle aria-label="Pause moving photos" hidden>Pause</button></div>
       <div class="home-lifestyle-grid" role="group" aria-label="RinseForm lifestyle images" tabindex="0">
         <figure class="home-lifestyle-shot">
           <img src="assets/lifestyle/grey-vanity.webp" srcset="assets/lifestyle/grey-vanity-600.webp 600w, assets/lifestyle/grey-vanity.webp 1200w" sizes="(max-width: 760px) calc(100vw - 68px), (max-width: 1360px) calc((100vw - 128px) / 3), 411px" alt="Grey four-piece silicone brush set arranged beside a white bathroom basin" width="1200" height="1200" loading="lazy" decoding="async" data-pf-image="lifestyle-vanity">
@@ -291,7 +291,8 @@
   <script src="assets/rinseform-visitors.js?v=1" defer></script>
   <script src="assets/pureform-cart.js?v=website-editor-1"></script>
   <script src="assets/pureform-combo.js" defer></script>
-  <script src="assets/pureform-store-flow.js?v=campaign-1" defer></script>
+  <script src="assets/pureform-store-flow.js?v=photo-loop-1" defer></script>
+  <script src="assets/rinseform-photo-loop.js?v=1" defer></script>
   <script src="assets/pureform-scroll.js?v=smooth-1" defer></script>
   <script src="assets/pureform-floating-scene.js?v=website-editor-1" defer></script>
   <script src="assets/pureform-customer-auth.js?v=rinseform-1" defer></script>

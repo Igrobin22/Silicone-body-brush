@@ -34,8 +34,8 @@
         animation-timeline: --pf-ritual-depth;
         animation-range: entry 0% exit 100%;
       }
-      .home-lifestyle-shot:nth-child(2) img { --pf-depth: -64px; }
-      .home-lifestyle-shot:nth-child(3) img { --pf-depth: -36px; }
+      .home-lifestyle-shot:nth-child(3n + 2) img { --pf-depth: -64px; }
+      .home-lifestyle-shot:nth-child(3n) img { --pf-depth: -36px; }
     }
 
     @media (max-width: 1000px) {

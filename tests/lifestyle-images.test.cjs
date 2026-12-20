@@ -77,3 +77,12 @@ test('campaign bands stay replaceable in admin and keep the care anchor', () => 
     for (const [file] of band.matchAll(/assets\/lifestyle\/[\w-]+\.webp/g)) assert.ok(statSync(path.join(root, file)).size < 190000, file);
   }
 });
+
+test('the phone photo loop can be paused and respects touch, visibility and reduced motion', () => {
+  const loop = read('assets/rinseform-photo-loop.js');
+  assert.match(section, /<button type="button" data-photo-loop-toggle aria-label="Pause moving photos" hidden>Pause<\/button>/);
+  assert.match(html, /rinseform-photo-loop\.js\?v=/);
+  assert.match(loop, /phone\.matches && !reduced\.matches && !paused && !touching && onScreen/);
+  assert.match(loop, /copy\.setAttribute\('aria-hidden', 'true'\);\s*copy\.inert = true;/);
+  assert.match(css, /@media \(min-width: 761px\) \{\s*\.home-lifestyle-shot\.is-loop-copy \{ display: none; \}/);
+});

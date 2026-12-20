@@ -369,7 +369,9 @@
   .home-page .pgrid,
   .retail-page .collection-listing .collection-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .retail-page .cart-recommendations .grid-3 > a { scroll-snap-align: start; }
-  .home-lifestyle-scroll-hint { display: block; margin: 0 0 8px; color: #666660; font-size: 12px; }
+  .home-lifestyle-scroll-hint { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; color: #666660; font-size: 12px; }
+  .home-lifestyle-scroll-hint button { min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #202522; font: 600 12px/1.5 var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .home-lifestyle-scroll-hint button[hidden] { display: none; }
   .retail-page .cart-product-card .card-title { font-size: 14px; }
   .retail-page .cart-product-card .card-text { font-size: 14px; }
   .retail-steps { gap: 8px 16px; padding-block: 16px 24px; font-size: 12px; }
